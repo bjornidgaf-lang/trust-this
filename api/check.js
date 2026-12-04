@@ -1,26 +1,6 @@
-const rateLimitMap = new Map();
-const DAILY_LIMIT = 5;
-
-function checkRateLimit(ip) {
-  const today = new Date().toISOString().slice(0, 10);
-  const key = `${ip}_${today}`;
-  const count = rateLimitMap.get(key) || 0;
-
-  if (count >= DAILY_LIMIT) return false;
-  rateLimitMap.set(key, count + 1);
-  return true;
-}
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed." });
-  }
-
-  const ip = req.headers["x-forwarded-for"]?.split(",")[0] || "unknown";
-  if (!checkRateLimit(ip)) {
-    return res.status(429).json({
-      error: "You have used your 5 free checks for today. Please try again tomorrow."
-    });
   }
 
   const text = (req.body?.text || "").trim();
@@ -67,7 +47,12 @@ Rules:
     });
 
     if (!response.ok) {
-      return res.status(502).json({ error: "Analysis service temporarily unavailable." });
+      const details = await response.text();
+      return res.status(502).json({
+        error: "Analysis service temporarily unavailable.",
+        groqStatus: response.status,
+        groqDetails: details
+      });
     }
 
     const aiData = await response.json();
@@ -75,6 +60,9 @@ Rules:
     const parsed = JSON.parse(rawContent);
     return res.status(200).json(parsed);
   } catch (error) {
-    return res.status(500).json({ error: "Internal server error during check." });
+    return res.status(500).json({
+      error: "Internal server error during check.",
+      message: error?.message || String(error)
+    });
   }
 }
