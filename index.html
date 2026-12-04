@@ -6,32 +6,84 @@
   <title>Trust This?</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18202c;
-      --muted: #5c6675;
-      --border: #e3e7ed;
-      --accent: #111827;
-      --green-bg: #ecfdf3;
-      --green-text: #067647;
-      --amber-bg: #fffaeb;
-      --amber-text: #b54708;
-      --red-bg: #fef3f2;
-      --red-text: #b42318;
+      --bg: #090c18;
+      --card: rgba(18, 24, 43, 0.84);
+      --text: #f8fafc;
+      --muted: #b6c2d9;
+      --border: rgba(255, 255, 255, 0.14);
+      --accent-start: #ffbe3b;
+      --accent-mid: #ff6b8b;
+      --accent-end: #2dd4bf;
+      --green-bg: rgba(45, 212, 191, 0.16);
+      --green-text: #5eead4;
+      --amber-bg: rgba(255, 190, 59, 0.16);
+      --amber-text: #fcd34d;
+      --red-bg: rgba(251, 113, 133, 0.18);
+      --red-text: #fda4af;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Vrolijke lichtshow in het donker */
+    .lightshow {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(55px);
+      opacity: 0.75;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 190, 59, 0.34), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.32), transparent 45%),
+        radial-gradient(circle at 75% 80%, rgba(255, 107, 139, 0.30), transparent 44%),
+        radial-gradient(circle at 25% 78%, rgba(129, 140, 248, 0.32), transparent 46%);
+      animation: lightDrift 18s ease-in-out infinite alternate;
+    }
+
+    .lightshow::after {
+      content: "";
+      position: absolute;
+      inset: 10%;
+      background:
+        conic-gradient(
+          from 45deg at 50% 50%,
+          rgba(255, 190, 59, 0.14),
+          rgba(45, 212, 191, 0.16),
+          rgba(168, 85, 247, 0.16),
+          rgba(255, 107, 139, 0.15),
+          rgba(255, 190, 59, 0.14)
+        );
+      border-radius: 50%;
+      animation: lightSpin 28s linear infinite;
+    }
+
+    @keyframes lightDrift {
+      0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+      50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(1.03); }
+    }
+
+    @keyframes lightSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
     }
 
     .app {
-      max-width: 520px;
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -43,64 +95,198 @@
 
     .tab-btn {
       flex: 1;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
+      backdrop-filter: blur(12px);
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      color: #090c18;
+      border-color: transparent;
+      font-weight: 700;
     }
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       margin: 0 0 6px;
+      background: linear-gradient(90deg, #ffe082, #6ee7b7, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       line-height: 1.45;
       font-size: 0.95rem;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .input-modes, .reply-modes {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .input-modes {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .reply-modes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mode-btn, .reply-btn {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active, .reply-btn.active {
+      background: rgba(45, 212, 191, 0.18);
+      border-color: var(--accent-end);
+      color: #99f6e4;
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.2);
+    }
+
+    .mode-panel {
+      margin-bottom: 12px;
     }
 
     textarea {
       width: 100%;
       min-height: 120px;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
+      background: rgba(9, 12, 24, 0.65);
+      color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
       resize: vertical;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    textarea::placeholder {
+      color: #8b9bb8;
+    }
+
+    .upload-box {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+    }
+
+    .upload-label {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 190, 59, 0.18);
+      border: 1px solid rgba(255, 190, 59, 0.45);
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .file-info {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .voice-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .voice-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffbe3b, #ff6b8b);
+      color: #090c18;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .voice-btn.recording {
+      animation: pulseGlow 1.2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 107, 139, 0); }
     }
 
     .primary-btn {
       width: 100%;
       padding: 13px 16px;
       border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      color: #090c18;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 24px rgba(45, 212, 191, 0.22);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     .primary-btn:disabled {
@@ -128,6 +314,34 @@
     .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
     .badge.red { background: var(--red-bg); color: var(--red-text); }
 
+    .speech-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .mini-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .voice-only-note {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 190, 59, 0.12);
+      border: 1px solid rgba(255, 190, 59, 0.35);
+      color: #fde68a;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
     h2 {
       font-size: 1.05rem;
       margin: 16px 0 8px;
@@ -141,6 +355,7 @@
 
     details {
       border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 10px;
@@ -159,6 +374,8 @@
   </style>
 </head>
 <body>
+  <div class="lightshow" aria-hidden="true"></div>
+
   <div class="app">
     <div class="tabs">
       <button class="tab-btn active" id="tabCheck">Check Message</button>
@@ -169,10 +386,55 @@
       <div class="card">
         <h1>Trust This?</h1>
         <p class="subtitle">
-          Paste a suspicious message, link, or payment request in any language to get a quick risk check.
+          Share a message, link, photo, document, or voice note in any language for a friendly, clear risk check.
         </p>
 
-        <textarea id="inputText" placeholder="Paste a message, link, or request here..."></textarea>
+        <span class="section-label">How do you want to share it?</span>
+        <div class="input-modes" role="tablist" aria-label="Input type">
+          <button type="button" class="mode-btn active" data-mode="text">Text</button>
+          <button type="button" class="mode-btn" data-mode="photo">Photo</button>
+          <button type="button" class="mode-btn" data-mode="doc">Document</button>
+          <button type="button" class="mode-btn" data-mode="voice">Voice</button>
+        </div>
+
+        <div id="panelText" class="mode-panel">
+          <textarea id="inputText" placeholder="Paste a message, link, or request here..."></textarea>
+        </div>
+
+        <div id="panelPhoto" class="mode-panel hidden">
+          <div class="upload-box">
+            <label for="photoInput" class="upload-label">Choose a photo or screenshot</label>
+            <input id="photoInput" type="file" accept="image/*" class="hidden" />
+            <div class="file-info" id="photoInfo">No photo selected yet.</div>
+            <img id="photoPreview" class="preview-img hidden" alt="Selected photo preview" />
+          </div>
+          <textarea id="photoNote" placeholder="Optional: add context or typed text from the photo..."></textarea>
+        </div>
+
+        <div id="panelDoc" class="mode-panel hidden">
+          <div class="upload-box">
+            <label for="docInput" class="upload-label">Choose a document (.txt, .csv, .md, .json, .pdf, .docx)</label>
+            <input id="docInput" type="file" accept=".txt,.csv,.md,.json,.html,.pdf,.doc,.docx" class="hidden" />
+            <div class="file-info" id="docInfo">No document selected yet.</div>
+          </div>
+          <textarea id="docText" placeholder="Document text will appear here (or paste text from your document)..."></textarea>
+        </div>
+
+        <div id="panelVoice" class="mode-panel hidden">
+          <div class="voice-box">
+            <button type="button" class="voice-btn" id="voiceBtn">Start Speaking</button>
+            <div class="file-info" id="voiceStatus">Tap to speak what someone said or read a message aloud.</div>
+          </div>
+          <textarea id="voiceText" placeholder="Spoken text will appear here (you can also edit or type it)..."></textarea>
+        </div>
+
+        <span class="section-label">How should the app answer? (In your language)</span>
+        <div class="reply-modes" role="group" aria-label="Answer format">
+          <button type="button" class="reply-btn active" data-reply="both">Message + Voice</button>
+          <button type="button" class="reply-btn" data-reply="text">Message Only</button>
+          <button type="button" class="reply-btn" data-reply="voice">Friendly Voice</button>
+        </div>
+
         <button class="primary-btn" id="checkBtn">Check This Now</button>
 
         <p class="disclaimer">
@@ -182,13 +444,24 @@
 
       <div class="card hidden" id="resultCard">
         <div id="statusBadge" class="badge"></div>
-        <p id="summaryText"></p>
+        <div id="voiceOnlyNotice" class="voice-only-note hidden">
+          Friendly Voice mode is active — listening/reading aloud in your language.
+        </div>
 
-        <h2>Why This Stands Out</h2>
-        <ul id="signalsList"></ul>
+        <div class="speech-controls">
+          <button type="button" class="mini-btn" id="speakBtn">Listen with Friendly Voice</button>
+          <button type="button" class="mini-btn" id="stopSpeakBtn">Stop Voice</button>
+        </div>
 
-        <h2>What To Do Next</h2>
-        <ul id="actionsList"></ul>
+        <div id="writtenResult">
+          <p id="summaryText"></p>
+
+          <h2>Why This Stands Out</h2>
+          <ul id="signalsList"></ul>
+
+          <h2>What To Do Next</h2>
+          <ul id="actionsList"></ul>
+        </div>
       </div>
     </div>
 
@@ -246,6 +519,225 @@
       viewCheck.classList.add("hidden");
     });
 
+    // Invoermodi
+    let currentMode = "text";
+    let selectedPhoto = null;
+    let selectedDoc = null;
+    let replyMode = "both"; // "both" | "text" | "voice"
+    let lastSpokenText = "";
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const panels = {
+      text: document.getElementById("panelText"),
+      photo: document.getElementById("panelPhoto"),
+      doc: document.getElementById("panelDoc"),
+      voice: document.getElementById("panelVoice")
+    };
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        modeButtons.forEach(b => b.classList.toggle("active", b === btn));
+        Object.entries(panels).forEach(([key, panel]) => {
+          panel.classList.toggle("hidden", key !== currentMode);
+        });
+      });
+    });
+
+    // Antwoordvorm kiezen: bericht, vriendelijke stem, of beide
+    const replyButtons = document.querySelectorAll(".reply-btn");
+    replyButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        replyMode = btn.dataset.reply;
+        replyButtons.forEach(b => b.classList.toggle("active", b === btn));
+        if (replyMode === "text" && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        applyReplyVisibility();
+      });
+    });
+
+    function applyReplyVisibility() {
+      const writtenResult = document.getElementById("writtenResult");
+      const voiceOnlyNotice = document.getElementById("voiceOnlyNotice");
+      if (replyMode === "voice") {
+        writtenResult.classList.add("hidden");
+        voiceOnlyNotice.classList.remove("hidden");
+      } else {
+        writtenResult.classList.remove("hidden");
+        voiceOnlyNotice.classList.add("hidden");
+      }
+    }
+
+    // Vriendelijke spraakvoorlezing in de taal van de tekst
+    function detectSpeechLang(sample) {
+      const lower = (sample || "").toLowerCase();
+      if (/\b(de|het|een|je|jij|niet|met|voor|betaal|pakket|spoed|vandaag|link)\b/.test(lower)) {
+        return navigator.language && navigator.language.toLowerCase().startsWith("nl") ? navigator.language : "nl-NL";
+      }
+      if (/\b(le|la|les|un|une|vous|pas|payer|colis|urgent|aujourd)\b/.test(lower)) {
+        return "fr-FR";
+      }
+      if (/\b(der|die|das|ein|eine|nicht|bitte|zahlen|paket|dringend)\b/.test(lower)) {
+        return "de-DE";
+      }
+      return navigator.language || "en-US";
+    }
+
+    function pickFriendlyVoice(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const prefix = (langCode || "en").slice(0, 2).toLowerCase();
+      const matching = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+      const pool = matching.length ? matching : voices;
+      return pool.find(v => /natural|online|google|samantha|claire|lotte|flemish|friendly|neural/i.test(v.name)) || pool[0];
+    }
+
+    function speakFriendly(data) {
+      if (!("speechSynthesis" in window)) return;
+      const combined = [
+        data.label || "",
+        data.summary || "",
+        Array.isArray(data.signals) ? data.signals.join(". ") : "",
+        Array.isArray(data.actions) ? data.actions.join(". ") : ""
+      ].filter(Boolean).join(". ");
+
+      if (!combined) return;
+      lastSpokenText = combined;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(combined);
+      const lang = detectSpeechLang(combined);
+      utterance.lang = lang;
+      const chosenVoice = pickFriendlyVoice(lang);
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.pitch = 1.08;
+      utterance.rate = 0.98;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      if (!lastSpokenText) return;
+      speakFriendly({ summary: lastSpokenText });
+    });
+
+    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    // Foto kiezen
+    const photoInput = document.getElementById("photoInput");
+    const photoInfo = document.getElementById("photoInfo");
+    const photoPreview = document.getElementById("photoPreview");
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      selectedPhoto = file;
+      photoInfo.textContent = `Selected photo: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoPreview.src = reader.result;
+        photoPreview.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Document kiezen
+    const docInput = document.getElementById("docInput");
+    const docInfo = document.getElementById("docInfo");
+    const docText = document.getElementById("docText");
+
+    docInput.addEventListener("change", async () => {
+      const file = docInput.files?.[0];
+      if (!file) return;
+      selectedDoc = file;
+      docInfo.textContent = `Selected document: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+      const lowerName = file.name.toLowerCase();
+      if (lowerName.endsWith(".txt") || lowerName.endsWith(".csv") || lowerName.endsWith(".md") || lowerName.endsWith(".json") || lowerName.endsWith(".html")) {
+        const content = await file.text();
+        docText.value = content.slice(0, 2000);
+      } else {
+        docText.value = `Uploaded document "${file.name}". Paste key lines from this document here if needed.`;
+      }
+    });
+
+    // Spraakherkenning via browser
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const voiceText = document.getElementById("voiceText");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.interimResults = true;
+      let isListening = false;
+
+      voiceBtn.addEventListener("click", () => {
+        if (!isListening) {
+          recognition.lang = navigator.language || "nl-BE";
+          recognition.start();
+          isListening = true;
+          voiceBtn.textContent = "Stop Speaking";
+          voiceBtn.classList.add("recording");
+          voiceStatus.textContent = "Listening... speak clearly.";
+        } else {
+          recognition.stop();
+        }
+      });
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        voiceText.value = transcript;
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        voiceBtn.textContent = "Start Speaking";
+        voiceBtn.classList.remove("recording");
+        voiceStatus.textContent = "Voice capture finished. You can edit the text or tap Check This Now.";
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        voiceBtn.textContent = "Start Speaking";
+        voiceBtn.classList.remove("recording");
+        voiceStatus.textContent = "Could not capture voice automatically. You can type what was said below.";
+      };
+    } else {
+      voiceBtn.disabled = true;
+      voiceStatus.textContent = "Live speech recognition is not supported in this browser. Type or paste what was said below.";
+    }
+
+    function getPromptTextForCheck() {
+      if (currentMode === "text") {
+        return document.getElementById("inputText").value.trim();
+      }
+      if (currentMode === "photo") {
+        const note = document.getElementById("photoNote").value.trim();
+        if (note) return note;
+        if (selectedPhoto) return `User attached a photo named "${selectedPhoto.name}" for scam check.`;
+        return "";
+      }
+      if (currentMode === "doc") {
+        const extracted = docText.value.trim();
+        if (extracted) return extracted;
+        if (selectedDoc) return `User attached a document named "${selectedDoc.name}" for scam check.`;
+        return "";
+      }
+      if (currentMode === "voice") {
+        return voiceText.value.trim();
+      }
+      return "";
+    }
+
     function analyzeFallback(text) {
       const lower = text.toLowerCase();
       const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd/.test(lower);
@@ -287,15 +779,28 @@
       badge.textContent = data.label;
 
       document.getElementById("summaryText").textContent = data.summary;
-      document.getElementById("signalsList").innerHTML = data.signals.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("actionsList").innerHTML = data.actions.map(a => `<li>${a}</li>`).join("");
+      document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
+      document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+
+      lastSpokenText = [
+        data.label || "",
+        data.summary || "",
+        Array.isArray(data.signals) ? data.signals.join(". ") : "",
+        Array.isArray(data.actions) ? data.actions.join(". ") : ""
+      ].filter(Boolean).join(". ");
+
+      applyReplyVisibility();
       resultCard.classList.remove("hidden");
+
+      if (replyMode === "voice" || replyMode === "both") {
+        speakFriendly(data);
+      }
     }
 
     document.getElementById("checkBtn").addEventListener("click", async () => {
-      const text = document.getElementById("inputText").value.trim();
+      const text = getPromptTextForCheck();
       if (!text) {
-        alert("Please paste a message or link first.");
+        alert("Please enter text, choose a photo/document, or speak first.");
         return;
       }
 
@@ -307,12 +812,13 @@
         const res = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text })
+          body: JSON.stringify({ text: text.slice(0, 2000), mode: currentMode, replyMode })
         });
 
         const data = await res.json();
         if (!res.ok) {
-          alert(data.error || "Something went wrong while checking.");
+          const extra = data.groqStatus ? ` (Groq ${data.groqStatus})` : "";
+          alert((data.error || "Something went wrong while checking.") + extra);
         } else {
           renderResult(data);
         }
