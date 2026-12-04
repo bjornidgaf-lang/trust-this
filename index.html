@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trust This?</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c6675;
+      --border: #e3e7ed;
+      --accent: #111827;
+      --green-bg: #ecfdf3;
+      --green-text: #067647;
+      --amber-bg: #fffaeb;
+      --amber-text: #b54708;
+      --red-bg: #fef3f2;
+      --red-text: #b42318;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 18px;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .badge.green { background: var(--green-bg); color: var(--green-text); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge.red { background: var(--red-bg); color: var(--red-text); }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 16px 0 8px;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.55;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    details ol {
+      margin-top: 10px;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabCheck">Check Message</button>
+      <button class="tab-btn" id="tabHelp">Quick Help</button>
+    </div>
+
+    <div id="viewCheck">
+      <div class="card">
+        <h1>Trust This?</h1>
+        <p class="subtitle">
+          Paste a suspicious message, link, or payment request in any language to get a quick risk check.
+        </p>
+
+        <textarea id="inputText" placeholder="Paste a message, link, or request here..."></textarea>
+        <button class="primary-btn" id="checkBtn">Check This Now</button>
+
+        <p class="disclaimer">
+          Decision helper, not a guarantee. Never share passwords, PIN codes, or card details.
+        </p>
+      </div>
+
+      <div class="card hidden" id="resultCard">
+        <div id="statusBadge" class="badge"></div>
+        <p id="summaryText"></p>
+
+        <h2>Why This Stands Out</h2>
+        <ul id="signalsList"></ul>
+
+        <h2>What To Do Next</h2>
+        <ul id="actionsList"></ul>
+      </div>
+    </div>
+
+    <div id="viewHelp" class="hidden">
+      <div class="card">
+        <h1>Quick Help</h1>
+        <p class="subtitle">Choose what applies right now.</p>
+
+        <details open>
+          <summary>I clicked a suspicious link</summary>
+          <ol>
+            <li>Close the page immediately and do not enter any information.</li>
+            <li>If you entered a password, change it right away (and anywhere else you reuse it).</li>
+            <li>If you entered bank or payment details, contact your bank immediately to block your card or account.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>I sent money or shared a verification code</summary>
+          <ol>
+            <li>Contact your bank immediately to report fraud and try to stop or recover the transfer.</li>
+            <li>Take screenshots of the message, sender details, and payment confirmation.</li>
+            <li>Report the scam to your local authorities or official cybercrime reporting service.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Someone called with urgency asking for money or help</summary>
+          <ol>
+            <li>Stay calm and never share codes, passwords, or financial details over the phone.</li>
+            <li>Hang up and call back using an official phone number you look up yourself.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabCheck = document.getElementById("tabCheck");
+    const tabHelp = document.getElementById("tabHelp");
+    const viewCheck = document.getElementById("viewCheck");
+    const viewHelp = document.getElementById("viewHelp");
+
+    tabCheck.addEventListener("click", () => {
+      tabCheck.classList.add("active");
+      tabHelp.classList.remove("active");
+      viewCheck.classList.remove("hidden");
+      viewHelp.classList.add("hidden");
+    });
+
+    tabHelp.addEventListener("click", () => {
+      tabHelp.classList.add("active");
+      tabCheck.classList.remove("active");
+      viewHelp.classList.remove("hidden");
+      viewCheck.classList.add("hidden");
+    });
+
+    function analyzeFallback(text) {
+      const lower = text.toLowerCase();
+      const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd/.test(lower);
+      const hasPayment = /pay|payment|pin|code|card|iban|invoice|parcel|betaal|betaling|factuur|pakket/.test(lower);
+      const hasLink = /http:\/\/|https:\/\/|www\.|click here|link|klik hier/.test(lower);
+      const score = (hasUrgency ? 1 : 0) + (hasPayment ? 1 : 0) + (hasLink ? 1 : 0);
+
+      if (score >= 2) {
+        return {
+          level: "red",
+          label: "RED — High Risk",
+          summary: "Multiple common scam or phishing signals were detected.",
+          signals: ["Urgency or pressure to act fast.", "Reference to payments, codes, or deliveries.", "Contains a link or call to action."],
+          actions: ["Do not click links or pay anything through this message.", "Check via an official app or website you find yourself.", "Delete the message."]
+        };
+      }
+      if (score === 1) {
+        return {
+          level: "amber",
+          label: "AMBER — Cautious / Check Carefully",
+          summary: "At least one notable signal is present. Take care.",
+          signals: ["Contains an element often used in misleading messages."],
+          actions: ["Verify the sender through a trusted channel before acting."]
+        };
+      }
+      return {
+        level: "green",
+        label: "GREEN — No Obvious Red Flags",
+        summary: "No clear scam signals stood out, though staying alert is always smart.",
+        signals: ["No immediate pressure, link, or payment request detected."],
+        actions: ["Stay cautious if money, codes, or private details are requested later."]
+      };
+    }
+
+    function renderResult(data) {
+      const resultCard = document.getElementById("resultCard");
+      const badge = document.getElementById("statusBadge");
+      badge.className = "badge " + data.level;
+      badge.textContent = data.label;
+
+      document.getElementById("summaryText").textContent = data.summary;
+      document.getElementById("signalsList").innerHTML = data.signals.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("actionsList").innerHTML = data.actions.map(a => `<li>${a}</li>`).join("");
+      resultCard.classList.remove("hidden");
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const text = document.getElementById("inputText").value.trim();
+      if (!text) {
+        alert("Please paste a message or link first.");
+        return;
+      }
+
+      const btn = document.getElementById("checkBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+
+      try {
+        const res = await fetch("/api/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || "Something went wrong while checking.");
+        } else {
+          renderResult(data);
+        }
+      } catch (err) {
+        renderResult(analyzeFallback(text));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check This Now";
+      }
+    });
+  </script>
+</body>
+</html>
