@@ -114,13 +114,14 @@
     .top-help-wrap {
       position: relative;
       flex-shrink: 0;
+      z-index: 40;
     }
 
     .top-help-btn {
       padding: 10px 14px;
       border-radius: 14px;
       border: 1px solid rgba(255, 190, 59, 0.48);
-      background: rgba(18, 24, 43, 0.94);
+      background: rgba(18, 24, 43, 0.96);
       color: #fde68a;
       font-weight: 700;
       font-size: 0.88rem;
@@ -136,13 +137,13 @@
       width: min(370px, 90vw);
       max-height: 76vh;
       overflow-y: auto;
-      background: rgba(12, 17, 33, 0.98);
+      background: rgba(12, 17, 33, 0.99);
       backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 18px;
       padding: 14px;
-      z-index: 50;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      z-index: 60;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
 
     .menu-category-title {
@@ -835,7 +836,7 @@
         mainTitle: "Trust This?",
         mainSubtitle: "Even rustig ademen en checken — op berichten, links, situaties en mogelijke AI.",
         safetyBannerTitle: "Directe hulp & veiligheid",
-        safetyBannerCopy: "Deze app kan hulpdiensten niet automatisch bellen of sturen. Als jij of iemand anders nu in gevaar is, bel meteen het noodnummer of gebruik de knoppen hieronder.",
+        safetyBannerCopy: "Deze app kan hulpdiensten niet automatisch bellen of sturen. Als jij of iemand anders nu in gevaar is, bel meteen het noodnummer of kies hieronder een directe optie.",
         safetyOpenMenuBtn: "Open hulplijnen",
         shareLocationBtn: "Deel mijn locatie (vrijwillig)",
         locationFetching: "Locatie ophalen (alleen met jouw toestemming)...",
@@ -2073,6 +2074,52 @@
     const safetyDangerBanner = document.getElementById("safetyDangerBanner");
     const safetyCallBtn = document.getElementById("safetyCallBtn");
     const locationResultBox = document.getElementById("locationResultBox");
+    const topHelpToggle = document.getElementById("topHelpToggle");
+    const topHelpMenu = document.getElementById("topHelpMenu");
+
+    let currentLang = "nl";
+    let currentCountry = "BE";
+    let currentMode = "text";
+    let selectedPhoto = null;
+    let selectedDoc = null;
+    let replyMode = "both";
+    let lastSpokenText = "";
+    let isChecking = false;
+    let isListening = false;
+
+    function openTopHelpMenu() {
+      topHelpMenu.classList.remove("hidden");
+      topHelpToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeTopHelpMenu() {
+      topHelpMenu.classList.add("hidden");
+      topHelpToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (topHelpToggle && topHelpMenu) {
+      topHelpToggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (topHelpMenu.classList.contains("hidden")) {
+          openTopHelpMenu();
+        } else {
+          closeTopHelpMenu();
+        }
+      });
+
+      document.getElementById("safetyOpenMenuBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openTopHelpMenu();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
+          closeTopHelpMenu();
+        }
+      });
+    }
 
     const browserLang = (navigator.language || "nl").toLowerCase();
     const regionPart = browserLang.includes("-") ? browserLang.split("-")[1].toUpperCase() : "";
@@ -2089,42 +2136,8 @@
       langSelect.value = COUNTRY_DEFAULT_LANG[countrySelect.value] || "nl";
     }
 
-    let currentLang = langSelect.value;
-    let currentCountry = countrySelect.value;
-    let currentMode = "text";
-    let selectedPhoto = null;
-    let selectedDoc = null;
-    let replyMode = "both";
-    let lastSpokenText = "";
-    let isChecking = false;
-    let isListening = false;
-
-    const topHelpToggle = document.getElementById("topHelpToggle");
-    const topHelpMenu = document.getElementById("topHelpMenu");
-
-    function openTopHelpMenu() {
-      topHelpMenu.classList.remove("hidden");
-      topHelpToggle.setAttribute("aria-expanded", "true");
-    }
-
-    topHelpToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = topHelpMenu.classList.contains("hidden");
-      topHelpMenu.classList.toggle("hidden", !willOpen);
-      topHelpToggle.setAttribute("aria-expanded", String(willOpen));
-    });
-
-    document.getElementById("safetyOpenMenuBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openTopHelpMenu();
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
-        topHelpMenu.classList.add("hidden");
-        topHelpToggle.setAttribute("aria-expanded", "false");
-      }
-    });
+    currentLang = langSelect.value;
+    currentCountry = countrySelect.value;
 
     function getPrimaryEmergency() {
       const pack = HELPLINES_BY_COUNTRY[currentCountry] || HELPLINES_BY_COUNTRY.INT;
@@ -2217,6 +2230,8 @@
         renderGroup(copy.catCrisis, pack.crisis) +
         renderGroup(copy.catFraud, pack.fraud);
     }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     function applyUI() {
       const copy = UI_COPY[currentLang];
@@ -2460,7 +2475,6 @@
     const voiceBtn = document.getElementById("voiceBtn");
     const voiceStatus = document.getElementById("voiceStatus");
     const voiceText = document.getElementById("voiceText");
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
