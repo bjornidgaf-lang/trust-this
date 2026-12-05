@@ -432,6 +432,24 @@
       margin-bottom: 4px;
     }
 
+    .chat-emergency-call-row {
+      margin: 8px 0 4px;
+    }
+
+    .chat-emergency-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fb7185, #ffbe3b);
+      color: #090c18;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(251, 113, 133, 0.28);
+    }
+
     .chat-followup-actions {
       display: flex;
       flex-wrap: wrap;
@@ -546,6 +564,50 @@
       color: var(--muted);
       margin-top: 10px;
       line-height: 1.42;
+    }
+
+    .bottom-perk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(18, 24, 43, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 0.82rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 3;
+    }
+
+    .speed-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .speed-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2dd4bf;
+      display: inline-block;
+    }
+
+    .speed-refresh-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.12);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     h2 { font-size: 1rem; margin: 12px 0 6px; }
@@ -772,6 +834,14 @@
           </details>
         </div>
       </div>
+
+      <div class="bottom-perk-bar" aria-live="polite">
+        <span class="speed-readout">
+          <span class="speed-dot" aria-hidden="true"></span>
+          <span id="speedReadoutText">Net: bezig met meten...</span>
+        </span>
+        <button type="button" class="speed-refresh-btn" id="refreshSpeedBtn">Meet snelheid</button>
+      </div>
     </div>
   </div>
 
@@ -788,6 +858,7 @@
         catFraud: "Fraude & Kaarten blokkeren",
         callLabel: "Bel",
         siteLabel: "Website",
+        chatEmergencyCall: (num) => `Bel nu hulpdiensten (${num})`,
         gateTitle: "Kies land & taal",
         gateCopy: "Hulptool door Bjorn. Er worden geen gegevens opgeslagen.",
         countryLabel: "Land",
@@ -828,6 +899,11 @@
         checkingBtn: "Bezig met antwoorden...",
         disclaimer: "Privacy & GDPR/AVG: puur een hulptool door Bjorn zonder gegevensopslag. Vul geen wachtwoorden, pincodes, bankgegevens of namen van derden in.",
         emptyInputAlert: "Typ eerst een bericht in de chat of kies een bestand.",
+        speedMeasuring: "Net: meten...",
+        speedResult: (mbps, kind) => kind ? `Net: ~${mbps} Mbps (${kind})` : `Net: ~${mbps} Mbps`,
+        speedOffline: "Net: offline",
+        speedUnknown: "Net: schatting niet beschikbaar",
+        speedBtn: "Meet snelheid",
         openingLines: [
           "Twijfel je ergens over? Plak een link, bericht of situatie hieronder — dan kijken we samen of het klopt.",
           "Waar zet je vandaag liever even een vraagteken bij voor je klikt of betaalt?",
@@ -863,6 +939,7 @@
         catFraud: "Fraud & Card Blocking",
         callLabel: "Call",
         siteLabel: "Website",
+        chatEmergencyCall: (num) => `Call emergency services now (${num})`,
         gateTitle: "Choose country & language",
         gateCopy: "Helper tool by Bjorn. No data is stored.",
         countryLabel: "Country",
@@ -903,6 +980,11 @@
         checkingBtn: "Replying...",
         disclaimer: "Privacy & GDPR: purely a helper tool by Bjorn with no data storage. Never enter passwords, PINs, card details, or third-party names.",
         emptyInputAlert: "Please type a message in the chat or choose a file first.",
+        speedMeasuring: "Net: measuring...",
+        speedResult: (mbps, kind) => kind ? `Net: ~${mbps} Mbps (${kind})` : `Net: ~${mbps} Mbps`,
+        speedOffline: "Net: offline",
+        speedUnknown: "Net: estimate unavailable",
+        speedBtn: "Check speed",
         openingLines: [
           "Unsure about something? Paste a link, message, or situation below — we'll check if it adds up.",
           "What feels a bit off before you click, reply, or pay?",
@@ -938,6 +1020,7 @@
         catFraud: "Fraude & Blocage carte",
         callLabel: "Appeler",
         siteLabel: "Site web",
+        chatEmergencyCall: (num) => `Appeler les secours (${num})`,
         gateTitle: "Choisissez pays & langue",
         gateCopy: "Outil d'aide par Bjorn. Aucune donnée n'est enregistrée.",
         countryLabel: "Pays",
@@ -978,6 +1061,11 @@
         checkingBtn: "Envoi en cours...",
         disclaimer: "Confidentialité & RGPD : outil d'aide par Bjorn sans enregistrement de données. N'entrez jamais mots de passe, PIN, cartes ou noms de tiers.",
         emptyInputAlert: "Écrivez d'abord un message dans le chat ou choisissez un fichier.",
+        speedMeasuring: "Réseau : mesure...",
+        speedResult: (mbps, kind) => kind ? `Réseau : ~${mbps} Mbps (${kind})` : `Réseau : ~${mbps} Mbps`,
+        speedOffline: "Réseau : hors ligne",
+        speedUnknown: "Réseau : estimation indisponible",
+        speedBtn: "Tester vitesse",
         openingLines: [
           "Un doute ? Collez un lien, un message ou une situation ci-dessous — nous verrons si cela tient la route.",
           "Qu'est-ce qui vous semble douteux avant de cliquer, répondre ou payer ?",
@@ -1013,6 +1101,7 @@
         catFraud: "Betrug & Kartensperre",
         callLabel: "Anrufen",
         siteLabel: "Website",
+        chatEmergencyCall: (num) => `Notruf jetzt anrufen (${num})`,
         gateTitle: "Land & Sprache wählen",
         gateCopy: "Hilfsmittel von Bjorn. Es werden keine Daten gespeichert.",
         countryLabel: "Land",
@@ -1053,6 +1142,11 @@
         checkingBtn: "Wird gesendet...",
         disclaimer: "Datenschutz & DSGVO: reines Hilfsmittel von Bjorn ohne Datenspeicherung. Niemals Passwörter, PINs, Kartendaten oder Namen Dritter eingeben.",
         emptyInputAlert: "Bitte schreibe zuerst eine Nachricht im Chat oder wähle eine Datei.",
+        speedMeasuring: "Netz: messen...",
+        speedResult: (mbps, kind) => kind ? `Netz: ~${mbps} Mbps (${kind})` : `Netz: ~${mbps} Mbps`,
+        speedOffline: "Netz: offline",
+        speedUnknown: "Netz: Schätzung nicht verfügbar",
+        speedBtn: "Tempo prüfen",
         openingLines: [
           "Unsicher bei etwas? Füge Link, Nachricht oder Situation unten ein — wir prüfen gemeinsam, ob es stimmt.",
           "Was wirkt komisch, bevor du klickst, antwortest oder zahlst?",
@@ -1129,6 +1223,8 @@
     const topHelpMenu = document.getElementById("topHelpMenu");
     const topNewQuestionBtn = document.getElementById("topNewQuestionBtn");
     const typingIndicator = document.getElementById("typingIndicator");
+    const speedReadoutText = document.getElementById("speedReadoutText");
+    const refreshSpeedBtn = document.getElementById("refreshSpeedBtn");
 
     let currentCountry = countrySelect.value;
     let currentLang = langSelect.value;
@@ -1142,6 +1238,7 @@
     let trustChatHistory = [];
     let lastTopicContext = null;
     let openingIndex = 0;
+    let lastSpeedState = { status: "measuring", mbps: null, kind: "" };
 
     function clearVolatileSessionData() {
       trustChatHistory = [];
@@ -1156,6 +1253,99 @@
     function getCopy() {
       return COPY[currentLang] || COPY.nl;
     }
+
+    function getEmergencyContactForCountry(countryCode) {
+      const pack = HELPLINES_BY_COUNTRY[countryCode] || FALLBACK_HELPLINES;
+      const first = pack.emergency?.[0];
+      if (first && first.tel) {
+        return { tel: first.tel, disp: first.disp || first.tel };
+      }
+      return { tel: "112", disp: "112" };
+    }
+
+    function shouldOfferEmergencyCallButton(reply) {
+      if (!reply) return false;
+      const emergencyTypes = new Set([
+        "emergency_fire",
+        "emergency_car_crash",
+        "emergency_theft",
+        "emergency_medical",
+        "crisis_support",
+        "helplines_and_reporting"
+      ]);
+      if (emergencyTypes.has(reply.type)) return true;
+
+      const combined = `${reply.verdict || ""} ${reply.explanation || ""} ${(reply.steps || []).join(" ")}`.toLowerCase();
+      return /\b(bel\s*(nu\s*)?(meteen\s*)?(112|911|999|de hulpdiensten|het noodnummer)|call\s*(911|999|112|emergency)|appeler\s*(les secours|le\s*112)|notruf\s*(anrufen|w[äa]hlen))\b/i.test(combined);
+    }
+
+    function renderSpeedReadout() {
+      const copy = getCopy();
+      refreshSpeedBtn.textContent = copy.speedBtn;
+      if (!navigator.onLine) {
+        speedReadoutText.textContent = copy.speedOffline;
+        return;
+      }
+      if (lastSpeedState.status === "measuring") {
+        speedReadoutText.textContent = copy.speedMeasuring;
+        return;
+      }
+      if (typeof lastSpeedState.mbps === "number" && Number.isFinite(lastSpeedState.mbps)) {
+        speedReadoutText.textContent = copy.speedResult(lastSpeedState.mbps, lastSpeedState.kind);
+        return;
+      }
+      speedReadoutText.textContent = copy.speedUnknown;
+    }
+
+    async function measureConnectionSpeed() {
+      const copy = getCopy();
+      if (!navigator.onLine) {
+        lastSpeedState = { status: "offline", mbps: null, kind: "" };
+        renderSpeedReadout();
+        return;
+      }
+
+      lastSpeedState = { status: "measuring", mbps: null, kind: "" };
+      renderSpeedReadout();
+
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const kind = conn && conn.type && conn.type !== "unknown" ? conn.type : (conn && conn.effectiveType ? conn.effectiveType : "");
+
+      try {
+        const start = performance.now();
+        const res = await fetch(`${window.location.pathname}?speedping=${Date.now()}`, {
+          cache: "no-store"
+        });
+        const buf = await res.arrayBuffer();
+        const elapsedSec = Math.max(0.02, (performance.now() - start) / 1000);
+        const bytes = buf.byteLength || 1024;
+        const measuredMbps = (bytes * 8) / (elapsedSec * 1e6);
+
+        let estimateMbps = measuredMbps;
+        if (conn && typeof conn.downlink === "number" && conn.downlink > 0) {
+          estimateMbps = Math.round(((conn.downlink * 0.75 + measuredMbps * 0.25)) * 10) / 10;
+        } else {
+          estimateMbps = Math.round(measuredMbps * 10) / 10;
+        }
+
+        if (estimateMbps > 0 && estimateMbps < 2000) {
+          lastSpeedState = { status: "done", mbps: estimateMbps, kind };
+          renderSpeedReadout();
+          return;
+        }
+      } catch (_) {}
+
+      if (conn && typeof conn.downlink === "number" && conn.downlink > 0) {
+        lastSpeedState = { status: "done", mbps: Math.round(conn.downlink * 10) / 10, kind };
+      } else {
+        lastSpeedState = { status: "unknown", mbps: null, kind };
+      }
+      renderSpeedReadout();
+    }
+
+    refreshSpeedBtn.addEventListener("click", measureConnectionSpeed);
+    window.addEventListener("online", measureConnectionSpeed);
+    window.addEventListener("offline", renderSpeedReadout);
 
     function getOpeningText() {
       const lines = getCopy().openingLines;
@@ -1235,6 +1425,7 @@
       document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
       topHelpToggle.textContent = copy.topHelpBtn;
       renderHelpMenu();
+      renderSpeedReadout();
 
       document.getElementById("gateTitle").textContent = copy.gateTitle;
       document.getElementById("gateCopy").textContent = copy.gateCopy;
@@ -1340,6 +1531,7 @@
       }
       gateView.classList.add("hidden");
       mainAppContainer.classList.remove("hidden");
+      measureConnectionSpeed();
     });
 
     changeLocaleBtn.addEventListener("click", () => {
@@ -1459,12 +1651,56 @@
     function detectSituationType(text) {
       const t = String(text || "").toLowerCase();
 
-      const hasVoiceOrAiOrEmergency = /\b(stem|ai|deepfake|nepfoto|video-oproep|vastzit|buitenland|kaart is geblokkeerd)\b/i.test(t);
+      if (/\b(huis staat in brand|mijn huis brandt|brand in huis|woning staat in brand|keuken in brand|rookontwikkeling|veel rook|brandgeur|brandweer|vlammen)\b/i.test(t)) {
+        return "emergency_fire";
+      }
+
+      if (/\b(auto ongeluk|auto-ongeluk|aanrijding|botsing|ongeluk met de auto|verkeersongeval|aangereden|gebotst|ongeval)\b/i.test(t)) {
+        return "emergency_car_crash";
+      }
+
+      if (/\b(diefstal|gestolen|ingebroken|inbraak|gerold|zakkenroller|gsm gestolen|telefoon gestolen|fiets gestolen|portefeuille gestolen)\b/i.test(t) && !/\b(link|url|phishing|email|wachtwoord)\b/i.test(t)) {
+        return "emergency_theft";
+      }
+
+      if (/\b(hartaanval|borstpijn|ademnood|flauwgevallen|bewusteloos|bloeding|ernstig gewond|medisch spoed|ambulance)\b/i.test(t)) {
+        return "emergency_medical";
+      }
+
+      if (/\b(zelfmoord|suïcide|suicidaal|niet meer willen leven|mezelf iets aandoen|wanhoop|zelfmoordgedachten)\b/i.test(t)) {
+        return "crisis_support";
+      }
+
+      const hasVoiceOrAiOrEmergency = /\b(stem|ai|deepfake|nepfoto|video-oproep|vastzit|buitenland|kaart is geblokkeerd|noodgeval|ziekenhuis)\b/i.test(t);
       const hasSecrecyOrAdvance = /\b(voorschieten|niet tegen anderen|geheim|gênant|morgen.*terug|betaallink|ontvangstbevestiging)\b/i.test(t);
-      const hasLinkAndBank = /\b(link|url)\b/i.test(t) && /\b(bankgegevens|bank|rekening|kaart|wachtwoord|pincode|code)\b/i.test(t);
+      const hasLinkAndBank = /\b(link|url|qr)\b/i.test(t) && /\b(bankgegevens|bank|rekening|kaart|wachtwoord|pincode|code|inloggen|login)\b/i.test(t);
 
       if ((hasVoiceOrAiOrEmergency && (hasSecrecyOrAdvance || hasLinkAndBank)) || (hasSecrecyOrAdvance && hasLinkAndBank)) {
         return "multi_signal_scam";
+      }
+
+      const mentionsMoneyReward = /\b(krijgen|winnen|prijs|raadsel|gratis|uitbetaald|500|€|euro|\$)\b/i.test(t);
+      const mentionsEmailChange = /\b(email|e-mail|mailadres|emailadres).*\b(verander|wijzig|aanpas|overneem|gedaan)\b|\b(verander|wijzig|aanpas).*\b(email|e-mail|mailadres|emailadres)\b/i.test(t);
+      const mentionsBankData = /\b(bankgegevens|bank gegevens|iban|rekeningnummer|bankrekening|bankpas|kaartgegevens|cvv)\b/i.test(t);
+
+      if ((mentionsMoneyReward && (mentionsEmailChange || mentionsBankData)) || (mentionsEmailChange && mentionsBankData)) {
+        return "prize_email_bank_scam";
+      }
+
+      if (/\b(crypto|bitcoin|beleggen|investeren|rendement|trading|forex|verdubbelen|winstgarantie)\b/i.test(t)) {
+        return "investment_or_crypto";
+      }
+
+      if (/\b(pakket|postnl|bpost|dhl|ups|douane|boete|parkeerboete|incasso|deurwaarder|account geblokkeerd|vervalt vandaag|laatste herinnering)\b/i.test(t)) {
+        return "parcel_fine_or_urgency";
+      }
+
+      if (/\b(huur|woning|appartement|borg|waarborg|bezichtiging|sleutel|verhuurder)\b/i.test(t) && /\b(geld|overmaken|voorschot|link|vertrouw|scam)\b/i.test(t)) {
+        return "rental_scam";
+      }
+
+      if (/\b(helpdesk|computerhulp|virus|microsoft|apple support|afstandsbediening|anydesk|teamviewer)\b/i.test(t)) {
+        return "tech_support_scam";
       }
 
       if (/\b(hulpdiensten|meldpunten|noodnummer|spoed|melden|politie|card stop|fraudehelpdesk|helplines|emergency)\b/i.test(t) && !/\b(link|url|facebook|ai|stem)\b/i.test(t)) {
@@ -1489,25 +1725,66 @@
         return "ai_or_voice";
       }
 
-      if (/\b(link|url|facebook|fb|phishing|inloggen|login|wachtwoord|pincode|otp|code|pakket|douane|boete|account geblokkeerd)\b/i.test(t)) {
+      if (mentionsBankData || /\b(link|url|facebook|fb|phishing|inloggen|login|wachtwoord|pincode|otp|code|qr)\b/i.test(t)) {
         return "link_or_phishing";
+      }
+
+      if (/\b(sollicitatie|vacature|thuiswerk|makkelijk geld|bijverdienste|afpersing|naaktfoto|chantage)\b/i.test(t)) {
+        return "job_or_extortion";
       }
 
       return "general_question";
     }
 
     function calculateSmartDanger(situationType, inputText, history = []) {
-      const combined = `${history.map(m => m.text).join(" ")} ${inputText}`.toLowerCase();
+      const t = String(inputText || "").toLowerCase();
+      const combined = `${history.map(m => m.text).join(" ")} ${t}`;
 
-      if (situationType === "multi_signal_scam") return 94;
-      if (situationType === "personal_loan_with_existing_debt") return 76;
-      if (situationType === "personal_loan_quick_repay") return 58;
-      if (situationType === "ai_or_voice") return 86;
-      if (situationType === "link_or_phishing") {
-        return /\b(wachtwoord|pincode|otp|code|bank|betaalverzoek|phishing|oplichting)\b/i.test(combined) ? 88 : 75;
+      if (situationType === "emergency_fire") return 96;
+      if (situationType === "emergency_medical") return 95;
+      if (situationType === "emergency_car_crash") return 88;
+      if (situationType === "emergency_theft") return 82;
+      if (situationType === "crisis_support") return 90;
+
+      let score = 22;
+
+      const signalRules = [
+        [/\b(bankgegevens|bank gegevens|iban|rekeningnummer|kaartgegevens|cvv|pincode)\b/i, 26],
+        [/\b(wachtwoord|inloggen|login|otp|beveiligingscode|2fa)\b/i, 24],
+        [/\b(email|e-mail|mailadres).*\b(verander|wijzig|aanpas|gedaan)\b|\b(verander|wijzig|aanpas).*\b(email|e-mail|mailadres)\b/i, 22],
+        [/\b(voorschieten|betaallink|ontvangstbevestiging|betaalverzoek|tikkie|overmaken|storten)\b/i, 20],
+        [/\b(niet tegen anderen|geheim|gênant|dringend|zo meteen|binnen 24 uur|vervalt vandaag|laatste kans)\b/i, 16],
+        [/\b(stem|ai|deepfake|vastzit|buitenland|kaart is geblokkeerd|boete|douane|pakket)\b/i, 18],
+        [/\b(winnen|prijs|raadsel|gratis|500|€|euro|crypto|rendement|verdubbelen)\b/i, 15],
+        [/\b(link|url|qr)\b/i, 14],
+        [/\b(heb ik gedaan|ook gegeven|ingevuld|doorgegeven|betaald|geklikt|veranderd)\b/i, 18]
+      ];
+
+      for (const [rx, pts] of signalRules) {
+        if (rx.test(t)) score += pts;
       }
-      if (situationType === "helplines_and_reporting") return 20;
-      return 30;
+
+      if (/\b(heb ik gedaan|ook gegeven|ingevuld|doorgegeven|betaald|geklikt|veranderd)\b/i.test(combined)) {
+        score += 8;
+      }
+
+      if (situationType === "multi_signal_scam") score = Math.max(score, 93);
+      else if (situationType === "prize_email_bank_scam") score = Math.max(score, 91);
+      else if (situationType === "job_or_extortion") score = Math.max(score, 84);
+      else if (situationType === "investment_or_crypto") score = Math.max(score, 79);
+      else if (situationType === "parcel_fine_or_urgency") score = Math.max(score, 77);
+      else if (situationType === "rental_scam" || situationType === "tech_support_scam") score = Math.max(score, 82);
+      else if (situationType === "personal_loan_with_existing_debt") score = Math.max(score, 76);
+      else if (situationType === "personal_loan_quick_repay") score = Math.max(score, 58);
+      else if (situationType === "ai_or_voice") score = Math.max(score, 85);
+      else if (situationType === "link_or_phishing") score = Math.max(score, 78);
+      else if (situationType === "helplines_and_reporting") score = 18;
+      else {
+        const hasQuestionOrUncertainty = /\b(twijfel|vertrouw|klopt|echt|nep|veilig|mag ik|kan dit|wat vind je|\?)\b/i.test(t);
+        score = hasQuestionOrUncertainty ? Math.max(score, 46) : Math.max(score, 35);
+      }
+
+      return Math.min(97, Math.max(8, score));
     }
 
     function getDangerLabel(percent, lang = "nl") {
@@ -1528,6 +1805,105 @@
 
       const dangerPercent = calculateSmartDanger(situationType, userMessage, trustChatHistory);
 
+      if (situationType === "emergency_fire") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Direct naar buiten en bel de hulpdiensten — veiligheid gaat nu boven alles.",
+          explanation:
+            "Bij brand of zware rookontwikkeling telt elke minuut. Rook is gevaarlijk en een vuur kan razendsnel uitslaan; ga nooit terug naar binnen om spullen te halen.",
+          steps: [
+            "Stap 1 — Ga meteen naar buiten: neem eventuele huisgenoten mee en ga op een veilige afstand van het gebouw staan.",
+            "Stap 2 — Bel de hulpdiensten: geef je adres door, zeg dat er brand is en meld of er nog iemand binnen kan zijn.",
+            "Stap 3 — Wees voorzichtig met deuren en rook: voel voor je een deur opent of die heet is, gebruik geen lift en blijf laag bij de grond als er rook is.",
+            "Stap 4 — Ga niet terug naar binnen: laat het blussen over aan de brandweer tot zij het veilig verklaren."
+          ]
+        };
+      }
+
+      if (situationType === "emergency_car_crash") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Zorg eerst voor veiligheid op de weg en bel de hulpdiensten bij letsel of gevaar.",
+          explanation:
+            "Na een auto-ongeluk is het belangrijk om eerst secundaire aanrijdingen te voorkomen, te kijken of iemand gewond is en daarna rustig de feiten vast te leggen.",
+          steps: [
+            "Stap 1 — Veiligheid eerst: zet de waarschuwingslichten aan, trek een fluovest aan en plaats een gevarendriehoek op veilige afstand als dat kan.",
+            "Stap 2 — Controleer op gewonden & bel hulpdiensten: bij letsel, geblokkeerde rijstrook of gevaar bel je meteen de hulpdiensten.",
+            "Stap 3 — Breng jezelf in veiligheid: blijf niet onbeschermd op de rijbaan of pechstrook staan; ga achter de vangrail indien mogelijk.",
+            "Stap 4 — Noteer gegevens zodra het veilig is: wissel gegevens uit met de andere bestuurder, vul samen het Europees aanrijdingsformulier in en neem foto's van de situatie."
+          ]
+        };
+      }
+
+      if (situationType === "emergency_theft") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Zorg voor je eigen veiligheid, bel bij spoed/heterdaad de hulpdiensten en blokkeer kaarten meteen.",
+          explanation:
+            "Bij diefstal of inbraak is het belangrijk om geen risico te nemen door zelf achter daders aan te gaan, en meteen te voorkomen dat gestolen passen of toestellen misbruikt worden.",
+          steps: [
+            "Stap 1 — Veiligheid & hulpdiensten: ga zelf niet in gevecht of achtervolging; bij spoed of als je een inbreker treft bel je meteen de hulpdiensten.",
+            "Stap 2 — Blokkeer betaalkaarten meteen: bel de kaartblokkeringsdienst van je land (via Hulplijnen rechtsboven) of je bank om je kaart te blokkeren.",
+            "Stap 3 — Beveilig toestellen & accounts: wijzig wachtwoorden van e-mail, bank en sociale media en activeer op afstand vergrendelen/zoeken indien mogelijk.",
+            "Stap 4 — Doe aangifte bij de politie: noteer wat er is weggenomen, tijdstip en eventuele serienummers of camerabeelden."
+          ]
+        };
+      }
+
+      if (situationType === "emergency_medical") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Bij acute medische klachten of gevaar: bel meteen de hulpdiensten.",
+          explanation:
+            "Bij ernstige klachten zoals borstpijn, ademhalingsproblemen, flauwvallen of zwaar letsel is snelle medische hulp cruciaal.",
+          steps: [
+            "Stap 1 — Bel meteen de hulpdiensten: geef duidelijk de locatie, de toestand van de persoon en eventuele ademhaling/bewustzijn door.",
+            "Stap 2 — Blijf bij de persoon en houd de lijn open zolang de hulpdienst instructies geeft.",
+            "Stap 3 — Zorg voor rust, frisse lucht en voorkom dat iemand onnodig wordt verplaatst bij vermoeden van ernstig letsel."
+          ]
+        };
+      }
+
+      if (situationType === "crisis_support") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Je hoeft hier niet alleen mee te blijven zitten — zoek nu rechtstreeks hulp.",
+          explanation:
+            "Als het te zwaar wordt of er gedachten zijn om jezelf iets aan te doen, is er anonieme en kosteloze crisis- en luisterhulp beschikbaar.",
+          steps: [
+            "Stap 1 — Bel of chat met een hulplijn in jouw land (via 'Hulplijnen' rechtsboven, zoals 1813 in België of 113 in Nederland).",
+            "Stap 2 — Neem contact op met een vertrouwenspersoon, vriend, familielid of huisarts in je buurt.",
+            "Stap 3 — Bij direct gevaar voor jezelf of iemand anders: bel meteen de hulpdiensten."
+          ]
+        };
+      }
+
+      if (situationType === "prize_email_bank_scam") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Hoog risico — dit lijkt sterk op een valse geldprijs om je account en bankgegevens te pakken.",
+          explanation:
+            "Een onverwacht geldbedrag na een raadsel of bericht op sociale media, gecombineerd met het wijzigen van je e-mailadres en het vragen om bankgegevens, is een bekend oplichtingspatroon. Zeker als je al een e-mailadres hebt aangepast of bankgegevens hebt doorgegeven, is het verstandig om nu meteen stappen te zetten.",
+          steps: [
+            "Stuur geen verdere gegevens of codes meer en verbreek het contact met het account dat om de info vroeg.",
+            "Controleer en herstel meteen je e-mailaccount en Instagram-/sociale account via de officiële app of website (zet tweestapsverificatie aan).",
+            "Neem contact op met je bank (of bekijk Hulplijnen rechtsboven) omdat er bankgegevens zijn gedeeld, en hou je rekening in de gaten."
+          ]
+        };
+      }
+
       if (situationType === "multi_signal_scam") {
         return {
           type: situationType,
@@ -1540,6 +1916,81 @@
             "Vul géén bankgegevens, kaarten of inloggegevens in via de toegestuurde link en stuur geen geld vooruit.",
             "Negeer het verzoek om geheimhouding: oplichters vragen vaak om stilte zodat niemand je waarschuwt.",
             "Controleer de kennis via een oud, eigen telefoonnummer of kanaal dat je al kende — niet via de oproep of link uit het bericht."
+          ]
+        };
+      }
+
+      if (situationType === "investment_or_crypto") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Hoog risico bij snelle winst, crypto of ongevraagd beleggingsadvies.",
+          explanation:
+            "Beloftes op snelle of gegarandeerde winst, druk om snel bij te storten of onbekende handelsplatformen horen vaak bij beleggings- en cryptofraude.",
+          steps: [
+            "Maak geen geld of crypto over op basis van beloftes op snelle winst of tips van onbekenden.",
+            "Controleer een aanbieder altijd via een eigen, officiële toezichthouder of zelf opgezochte bron."
+          ]
+        };
+      }
+
+      if (situationType === "parcel_fine_or_urgency") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Wees zeer voorzichtig met berichten over pakketten, boetes of zogenaamde haast.",
+          explanation:
+            "Berichten over een pakket dat niet kon worden bezorgd, een openstaande boete of een account dat meteen wordt geblokkeerd zetten je aan tot haast en klikken op een link.",
+          steps: [
+            "Klik niet op de link in het bericht; open zelf de officiële app of website van de dienst of instantie.",
+            "Betaal nooit via een link in een onverwacht sms-, WhatsApp- of socialbericht zonder dat onafhankelijk te checken."
+          ]
+        };
+      }
+
+      if (situationType === "rental_scam") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Hoog risico — wees extra voorzichtig met vooruitbetalingen of borg voor een woning.",
+          explanation:
+            "Bij nepwoningen wordt vaak gevraagd om eerst een voorschot, borg of dossierkost over te maken voordat je een woning hebt gezien of een officieel contract hebt gecontroleerd.",
+          steps: [
+            "Betaal geen borg of voorschot vooraf zonder geverifieerde verhuurder, bezichtiging of betrouwbare afspraak.",
+            "Deel geen kopie van je identiteitskaart of bankgegevens met onbekenden."
+          ]
+        };
+      }
+
+      if (situationType === "tech_support_scam") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Hoog risico — geef geen toegang op afstand aan onverwachte 'helpdesk'-oproepen of meldingen.",
+          explanation:
+            "Oplichters doen zich soms voor als bekende tech-support of bankmedewerkers en vragen om software voor toegang op afstand te installeren of codes te delen.",
+          steps: [
+            "Installeer geen programma's voor toegang op afstand op verzoek van een onbekende beller of pop-up.",
+            "Hang op of sluit het venster en zoek zelf het officiële nummer of de officiële site op."
+          ]
+        };
+      }
+
+      if (situationType === "job_or_extortion") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Hoog risico — ga niet mee in druk, betalingen voor werk of dreigementen.",
+          explanation:
+            "Bij nepvoorstellen voor makkelijk geld/werk wordt soms eerst geld of info gevraagd; bij dreiging of chantage is het belangrijk om niet toe te geven en hulp te zoeken.",
+          steps: [
+            "Betaal nooit geld om te kunnen starten met werk en deel geen gevoelige documenten of codes.",
+            "Bij dreiging of chantage: bewaar bewijs, geef niet toe aan eisen en gebruik rechtsboven 'Hulplijnen' voor gepaste hulp."
           ]
         };
       }
@@ -1610,27 +2061,27 @@
           type: situationType,
           dangerPercent,
           dangerLabel: getDangerLabel(dangerPercent, lang),
-          verdict: "Gebruik rechtsboven 'Hulplijnen' voor nummers en meldpunten in jouw land.",
+          verdict: "Bel bij direct gevaar meteen de hulpdiensten of gebruik rechtsboven 'Hulplijnen'.",
           explanation:
             "Bij spoed, fraude, kaartblokkering of behoefte aan een luisterend oor vind je via 'Hulplijnen' rechtsboven de passende nummers en websites voor jouw gekozen land.",
           steps: [
-            "Open rechtsboven 'Hulplijnen' voor spoednummers, crisis-/luisterhulp en fraudemeldingen/kaartblokkering.",
-            "Bij direct gevaar: bel meteen het noodnummer van jouw land."
+            "Bij direct spoed of gevaar: bel meteen de hulpdiensten van jouw land.",
+            "Open rechtsboven 'Hulplijnen' voor spoednummers, crisis-/luisterhulp en fraudemeldingen/kaartblokkering."
           ]
         };
       }
 
-      const shortTopic = userMessage.length > 95 ? `${userMessage.slice(0, 95)}...` : userMessage;
+      const shortTopic = userMessage.length > 110 ? `${userMessage.slice(0, 110)}...` : userMessage;
       return {
         type: "general_question",
         dangerPercent,
         dangerLabel: getDangerLabel(dangerPercent, lang),
-        verdict: "Laten we dit gericht bekijken.",
+        verdict: dangerPercent >= 40 ? "Blijf alert en check eerst de feiten voor je iets doet." : "Klinkt rustig, maar blijf nuchter opletten.",
         explanation:
-          `Je bericht gaat over: "${shortTopic}". Vertel gerust wat er precies speelt of wat je wilt afwegen, dan denk ik gericht met je mee.`,
+          `Je bericht gaat over: "${shortTopic}". Laten we naar de concrete feiten en signalen kijken: wat is de situatie precies, wie is erbij betrokken, en is er ergens spoed, druk, geld of gevoelige info in het spel?`,
         steps: [
-          "Let op of er haast, druk of een onduidelijke afspraak bij komt kijken.",
-          "Vul geen gevoelige gegevens (zoals wachtwoorden, pincodes of bankinfo) in."
+          "Ga na of de bron betrouwbaar is en controleer belangrijke details via een eigen, officieel kanaal.",
+          "Vul geen gevoelige gegevens (zoals wachtwoorden, pincodes of bankinfo) in als iets niet klopt."
         ]
       };
     }
@@ -1689,7 +2140,7 @@
           const backendType = data.topicType || data.type;
           const matchesOurType = !backendType || backendType === reply.type;
           if (matchesOurType && (data.verdict || data.explanation || data.steps)) {
-            const pct = Math.min(98, Math.max(5, Number(data.dangerPercent ?? reply.dangerPercent)));
+            const pct = Math.min(97, Math.max(8, Number(data.dangerPercent ?? reply.dangerPercent)));
             reply = {
               type: reply.type,
               dangerPercent: pct,
@@ -1717,15 +2168,38 @@
         .map(step => `<li>${escapeHtml(step)}</li>`)
         .join("");
 
-      const followupButtons = reply.type === "personal_loan_with_existing_debt" || reply.type === "personal_loan_quick_repay"
+      const showEmergencyCall = shouldOfferEmergencyCallButton(reply);
+      const emergencyContact = getEmergencyContactForCountry(currentCountry);
+      const emergencyCallHtml = showEmergencyCall
         ? `
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Hoe kan ik rustig nee zeggen of eerst om mijn openstaande geld vragen?')">Hoe zeg ik dit rustig?</button>
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat als ik het bedrag toch wil geven of al heb overgemaakt?')">Wat als ik toch geef / betaalde?</button>
+            <div class="chat-emergency-call-row">
+              <a class="chat-emergency-call-btn" href="tel:${escapeHtml(emergencyContact.tel)}">${escapeHtml(copy.chatEmergencyCall(emergencyContact.disp))}</a>
+            </div>
           `
-        : `
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Waarom is dit precies riskant of opvallend?')">Waarom valt dit op?</button>
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat moet ik doen als ik hier al op heb gereageerd of geklikt?')">Wat als ik al heb gereageerd?</button>
-          `;
+        : "";
+
+      const isEmergencyOrCrisis = [
+        "emergency_fire",
+        "emergency_car_crash",
+        "emergency_theft",
+        "emergency_medical",
+        "crisis_support"
+      ].includes(reply.type);
+
+      const followupButtons = isEmergencyOrCrisis
+        ? `
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Welke hulpdiensten of meldpunten kan ik bellen bij spoed, fraude of twijfel?')">Hulpdiensten &amp; nummers</button>
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat moet ik hierna nog doen als de situatie nog niet helemaal voorbij is?')">Volgende check</button>
+          `
+        : (reply.type === "personal_loan_with_existing_debt" || reply.type === "personal_loan_quick_repay")
+          ? `
+              <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Hoe kan ik rustig nee zeggen of eerst om mijn openstaande geld vragen?')">Hoe zeg ik dit rustig?</button>
+              <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat als ik het bedrag toch wil geven of al heb overgemaakt?')">Wat als ik toch geef / betaalde?</button>
+            `
+          : `
+              <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Waarom is dit precies riskant of opvallend?')">Waarom valt dit op?</button>
+              <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat moet ik doen als ik hier al op heb gereageerd of geklikt?')">Wat als ik al heb gereageerd?</button>
+            `;
 
       typingIndicator.classList.add("hidden");
 
@@ -1736,6 +2210,7 @@
           <div class="chat-verdict"><strong>${escapeHtml(reply.verdict)}</strong></div>
           <p class="chat-text">${escapeHtml(reply.explanation)}</p>
           <ul class="chat-steps">${stepsHtml}</ul>
+          ${emergencyCallHtml}
           <div class="chat-followup-actions">
             ${followupButtons}
           </div>
@@ -1759,6 +2234,7 @@
 
     applyTranslations();
     renderBotOpeningQuestion();
+    measureConnectionSpeed();
   </script>
 </body>
 </html>
