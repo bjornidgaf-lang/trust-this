@@ -828,6 +828,11 @@
         checkingBtn: "Bezig met antwoorden...",
         disclaimer: "Privacy & GDPR/AVG: puur een hulptool door Bjorn zonder gegevensopslag. Vul geen wachtwoorden, pincodes, bankgegevens of namen van derden in.",
         emptyInputAlert: "Typ eerst een bericht in de chat of kies een bestand.",
+        openingLines: [
+          "Twijfel je ergens over? Plak een link, bericht of situatie hieronder — dan kijken we samen of het klopt.",
+          "Waar zet je vandaag liever even een vraagteken bij voor je klikt of betaalt?",
+          "Vertel kort wat er speelt of plak een bericht — dan lopen we de risico's rustig langs."
+        ],
         helpTitle: "Privacy, GDPR (AVG) & hulp",
         helpSubtitle: "Duidelijk en beknopt over hoe deze hulptool met privacy en GDPR omgaat.",
         faqPrivacyTitle: "Privacy & GDPR / AVG (geen opslag)",
@@ -898,6 +903,11 @@
         checkingBtn: "Replying...",
         disclaimer: "Privacy & GDPR: purely a helper tool by Bjorn with no data storage. Never enter passwords, PINs, card details, or third-party names.",
         emptyInputAlert: "Please type a message in the chat or choose a file first.",
+        openingLines: [
+          "Unsure about something? Paste a link, message, or situation below — we'll check if it adds up.",
+          "What feels a bit off before you click, reply, or pay?",
+          "Share what's happening or paste a message — let's look at the risks together."
+        ],
         helpTitle: "Privacy, GDPR & help",
         helpSubtitle: "Clear details on how this helper tool handles privacy and GDPR.",
         faqPrivacyTitle: "Privacy & GDPR (no storage)",
@@ -968,6 +978,11 @@
         checkingBtn: "Envoi en cours...",
         disclaimer: "Confidentialité & RGPD : outil d'aide par Bjorn sans enregistrement de données. N'entrez jamais mots de passe, PIN, cartes ou noms de tiers.",
         emptyInputAlert: "Écrivez d'abord un message dans le chat ou choisissez un fichier.",
+        openingLines: [
+          "Un doute ? Collez un lien, un message ou une situation ci-dessous — nous verrons si cela tient la route.",
+          "Qu'est-ce qui vous semble douteux avant de cliquer, répondre ou payer ?",
+          "Expliquez brièvement la situation ou collez un message — analysons les risques ensemble."
+        ],
         helpTitle: "Confidentialité, RGPD & aide",
         helpSubtitle: "Informations claires sur la confidentialité et le RGPD dans cet outil.",
         faqPrivacyTitle: "Confidentialité & RGPD (aucun stockage)",
@@ -1038,6 +1053,11 @@
         checkingBtn: "Wird gesendet...",
         disclaimer: "Datenschutz & DSGVO: reines Hilfsmittel von Bjorn ohne Datenspeicherung. Niemals Passwörter, PINs, Kartendaten oder Namen Dritter eingeben.",
         emptyInputAlert: "Bitte schreibe zuerst eine Nachricht im Chat oder wähle eine Datei.",
+        openingLines: [
+          "Unsicher bei etwas? Füge Link, Nachricht oder Situation unten ein — wir prüfen gemeinsam, ob es stimmt.",
+          "Was wirkt komisch, bevor du klickst, antwortest oder zahlst?",
+          "Schildere kurz die Lage oder füge eine Nachricht ein — schauen wir uns die Risiken an."
+        ],
         helpTitle: "Datenschutz, DSGVO & Hilfe",
         helpSubtitle: "Klare Hinweise zu Datenschutz und DSGVO in diesem Hilfsmittel.",
         faqPrivacyTitle: "Datenschutz & DSGVO (keine Speicherung)",
@@ -1121,6 +1141,7 @@
 
     let trustChatHistory = [];
     let lastTopicContext = null;
+    let openingIndex = 0;
 
     function clearVolatileSessionData() {
       trustChatHistory = [];
@@ -1134,6 +1155,14 @@
 
     function getCopy() {
       return COPY[currentLang] || COPY.nl;
+    }
+
+    function getOpeningText() {
+      const lines = getCopy().openingLines;
+      if (Array.isArray(lines) && lines.length > 0) {
+        return lines[openingIndex % lines.length];
+      }
+      return "Twijfel je ergens over? Plak een link, bericht of situatie hieronder — dan kijken we samen of het klopt.";
     }
 
     function getNowTimeString() {
@@ -1164,7 +1193,6 @@
     }
 
     function renderBotOpeningQuestion() {
-      const copy = getCopy();
       const thread = document.getElementById("chatThread");
       if (!thread) return;
       thread.innerHTML = "";
@@ -1172,7 +1200,7 @@
         "ai",
         `
           <div class="chat-meta"><span>Trust This?</span><span class="chat-time">${escapeHtml(getNowTimeString())}</span></div>
-          <p class="chat-text" style="margin-bottom:0;">${escapeHtml(copy.botOpeningQuestion)}</p>
+          <p class="chat-text" style="margin-bottom:0;">${escapeHtml(getOpeningText())}</p>
         `
       );
     }
@@ -1266,6 +1294,7 @@
     function resetTrustChat() {
       trustChatHistory = [];
       lastTopicContext = null;
+      openingIndex += 1;
       typingIndicator.classList.add("hidden");
       renderBotOpeningQuestion();
     }
@@ -1430,6 +1459,14 @@
     function detectSituationType(text) {
       const t = String(text || "").toLowerCase();
 
+      const hasVoiceOrAiOrEmergency = /\b(stem|ai|deepfake|nepfoto|video-oproep|vastzit|buitenland|kaart is geblokkeerd)\b/i.test(t);
+      const hasSecrecyOrAdvance = /\b(voorschieten|niet tegen anderen|geheim|gênant|morgen.*terug|betaallink|ontvangstbevestiging)\b/i.test(t);
+      const hasLinkAndBank = /\b(link|url)\b/i.test(t) && /\b(bankgegevens|bank|rekening|kaart|wachtwoord|pincode|code)\b/i.test(t);
+
+      if ((hasVoiceOrAiOrEmergency && (hasSecrecyOrAdvance || hasLinkAndBank)) || (hasSecrecyOrAdvance && hasLinkAndBank)) {
+        return "multi_signal_scam";
+      }
+
       if (/\b(hulpdiensten|meldpunten|noodnummer|spoed|melden|politie|card stop|fraudehelpdesk|helplines|emergency)\b/i.test(t) && !/\b(link|url|facebook|ai|stem)\b/i.test(t)) {
         return "helplines_and_reporting";
       }
@@ -1462,6 +1499,7 @@
     function calculateSmartDanger(situationType, inputText, history = []) {
       const combined = `${history.map(m => m.text).join(" ")} ${inputText}`.toLowerCase();
 
+      if (situationType === "multi_signal_scam") return 94;
       if (situationType === "personal_loan_with_existing_debt") return 76;
       if (situationType === "personal_loan_quick_repay") return 58;
       if (situationType === "ai_or_voice") return 86;
@@ -1489,6 +1527,22 @@
           : detectedType;
 
       const dangerPercent = calculateSmartDanger(situationType, userMessage, trustChatHistory);
+
+      if (situationType === "multi_signal_scam") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Niet vertrouwen — hier stapelen meerdere sterke waarschuwingssignalen zich op.",
+          explanation:
+            "Een plotselinge noodsituatie met een afwijkende stem, voorschot of terugbetalingsbelofte, geheimhouding ('niet tegen anderen zeggen') én een link waar je zogezegd bankgegevens moet invullen is een klassieke combinatie bij oplichting. Zelfs een belofte dat je 'geld ontvangt' via een toegestuurde link is een bekende truc om bankgegevens buit te maken.",
+          steps: [
+            "Vul géén bankgegevens, kaarten of inloggegevens in via de toegestuurde link en stuur geen geld vooruit.",
+            "Negeer het verzoek om geheimhouding: oplichters vragen vaak om stilte zodat niemand je waarschuwt.",
+            "Controleer de kennis via een oud, eigen telefoonnummer of kanaal dat je al kende — niet via de oproep of link uit het bericht."
+          ]
+        };
+      }
 
       if (situationType === "personal_loan_with_existing_debt") {
         return {
