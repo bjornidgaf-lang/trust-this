@@ -495,6 +495,15 @@
       line-height: 1.4;
     }
 
+    .privacy-footer-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      line-height: 1.42;
+    }
+
     .speech-controls {
       display: flex;
       gap: 8px;
@@ -750,6 +759,10 @@
         <p class="disclaimer" id="disclaimerText">
           Hulpmiddel, geen garantie (ook bij AI-inschattingen). Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.
         </p>
+
+        <p class="privacy-footer-note" id="privacyFooterNote">
+          Privacy &amp; gebruik: ingevoerde tekst wordt verstuurd om te beoordelen; locatie wordt alleen op eigen klik opgehaald en nooit automatisch verzonden. Geen juridisch of medisch advies.
+        </p>
       </div>
     </div>
 
@@ -771,6 +784,11 @@
         <details>
           <summary id="faqCallTitle">Ik voel me overweldigd, onveilig of heb iemand nodig om te praten</summary>
           <ol id="faqCallSteps"></ol>
+        </details>
+
+        <details>
+          <summary id="faqPrivacyTitle">Privacy &amp; wat deze app wel en niet doet</summary>
+          <ol id="faqPrivacySteps"></ol>
         </details>
       </div>
     </div>
@@ -840,6 +858,7 @@
         checkBtn: "Check dit nu",
         checkingBtn: "Rustig aan het checken...",
         disclaimer: "Hulpmiddel, geen garantie (ook bij AI-inschattingen). Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.",
+        privacyFooterNote: "Privacy & gebruik: ingevoerde tekst wordt verstuurd om te beoordelen; locatie wordt alleen op eigen klik opgehaald en nooit automatisch verzonden. Geen juridisch of medisch advies.",
         voiceOnlyNotice: "Vriendelijke stem staat aan — de app leest het antwoord rustig voor in jouw taal.",
         speakBtn: "Luister met vriendelijke stem",
         stopSpeakBtn: "Stop stem",
@@ -865,6 +884,12 @@
         faqCallSteps: [
           "Je staat er niet alleen voor. Open rechtsboven Hulplijnen voor directe, vaak gratis en anonieme luister- of crisislijnen in jouw land.",
           "Bij direct gevaar of medische/politionele spoed: bel meteen het noodnummer van jouw land."
+        ],
+        faqPrivacyTitle: "Privacy & wat deze app wel en niet doet",
+        faqPrivacySteps: [
+          "Trust This? is een hulpmiddel en geeft geen garantie; het vervangt geen politie, hulpverlening, medisch of juridisch advies.",
+          "De app belt of meldt hulpdiensten nooit automatisch op de achtergrond; bij gevaar moet je zelf bellen.",
+          "Tekst die je checkt wordt verstuurd naar de checkfunctie van de app. Locatie wordt pas opgevraagd als je zelf op de vrijwillige locatieknop tikt en wordt niet automatisch naar hulpdiensten gestuurd."
         ]
       },
       en: {
@@ -929,6 +954,7 @@
         checkBtn: "Check This Now",
         checkingBtn: "Checking calmly...",
         disclaimer: "Helper, not a guarantee (including AI estimates). Never share passwords, PIN codes, or card details. In immediate danger, call Helplines top-right.",
+        privacyFooterNote: "Privacy & use: entered text is sent to be checked; location is only requested on your own click and never sent automatically. Not legal or medical advice.",
         voiceOnlyNotice: "Friendly Voice mode is active — reading the answer calmly in your language.",
         speakBtn: "Listen with Friendly Voice",
         stopSpeakBtn: "Stop Voice",
@@ -954,6 +980,12 @@
         faqCallSteps: [
           "You're not alone. Open Helplines top-right for free, confidential crisis or listening support in your country.",
           "If there is immediate danger or medical/police urgency, call your country's emergency number right away."
+        ],
+        faqPrivacyTitle: "Privacy & what this app does and does not do",
+        faqPrivacySteps: [
+          "Trust This? is a helper tool without guarantees; it does not replace emergency services, medical care, or legal advice.",
+          "The app never calls or dispatches emergency services automatically in the background; call directly in danger.",
+          "Text you check is sent to the app's check endpoint. Location is only fetched when you click the voluntary location button and is never sent automatically to emergency services."
         ]
       },
       fr: {
@@ -1018,6 +1050,7 @@
         checkBtn: "Vérifier maintenant",
         checkingBtn: "Vérification en cours...",
         disclaimer: "Outil d'aide, sans garantie (y compris l'estimation IA). Ne partagez jamais mots de passe, codes PIN ou cartes. En urgence, utilisez Lignes d'aide en haut à droite.",
+        privacyFooterNote: "Confidentialité & usage : le texte saisi est envoyé pour analyse ; la position n'est demandée qu'après votre clic et jamais envoyée automatiquement. Pas de conseil juridique ou médical.",
         voiceOnlyNotice: "Le mode Voix amicale est actif — lecture calme dans votre langue.",
         speakBtn: "Écouter avec une voix amicale",
         stopSpeakBtn: "Arrêter la voix",
@@ -1043,6 +1076,12 @@
         faqCallSteps: [
           "Vous n'êtes pas seul(e). Ouvrez Lignes d'aide en haut à droite pour des numéros d'écoute et de crise.",
           "En cas de danger immédiat, appelez directement le numéro d'urgence de votre pays."
+        ],
+        faqPrivacyTitle: "Confidentialité & limites de l'application",
+        faqPrivacySteps: [
+          "Trust This? est un outil d'aide sans garantie ; il ne remplace pas les secours ni un avis médical ou juridique.",
+          "L'app n'appelle ni n'alerte automatiquement les secours en arrière-plan ; appelez directement en cas de danger.",
+          "Le texte vérifié est envoyé pour analyse. La position n'est récupérée que sur clic volontaire et n'est jamais transmise automatiquement aux secours."
         ]
       },
       de: {
@@ -1107,6 +1146,7 @@
         checkBtn: "Jetzt prüfen",
         checkingBtn: "Wird ruhig geprüft...",
         disclaimer: "Hilfsmittel, keine Garantie (auch bei KI-Einschätzungen). Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr sofort Hilfenummern oben rechts nutzen.",
+        privacyFooterNote: "Datenschutz & Nutzung: eingegebener Text wird zur Prüfung gesendet; Standort wird nur auf Klick abgefragt und nie automatisch gesendet. Keine Rechts- oder Medizinberatung.",
         voiceOnlyNotice: "Freundliche Stimme ist aktiv — Antwort wird ruhig in deiner Sprache vorgelesen.",
         speakBtn: "Mit freundlicher Stimme anhören",
         stopSpeakBtn: "Stimme stoppen",
@@ -1132,6 +1172,12 @@
         faqCallSteps: [
           "Du bist nicht allein. Über Hilfenummern oben rechts findest du vertrauliche Hilfe in deinem Land.",
           "Bei akuter Gefahr sofort den Notruf deines Landes anrufen."
+        ],
+        faqPrivacyTitle: "Datenschutz & was diese App leistet und nicht leistet",
+        faqPrivacySteps: [
+          "Trust This? ist ein Hilfsmittel ohne Gewähr und ersetzt keinen Notruf, medizinischen oder rechtlichen Rat.",
+          "Die App ruft im Hintergrund nicht automatisch Notrufe; bei Gefahr selbst anrufen.",
+          "Prüftext wird zur Analyse gesendet. Der Standort wird nur auf eigenen Klick abgerufen und nie automatisch an Notdienste übermittelt."
         ]
       },
       es: {
@@ -1196,6 +1242,7 @@
         checkBtn: "Revisar ahora",
         checkingBtn: "Revisando con calma...",
         disclaimer: "Ayuda orientativa, sin garantía (tampoco en estimaciones de IA). Nunca compartas contraseñas, PIN ni datos de tarjeta. En peligro inmediato, usa Ayuda arriba a la derecha.",
+        privacyFooterNote: "Privacidad y uso: el texto introducido se envía para revisarse; la ubicación solo se pide si pulsas el botón y nunca se envía sola. No es asesoría legal ni médica.",
         voiceOnlyNotice: "Voz amable activa — leyendo la respuesta con calma en tu idioma.",
         speakBtn: "Escuchar con voz amable",
         stopSpeakBtn: "Detener voz",
@@ -1221,6 +1268,12 @@
         faqCallSteps: [
           "No estás solo/a. Abre Ayuda arriba a la derecha para líneas de apoyo en tu país.",
           "Si hay peligro inmediato, llama al número de emergencias de tu país."
+        ],
+        faqPrivacyTitle: "Privacidad y qué hace y no hace esta app",
+        faqPrivacySteps: [
+          "Trust This? es una ayuda orientativa sin garantía; no sustituye a emergencias ni a asesoría médica o legal.",
+          "La app no llama ni avisa automáticamente a emergencias en segundo plano; llama tú en caso de peligro.",
+          "El texto revisado se envía para analizarse. La ubicación solo se obtiene si pulsas el botón voluntario y nunca se envía sola a emergencias."
         ]
       },
       it: {
@@ -1285,6 +1338,7 @@
         checkBtn: "Controlla ora",
         checkingBtn: "Controllo in corso...",
         disclaimer: "Supporto amichevole, non una garanzia (anche sulle stime IA). Non condividere mai password, PIN o dati carta. In pericolo immediato, usa Aiuto in alto a destra.",
+        privacyFooterNote: "Privacy e uso: il testo inserito viene inviato per il controllo; la posizione viene chiesta solo su tuo clic e mai inviata automaticamente. Non è consulenza legale o medica.",
         voiceOnlyNotice: "Voce amichevole attiva — lettura calma nella tua lingua.",
         speakBtn: "Ascolta con voce amichevole",
         stopSpeakBtn: "Ferma voce",
@@ -1310,6 +1364,12 @@
         faqCallSteps: [
           "Non sei solo/a. Apri Aiuto in alto a destra per numeri di ascolto e crisi nel tuo Paese.",
           "In caso di pericolo immediato, chiama subito il numero di emergenza del tuo Paese."
+        ],
+        faqPrivacyTitle: "Privacy e limiti di questa app",
+        faqPrivacySteps: [
+          "Trust This? è un supporto senza garanzie; non sostituisce i soccorsi né consulenze mediche o legali.",
+          "L'app non chiama né avvisa automaticamente i soccorsi in background; chiama tu in caso di pericolo.",
+          "Il testo controllato viene inviato per l'analisi. La posizione viene letta solo su clic volontario e non viene mai inviata automaticamente ai soccorsi."
         ]
       },
       pt: {
@@ -1374,6 +1434,7 @@
         checkBtn: "Verificar agora",
         checkingBtn: "A verificar com calma...",
         disclaimer: "Ajuda orientativa, sem garantia (incluindo estimativas de IA). Nunca partilhes palavras-passe, PIN ou dados do cartão. Em perigo imediato, usa Ajuda em cima à direita.",
+        privacyFooterNote: "Privacidade e uso: o texto inserido é enviado para avaliação; a localização só é pedida ao clicar e nunca é enviada automaticamente. Não é aconselhamento jurídico ou médico.",
         voiceOnlyNotice: "Voz amigável ativa — a ler a resposta com calma no teu idioma.",
         speakBtn: "Ouvir com voz amigável",
         stopSpeakBtn: "Parar voz",
@@ -1399,6 +1460,12 @@
         faqCallSteps: [
           "Não estás sozinho/a. Abre Ajuda em cima à direita para linhas de apoio no teu país.",
           "Em perigo imediato, liga logo para o número de emergência do teu país."
+        ],
+        faqPrivacyTitle: "Privacidade e limites desta app",
+        faqPrivacySteps: [
+          "O Trust This? é um apoio sem garantias; não substitui emergência, apoio médico ou aconselhamento jurídico.",
+          "A app não liga nem aciona emergências automaticamente em segundo plano; liga diretamente em caso de perigo.",
+          "O texto verificado é enviado para análise. A localização só é obtida ao clicar no botão voluntário e nunca é enviada automaticamente para emergências."
         ]
       }
     };
@@ -2150,6 +2217,7 @@
       document.getElementById("replyVoiceBtn").textContent = copy.replyVoice;
       document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
       document.getElementById("disclaimerText").textContent = copy.disclaimer;
+      document.getElementById("privacyFooterNote").textContent = copy.privacyFooterNote;
       document.getElementById("voiceOnlyNotice").textContent = copy.voiceOnlyNotice;
       document.getElementById("speakBtn").textContent = copy.speakBtn;
       document.getElementById("stopSpeakBtn").textContent = copy.stopSpeakBtn;
@@ -2187,6 +2255,8 @@
       document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
       document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
       document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqPrivacyTitle").textContent = copy.faqPrivacyTitle;
+      document.getElementById("faqPrivacySteps").innerHTML = copy.faqPrivacySteps.map(s => `<li>${s}</li>`).join("");
     }
 
     inputText.addEventListener("input", () => {
