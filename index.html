@@ -133,7 +133,7 @@
       position: absolute;
       right: 0;
       top: calc(100% + 8px);
-      width: min(360px, 90vw);
+      width: min(370px, 90vw);
       max-height: 76vh;
       overflow-y: auto;
       background: rgba(12, 17, 33, 0.98);
@@ -216,7 +216,7 @@
     }
 
     .welcome-title {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       margin: 0 0 6px;
       color: #f8fafc;
     }
@@ -224,8 +224,24 @@
     .welcome-copy {
       font-size: 0.9rem;
       color: var(--muted);
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       line-height: 1.45;
+    }
+
+    .feature-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .feature-pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #dbeafe;
     }
 
     .selectors-grid {
@@ -503,7 +519,7 @@
     <div class="top-header">
       <div class="brand-block">
         <h1 id="mainTitle">Trust This?</h1>
-        <p id="mainSubtitle">Even rustig ademen en checken — vriendelijk, helder en op het juiste moment.</p>
+        <p id="mainSubtitle">Even rustig ademen en checken — op berichten, links, situaties en mogelijke AI.</p>
       </div>
 
       <div class="top-help-wrap">
@@ -517,12 +533,18 @@
       </div>
     </div>
 
-    <!-- Kalme eerste stap: kies je land en taal, direct met toegang tot je check en hulplijnen -->
     <div class="card" style="padding: 16px 18px; margin-bottom: 12px;">
-      <h2 class="welcome-title" id="welcomeTitle">Waar ben je nu en welke taal helpt het fijnst?</h2>
+      <h2 class="welcome-title" id="welcomeTitle">Wat is dit en waar ben je nu?</h2>
       <p class="welcome-copy" id="welcomeCopy">
-        Kies eerst je land voor de juiste lokale hulpdiensten, luister-/crisis- en meldlijnen. Je taal past zich meteen mee aan en je kunt daarna direct je vraag of bericht checken.
+        Trust This? helpt je berichten, links en verzoeken rustig te beoordelen — inclusief een inschatting of iets mogelijk door AI is gemaakt of niet. Kies je land en taal en check meteen.
       </p>
+
+      <div class="feature-strip">
+        <span class="feature-pill" id="pillModes">Tekst · Foto · Document · Spraak</span>
+        <span class="feature-pill" id="pillAiCheck">AI- &amp; signaalcheck</span>
+        <span class="feature-pill" id="pillVoice">Tekst &amp; vriendelijke stem</span>
+        <span class="feature-pill" id="pillHelp">Directe hulplijnen</span>
+      </div>
 
       <div class="selectors-grid">
         <div>
@@ -539,9 +561,43 @@
             <option value="AT">Österreich (AT)</option>
             <option value="ES">España (ES)</option>
             <option value="IT">Italia (IT)</option>
+            <option value="PT">Portugal (PT)</option>
+            <option value="SE">Sverige (SE)</option>
+            <option value="NO">Norge (NO)</option>
+            <option value="DK">Danmark (DK)</option>
+            <option value="FI">Suomi / Finland (FI)</option>
+            <option value="IE">Ireland (IE)</option>
+            <option value="PL">Polska (PL)</option>
+            <option value="UA">Україна / Ukraine (UA)</option>
+            <option value="TR">Türkiye (TR)</option>
+            <option value="IL">Israel (IL)</option>
+            <option value="SA">Saudi Arabia (SA)</option>
+            <option value="AE">United Arab Emirates (AE)</option>
+            <option value="EG">Egypt (EG)</option>
+            <option value="MA">Morocco (MA)</option>
+            <option value="NG">Nigeria (NG)</option>
+            <option value="ZA">South Africa (ZA)</option>
+            <option value="KE">Kenya (KE)</option>
+            <option value="IN">India (IN)</option>
+            <option value="CN">China (CN)</option>
+            <option value="JP">Japan (JP)</option>
+            <option value="KR">South Korea (KR)</option>
+            <option value="TW">Taiwan (TW)</option>
+            <option value="HK">Hong Kong (HK)</option>
+            <option value="SG">Singapore (SG)</option>
+            <option value="ID">Indonesia (ID)</option>
+            <option value="TH">Thailand (TH)</option>
+            <option value="VN">Vietnam (VN)</option>
+            <option value="PH">Philippines (PH)</option>
             <option value="AU">Australia (AU)</option>
             <option value="NZ">New Zealand (NZ)</option>
-            <option value="INT">Internationaal / Wereldwijd</option>
+            <option value="BR">Brasil (BR)</option>
+            <option value="AR">Argentina (AR)</option>
+            <option value="CL">Chile (CL)</option>
+            <option value="CO">Colombia (CO)</option>
+            <option value="PE">Peru (PE)</option>
+            <option value="MX">México (MX)</option>
+            <option value="INT">Elk ander land / Wereldwijd</option>
           </select>
         </div>
 
@@ -554,6 +610,7 @@
             <option value="de">Deutsch</option>
             <option value="es">Español</option>
             <option value="it">Italiano</option>
+            <option value="pt">Português</option>
           </select>
         </div>
       </div>
@@ -575,7 +632,7 @@
         </div>
 
         <div id="panelText" class="mode-panel">
-          <textarea id="inputText" placeholder="Plak of typ hier een bericht, link, betaalverzoek of situatie die je wilt checken..."></textarea>
+          <textarea id="inputText" placeholder="Plak of typ een bericht, link, betaalverzoek of tekst om signalen en mogelijke AI te checken..."></textarea>
 
           <div id="inlineAnswerSlot" class="inline-answer-box hidden">
             <div class="inline-answer-top">
@@ -592,7 +649,7 @@
 
             <div id="writtenResult">
               <p id="summaryText" style="margin: 8px 0;"></p>
-              <h2 id="signalsHeading">Waarom dit opvalt</h2>
+              <h2 id="signalsHeading">Waarom dit opvalt (incl. AI-signalen)</h2>
               <ul id="signalsList"></ul>
               <h2 id="actionsHeading">Wat je nu kunt doen</h2>
               <ul id="actionsList"></ul>
@@ -637,7 +694,7 @@
         <button type="button" class="primary-btn" id="checkBtn">Check dit nu</button>
 
         <p class="disclaimer" id="disclaimerText">
-          Vriendelijk hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar of nood: bel meteen de hulpdiensten via Hulplijnen rechtsboven.
+          Hulpmiddel, geen garantie (ook bij AI-inschattingen). Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.
         </p>
       </div>
     </div>
@@ -675,21 +732,25 @@
         catCrisis: "Zelfmoordpreventie & Luisterlijn",
         catFraud: "Fraude, Kaarten & Tiplijnen",
         callLabel: "Bel",
-        siteLabel: "Site",
-        welcomeTitle: "Waar ben je nu en welke taal helpt het fijnst?",
-        welcomeCopy: "Kies eerst je land voor de juiste lokale hulpdiensten, luister-/crisis- en meldlijnen. Je taal past zich meteen mee aan en je kunt daarna direct je vraag of bericht checken.",
+        siteLabel: "Site / Gids",
+        welcomeTitle: "Wat is dit en waar ben je nu?",
+        welcomeCopy: "Trust This? helpt je berichten, links en verzoeken rustig te beoordelen — inclusief een inschatting of iets mogelijk door AI is gemaakt of niet. Kies je land en taal en check meteen.",
+        pillModes: "Tekst · Foto · Document · Spraak",
+        pillAiCheck: "AI- & signaalcheck",
+        pillVoice: "Tekst & vriendelijke stem",
+        pillHelp: "Directe hulplijnen",
         countryLabel: "1. Kies je land",
         langLabel: "2. Taal van de app",
         tabCheck: "Bericht of vraag checken",
         tabHelp: "Rustige hulpstappen",
         mainTitle: "Trust This?",
-        mainSubtitle: "Even rustig ademen en checken — vriendelijk, helder en op het juiste moment.",
+        mainSubtitle: "Even rustig ademen en checken — op berichten, links, situaties en mogelijke AI.",
         shareLabel: "Hoe wil je het delen?",
         modeText: "Tekst",
         modePhoto: "Foto",
         modeDoc: "Document",
         modeVoice: "Spraak",
-        inputPlaceholder: "Plak of typ hier een bericht, link, betaalverzoek of situatie die je wilt checken...",
+        inputPlaceholder: "Plak of typ een bericht, link, betaalverzoek of tekst om signalen en mogelijke AI te checken...",
         newCheckBtn: "Nieuw bericht checken",
         photoChoose: "Kies een foto of screenshot",
         photoNone: "Nog geen foto gekozen.",
@@ -714,11 +775,11 @@
         replyVoice: "Vriendelijke stem",
         checkBtn: "Check dit nu",
         checkingBtn: "Rustig aan het checken...",
-        disclaimer: "Vriendelijk hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar of nood: bel meteen de hulpdiensten via Hulplijnen rechtsboven.",
+        disclaimer: "Hulpmiddel, geen garantie (ook bij AI-inschattingen). Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.",
         voiceOnlyNotice: "Vriendelijke stem staat aan — de app leest het antwoord rustig voor in jouw taal.",
         speakBtn: "Luister met vriendelijke stem",
         stopSpeakBtn: "Stop stem",
-        signalsHeading: "Waarom dit opvalt",
+        signalsHeading: "Waarom dit opvalt (incl. AI-signalen)",
         actionsHeading: "Wat je nu kunt doen",
         emptyInputAlert: "Vul eerst tekst in, kies een foto/document of spreek iets in.",
         errorPrefix: "Er ging iets mis tijdens het checken.",
@@ -750,21 +811,25 @@
         catCrisis: "Suicide Prevention & Crisis Support",
         catFraud: "Fraud, Card Blocking & Tip Lines",
         callLabel: "Call",
-        siteLabel: "Site",
-        welcomeTitle: "Where are you right now, and which language feels easiest?",
-        welcomeCopy: "Choose your country first for local emergency, crisis/listening, and fraud/tip lines. Your language updates automatically and you can check your message right away.",
+        siteLabel: "Site / Guide",
+        welcomeTitle: "What is this and where are you right now?",
+        welcomeCopy: "Trust This? helps you calmly check messages, links, and requests — including an estimate of whether something may be AI-generated or not. Pick your country and language and check right away.",
+        pillModes: "Text · Photo · Document · Voice",
+        pillAiCheck: "AI & signal check",
+        pillVoice: "Text & friendly voice",
+        pillHelp: "Direct helplines",
         countryLabel: "1. Choose your country",
         langLabel: "2. App language",
         tabCheck: "Check Message or Question",
         tabHelp: "Calm Help Steps",
         mainTitle: "Trust This?",
-        mainSubtitle: "Take a calm breath and check — friendly, clear, and right when you need it.",
+        mainSubtitle: "Take a calm breath and check — messages, links, situations, and possible AI.",
         shareLabel: "How do you want to share it?",
         modeText: "Text",
         modePhoto: "Photo",
         modeDoc: "Document",
         modeVoice: "Voice",
-        inputPlaceholder: "Paste or type a message, link, payment request, or situation to check...",
+        inputPlaceholder: "Paste or type a message, link, payment request, or text to check signals and possible AI...",
         newCheckBtn: "Check another message",
         photoChoose: "Choose a photo or screenshot",
         photoNone: "No photo selected yet.",
@@ -789,11 +854,11 @@
         replyVoice: "Friendly Voice",
         checkBtn: "Check This Now",
         checkingBtn: "Checking calmly...",
-        disclaimer: "Friendly decision helper, not a guarantee. Never share passwords, PIN codes, or card details. In immediate danger, call emergency services via Helplines top-right.",
+        disclaimer: "Helper, not a guarantee (including AI estimates). Never share passwords, PIN codes, or card details. In immediate danger, call Helplines top-right.",
         voiceOnlyNotice: "Friendly Voice mode is active — reading the answer calmly in your language.",
         speakBtn: "Listen with Friendly Voice",
         stopSpeakBtn: "Stop Voice",
-        signalsHeading: "Why This Stands Out",
+        signalsHeading: "Why This Stands Out (incl. AI Signals)",
         actionsHeading: "What To Do Next",
         emptyInputAlert: "Please enter text, choose a photo/document, or speak first.",
         errorPrefix: "Something went wrong while checking.",
@@ -825,21 +890,25 @@
         catCrisis: "Prévention suicide & Écoute",
         catFraud: "Fraude, Blocage & Signalements",
         callLabel: "Appeler",
-        siteLabel: "Site",
-        welcomeTitle: "Où êtes-vous et quelle langue vous aide le mieux ?",
-        welcomeCopy: "Choisissez d'abord votre pays pour les urgences locales, lignes d'écoute/crise et signalements. La langue s'adapte et vous pouvez vérifier juste après.",
+        siteLabel: "Site / Guide",
+        welcomeTitle: "De quoi s'agit-il et où êtes-vous ?",
+        welcomeCopy: "Trust This? vous aide à vérifier calmement messages, liens et demandes — y compris une estimation si le contenu semble généré par IA ou non. Choisissez pays et langue et vérifiez.",
+        pillModes: "Texte · Photo · Document · Voix",
+        pillAiCheck: "Signaux & piste IA",
+        pillVoice: "Texte & voix amicale",
+        pillHelp: "Lignes d'aide directes",
         countryLabel: "1. Choisissez votre pays",
         langLabel: "2. Langue de l'app",
         tabCheck: "Vérifier un message",
         tabHelp: "Étapes d'aide",
         mainTitle: "Trust This ?",
-        mainSubtitle: "Soufflez calmement et vérifiez — bienveillant, clair et au bon moment.",
+        mainSubtitle: "Soufflez calmement et vérifiez — messages, liens, situations et piste IA.",
         shareLabel: "Comment souhaitez-vous partager ?",
         modeText: "Texte",
         modePhoto: "Photo",
         modeDoc: "Document",
         modeVoice: "Voix",
-        inputPlaceholder: "Collez ou saisissez un message, lien, demande de paiement ou situation...",
+        inputPlaceholder: "Collez ou saisissez un message, lien, demande de paiement ou texte pour vérifier...",
         newCheckBtn: "Vérifier un autre message",
         photoChoose: "Choisir une photo ou capture d'écran",
         photoNone: "Aucune photo sélectionnée.",
@@ -864,11 +933,11 @@
         replyVoice: "Voix amicale",
         checkBtn: "Vérifier maintenant",
         checkingBtn: "Vérification en cours...",
-        disclaimer: "Outil d'aide bienveillant, sans garantie. Ne partagez jamais mots de passe, codes PIN ou cartes. En cas d'urgence vitale, appelez les secours via Lignes d'aide en haut à droite.",
+        disclaimer: "Outil d'aide, sans garantie (y compris l'estimation IA). Ne partagez jamais mots de passe, codes PIN ou cartes. En urgence, utilisez Lignes d'aide en haut à droite.",
         voiceOnlyNotice: "Le mode Voix amicale est actif — lecture calme dans votre langue.",
         speakBtn: "Écouter avec une voix amicale",
         stopSpeakBtn: "Arrêter la voix",
-        signalsHeading: "Pourquoi cela attire l'attention",
+        signalsHeading: "Pourquoi cela attire l'attention (dont piste IA)",
         actionsHeading: "Que faire maintenant",
         emptyInputAlert: "Saisissez du texte, choisissez un fichier ou dictez un message d'abord.",
         errorPrefix: "Un problème est survenu lors de la vérification.",
@@ -900,21 +969,25 @@
         catCrisis: "Suizidprävention & Krisenhilfe",
         catFraud: "Betrug, Sperren & Meldestellen",
         callLabel: "Anrufen",
-        siteLabel: "Seite",
-        welcomeTitle: "Wo bist du gerade und welche Sprache hilft dir am besten?",
-        welcomeCopy: "Wähle zuerst dein Land für passende Notrufe, Krisen-/Telefonseelsorge und Meldestellen. Die Sprache passt sich an und du kannst direkt prüfen.",
+        siteLabel: "Seite / Guide",
+        welcomeTitle: "Was ist das hier und wo bist du gerade?",
+        welcomeCopy: "Trust This? hilft dir, Nachrichten, Links und Anfragen ruhig zu prüfen — inklusive Einschätzung, ob etwas möglicherweise per KI erstellt wurde oder nicht. Land und Sprache wählen und direkt prüfen.",
+        pillModes: "Text · Foto · Dokument · Sprache",
+        pillAiCheck: "KI- & Signalcheck",
+        pillVoice: "Text & freundliche Stimme",
+        pillHelp: "Direkte Hilfenummern",
         countryLabel: "1. Land wählen",
         langLabel: "2. App-Sprache",
         tabCheck: "Nachricht prüfen",
         tabHelp: "Ruhige Hilfeschritte",
         mainTitle: "Trust This?",
-        mainSubtitle: "Kurz durchatmen und prüfen — freundlich, klar und genau dann, wenn es zählt.",
+        mainSubtitle: "Kurz durchatmen und prüfen — Nachrichten, Links, Lagen und mögliche KI.",
         shareLabel: "Wie möchtest du teilen?",
         modeText: "Text",
         modePhoto: "Foto",
         modeDoc: "Dokument",
         modeVoice: "Sprache",
-        inputPlaceholder: "Füge hier eine Nachricht, einen Link, eine Zahlungsbitte oder Situation ein...",
+        inputPlaceholder: "Füge hier eine Nachricht, einen Link, eine Zahlungsbitte oder Text für Signal- & KI-Check ein...",
         newCheckBtn: "Neue Nachricht prüfen",
         photoChoose: "Foto oder Screenshot wählen",
         photoNone: "Noch kein Foto gewählt.",
@@ -939,11 +1012,11 @@
         replyVoice: "Freundliche Stimme",
         checkBtn: "Jetzt prüfen",
         checkingBtn: "Wird ruhig geprüft...",
-        disclaimer: "Freundliche Entscheidungshilfe, keine Garantie. Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr sofort Notruf über Hilfenummern oben rechts wählen.",
+        disclaimer: "Hilfsmittel, keine Garantie (auch bei KI-Einschätzungen). Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr sofort Hilfenummern oben rechts nutzen.",
         voiceOnlyNotice: "Freundliche Stimme ist aktiv — Antwort wird ruhig in deiner Sprache vorgelesen.",
         speakBtn: "Mit freundlicher Stimme anhören",
         stopSpeakBtn: "Stimme stoppen",
-        signalsHeading: "Warum das auffällt",
+        signalsHeading: "Warum das auffällt (inkl. KI-Signale)",
         actionsHeading: "Was du jetzt tun kannst",
         emptyInputAlert: "Bitte zuerst Text eingeben, Datei wählen oder sprechen.",
         errorPrefix: "Bei der Prüfung ist ein Fehler aufgetreten.",
@@ -975,21 +1048,25 @@
         catCrisis: "Prevención del suicidio y apoyo",
         catFraud: "Fraude, bloqueo y avisos",
         callLabel: "Llamar",
-        siteLabel: "Web",
-        welcomeTitle: "¿Dónde estás ahora y qué idioma te resulta más cómodo?",
-        welcomeCopy: "Elige primero tu país para ver emergencias locales, líneas de apoyo y fraude. El idioma se ajusta y puedes revisar tu mensaje enseguida.",
+        siteLabel: "Web / Guía",
+        welcomeTitle: "¿Qué es esto y dónde estás ahora?",
+        welcomeCopy: "Trust This? te ayuda a revisar con calma mensajes, enlaces y avisos — incluida una estimación de si algo podría ser hecho con IA o no. Elige país e idioma y revisa.",
+        pillModes: "Texto · Foto · Documento · Voz",
+        pillAiCheck: "Señales y posible IA",
+        pillVoice: "Texto y voz amable",
+        pillHelp: "Ayuda directa",
         countryLabel: "1. Elige tu país",
         langLabel: "2. Idioma de la app",
         tabCheck: "Revisar mensaje",
         tabHelp: "Pasos de ayuda",
         mainTitle: "Trust This?",
-        mainSubtitle: "Respira con calma y revisa — amable, claro y cuando más lo necesitas.",
+        mainSubtitle: "Respira con calma y revisa — mensajes, enlaces, situaciones y posible IA.",
         shareLabel: "¿Cómo quieres compartirlo?",
         modeText: "Texto",
         modePhoto: "Foto",
         modeDoc: "Documento",
         modeVoice: "Voz",
-        inputPlaceholder: "Pega o escribe aquí un mensaje, enlace, solicitud de pago o situación...",
+        inputPlaceholder: "Pega o escribe un mensaje, enlace, pago o texto para revisar señales y posible IA...",
         newCheckBtn: "Revisar otro mensaje",
         photoChoose: "Elegir foto o captura",
         photoNone: "Aún no has elegido foto.",
@@ -1014,11 +1091,11 @@
         replyVoice: "Voz amable",
         checkBtn: "Revisar ahora",
         checkingBtn: "Revisando con calma...",
-        disclaimer: "Ayuda orientativa, sin garantía. Nunca compartas contraseñas, PIN ni datos de tarjeta. En peligro inmediato, llama a emergencias en Ayuda arriba a la derecha.",
+        disclaimer: "Ayuda orientativa, sin garantía (tampoco en estimaciones de IA). Nunca compartas contraseñas, PIN ni datos de tarjeta. En peligro inmediato, usa Ayuda arriba a la derecha.",
         voiceOnlyNotice: "Voz amable activa — leyendo la respuesta con calma en tu idioma.",
         speakBtn: "Escuchar con voz amable",
         stopSpeakBtn: "Detener voz",
-        signalsHeading: "Por qué llama la atención",
+        signalsHeading: "Por qué llama la atención (incl. posible IA)",
         actionsHeading: "Qué puedes hacer ahora",
         emptyInputAlert: "Escribe texto, elige un archivo o dicta algo primero.",
         errorPrefix: "Ocurrió un problema al revisar.",
@@ -1050,21 +1127,25 @@
         catCrisis: "Prevenzione suicidio e ascolto",
         catFraud: "Frode, blocco e segnalazioni",
         callLabel: "Chiama",
-        siteLabel: "Sito",
-        welcomeTitle: "Dove ti trovi e quale lingua preferisci?",
-        welcomeCopy: "Scegli prima il tuo Paese per emergenze locali, ascolto/crisi e antifrode. La lingua si adatta e puoi controllare subito.",
+        siteLabel: "Sito / Guida",
+        welcomeTitle: "Cos'è questo sito e dove ti trovi?",
+        welcomeCopy: "Trust This? ti aiuta a valutare con calma messaggi, link e richieste — inclusa una stima se qualcosa possa essere fatto con IA o no. Scegli Paese e lingua e controlla.",
+        pillModes: "Testo · Foto · Documento · Voce",
+        pillAiCheck: "Segnali e possibile IA",
+        pillVoice: "Testo e voce amichevole",
+        pillHelp: "Aiuto diretto",
         countryLabel: "1. Scegli il Paese",
         langLabel: "2. Lingua dell'app",
         tabCheck: "Controlla messaggio",
         tabHelp: "Passi di aiuto",
         mainTitle: "Trust This?",
-        mainSubtitle: "Fai un respiro calmo e controlla — gentile, chiaro e al momento giusto.",
+        mainSubtitle: "Fai un respiro calmo e controlla — messaggi, link, situazioni e possibile IA.",
         shareLabel: "Come vuoi condividerlo?",
         modeText: "Testo",
         modePhoto: "Foto",
         modeDoc: "Documento",
         modeVoice: "Voce",
-        inputPlaceholder: "Incolla o scrivi un messaggio, link, richiesta di pagamento o situazione...",
+        inputPlaceholder: "Incolla o scrivi un messaggio, link, pagamento o testo per valutare segnali e possibile IA...",
         newCheckBtn: "Controlla un altro messaggio",
         photoChoose: "Scegli foto o screenshot",
         photoNone: "Nessuna foto scelta.",
@@ -1089,11 +1170,11 @@
         replyVoice: "Voce amichevole",
         checkBtn: "Controlla ora",
         checkingBtn: "Controllo in corso...",
-        disclaimer: "Supporto amichevole, non una garanzia. Non condividere mai password, PIN o dati carta. In pericolo immediato, chiama le emergenze in Aiuto in alto a destra.",
+        disclaimer: "Supporto amichevole, non una garanzia (anche sulle stime IA). Non condividere mai password, PIN o dati carta. In pericolo immediato, usa Aiuto in alto a destra.",
         voiceOnlyNotice: "Voce amichevole attiva — lettura calma nella tua lingua.",
         speakBtn: "Ascolta con voce amichevole",
         stopSpeakBtn: "Ferma voce",
-        signalsHeading: "Perché colpisce l'attenzione",
+        signalsHeading: "Perché colpisce l'attenzione (incl. possibile IA)",
         actionsHeading: "Cosa puoi fare ora",
         emptyInputAlert: "Inserisci del testo, scegli un file o parla prima.",
         errorPrefix: "Si è verificato un problema durante il controllo.",
@@ -1116,24 +1197,95 @@
           "Non sei solo/a. Apri Aiuto in alto a destra per numeri di ascolto e crisi nel tuo Paese.",
           "In caso di pericolo immediato, chiama subito il numero di emergenza del tuo Paese."
         ]
+      },
+      pt: {
+        htmlLang: "pt",
+        speechLang: "pt-PT",
+        topHelpBtn: "Ajuda ▾",
+        catEmergency: "Emergências",
+        catCrisis: "Prevenção ao suicídio e apoio",
+        catFraud: "Fraude, bloqueio e denúncias",
+        callLabel: "Ligar",
+        siteLabel: "Site / Guia",
+        welcomeTitle: "O que é isto e onde estás agora?",
+        welcomeCopy: "O Trust This? ajuda-te a avaliar com calma mensagens, ligações e pedidos — incluindo uma estimativa de possível criação por IA. Escolhe país e idioma e verifica já.",
+        pillModes: "Texto · Foto · Documento · Voz",
+        pillAiCheck: "Sinais e possível IA",
+        pillVoice: "Texto e voz amigável",
+        pillHelp: "Ajuda direta",
+        countryLabel: "1. Escolhe o teu país",
+        langLabel: "2. Idioma da app",
+        tabCheck: "Verificar mensagem",
+        tabHelp: "Passos de ajuda",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Respira com calma e verifica — mensagens, ligações, situações e possível IA.",
+        shareLabel: "Como queres partilhar?",
+        modeText: "Texto",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voz",
+        inputPlaceholder: "Cola ou escreve uma mensagem, ligação, pedido de pagamento ou texto para verificar...",
+        newCheckBtn: "Verificar outra mensagem",
+        photoChoose: "Escolher foto ou captura",
+        photoNone: "Nenhuma foto escolhida.",
+        photoSelected: (name, kb) => `Foto escolhida: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Opcional: adiciona contexto ou texto da foto...",
+        docChoose: "Escolher documento (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Nenhum documento escolhido.",
+        docSelected: (name, kb) => `Documento escolhido: ${name} (${kb} KB)`,
+        docPlaceholder: "O texto do documento aparecerá aqui...",
+        docAttachedFallback: (name) => `Documento "${name}" anexado. Cola linhas principais aqui se precisares.`,
+        voiceStart: "Começar a falar",
+        voiceStop: "Parar gravação",
+        voiceReady: "Toca para ditar o que disseram ou ler uma mensagem.",
+        voiceListening: "A ouvir... fala com calma e clareza.",
+        voiceDone: "Voz captada. Podes editar o texto ou tocar em Verificar agora.",
+        voiceError: "Não foi possível gravar automaticamente. Escreve abaixo.",
+        voiceUnsupported: "Ditado ao vivo não suportado neste navegador. Escreve ou cola abaixo.",
+        voicePlaceholder: "O texto ditado aparecerá aqui...",
+        replyLabel: "Como queres receber a resposta?",
+        replyBoth: "Mensagem + Voz",
+        replyText: "Apenas mensagem",
+        replyVoice: "Voz amigável",
+        checkBtn: "Verificar agora",
+        checkingBtn: "A verificar com calma...",
+        disclaimer: "Ajuda orientativa, sem garantia (incluindo estimativas de IA). Nunca partilhes palavras-passe, PIN ou dados do cartão. Em perigo imediato, usa Ajuda em cima à direita.",
+        voiceOnlyNotice: "Voz amigável ativa — a ler a resposta com calma no teu idioma.",
+        speakBtn: "Ouvir com voz amigável",
+        stopSpeakBtn: "Parar voz",
+        signalsHeading: "Porque chama a atenção (incl. possível IA)",
+        actionsHeading: "O que podes fazer agora",
+        emptyInputAlert: "Escreve texto, escolhe um ficheiro ou fala primeiro.",
+        errorPrefix: "Ocorreu um erro durante a verificação.",
+        helpTitle: "Passos de ajuda",
+        helpSubtitle: "Não precisas de fazer tudo de uma vez. Escolhe o que importa agora ou abre Ajuda em cima à direita.",
+        faqLinkTitle: "Cliquei numa ligação suspeita ou tenho dúvidas",
+        faqLinkSteps: [
+          "Respira com calma, fecha a página se parecer duvidosa e não introduzas dados.",
+          "Se introduziste uma palavra-passe, altera-a de imediato.",
+          "Dúvidas? Cola o texto em 'Verificar mensagem' para uma análise rápida."
+        ],
+        faqPayTitle: "Enviei dinheiro, partilhei um código ou dados do cartão",
+        faqPaySteps: [
+          "Contacta o banco de imediato ou usa Ajuda em cima à direita para bloquear e comunicar.",
+          "Guarda capturas da mensagem, remetente e pagamento.",
+          "Comunica às autoridades ou canal oficial em Ajuda em cima à direita."
+        ],
+        faqCallTitle: "Sinto-me sobrecarregado/a, inseguro/a ou preciso de falar",
+        faqCallSteps: [
+          "Não estás sozinho/a. Abre Ajuda em cima à direita para linhas de apoio no teu país.",
+          "Em perigo imediato, liga logo para o número de emergência do teu país."
+        ]
       }
     };
 
     const COUNTRY_DEFAULT_LANG = {
-      BE: "nl",
-      NL: "nl",
-      GB: "en",
-      US: "en",
-      CA: "en",
-      FR: "fr",
-      DE: "de",
-      CH: "de",
-      AT: "de",
-      ES: "es",
-      IT: "it",
-      AU: "en",
-      NZ: "en",
-      INT: "en"
+      BE: "nl", NL: "nl", GB: "en", US: "en", CA: "en", FR: "fr", DE: "de", CH: "de",
+      AT: "de", ES: "es", IT: "it", PT: "pt", SE: "en", NO: "en", DK: "en", FI: "en",
+      IE: "en", PL: "en", UA: "en", TR: "en", IL: "en", SA: "en", AE: "en", EG: "en",
+      MA: "fr", NG: "en", ZA: "en", KE: "en", IN: "en", CN: "en", JP: "en", KR: "en",
+      TW: "en", HK: "en", SG: "en", ID: "en", TH: "en", VN: "en", PH: "en", AU: "en",
+      NZ: "en", BR: "pt", AR: "es", CL: "es", CO: "es", PE: "es", MX: "es", INT: "en"
     };
 
     const HELPLINES_BY_COUNTRY = {
@@ -1210,4 +1362,945 @@
           { name: "SOS Amitié (FR)", sub: "Écoute bienveillante 24/7", tel: "+33972394050", disp: "09 72 39 40 50", url: "https://www.sos-amitie.com" }
         ],
         fraud: [
-          { name: "33700 & Opposition carte", sub: "SMS frauduleux et opposition carte bancaire", tel
+          { name: "33700 & Opposition carte", sub: "SMS frauduleux et opposition carte bancaire", tel: "+33892705705", disp: "+33 892 705 705", url: "https://www.33700.fr" }
+        ]
+      },
+      DE: {
+        emergency: [
+          { name: "Notruf / Polizei (DE)", sub: "Notruf 112 / Polizei-Notruf 110", tel: "112", disp: "112 / 110", url: "https://www.polizei.de" }
+        ],
+        crisis: [
+          { name: "TelefonSeelsorge (DE)", sub: "Kostenlos, anonym, rund um die Uhr", tel: "+498001110111", disp: "0800 111 0 111", url: "https://www.telefonseelsorge.de" }
+        ],
+        fraud: [
+          { name: "Sperr-Notruf Karten & Konten", sub: "Zentrale Sperrhotline in Deutschland", tel: "116116", disp: "116 116", url: "https://www.sperr-notruf.de" }
+        ]
+      },
+      CH: {
+        emergency: [
+          { name: "Notruf / Polizei (CH)", sub: "Notruf 112 / Polizei 117 / Sanität 144", tel: "112", disp: "112 / 117", url: "https://www.ch.ch" }
+        ],
+        crisis: [
+          { name: "Die Dargebotene Hand (CH)", sub: "Vertrauliche Hilfe rund um die Uhr", tel: "143", disp: "143", url: "https://www.143.ch" }
+        ],
+        fraud: [
+          { name: "NCSC / Betrug melden (CH)", sub: "Meldung von Cybervorfällen & Betrug", tel: "117", disp: "Polizei 117", url: "https://www.ncsc.admin.ch" }
+        ]
+      },
+      AT: {
+        emergency: [
+          { name: "Notruf / Polizei (AT)", sub: "Notruf 112 / Polizei 133", tel: "112", disp: "112 / 133", url: "https://www.oesterreich.gv.at" }
+        ],
+        crisis: [
+          { name: "TelefonSeelsorge Notruf (AT)", sub: "Kostenlos, anonym, 24/7", tel: "142", disp: "142", url: "https://www.telefonseelsorge.at" }
+        ],
+        fraud: [
+          { name: "Kartensperre & Cyberhilfe (AT)", sub: "Karten sperren & Betrug melden", tel: "133", disp: "Polizei 133", url: "https://www.watchlist-internet.at" }
+        ]
+      },
+      ES: {
+        emergency: [
+          { name: "Emergencias (ES)", sub: "Policía, bomberos y ambulancias (24/7)", tel: "112", disp: "112", url: "https://www.interior.gob.es" }
+        ],
+        crisis: [
+          { name: "024 Atención a la conducta suicida", sub: "Línea gratuita, confidencial y 24/7", tel: "024", disp: "024", url: "https://www.sanidad.gob.es" }
+        ],
+        fraud: [
+          { name: "INCIBE / Ayuda en ciberseguridad", sub: "Asesoramiento y ayuda ante fraudes online", tel: "017", disp: "017", url: "https://www.incibe.es" }
+        ]
+      },
+      IT: {
+        emergency: [
+          { name: "Emergenze (IT)", sub: "Numero unico di emergenza europeo (24/7)", tel: "112", disp: "112", url: "https://www.poliziadistato.it" }
+        ],
+        crisis: [
+          { name: "Telefono Amico Italia", sub: "Ascolto e supporto emotivo", tel: "+390223272327", disp: "02 2327 2327", url: "https://www.telefonoamico.it" }
+        ],
+        fraud: [
+          { name: "Polizia Postale / Commissariato PS", sub: "Segnalazione frodi informatiche e online", tel: "112", disp: "112 / Online", url: "https://www.commissariatodips.it" }
+        ]
+      },
+      PT: {
+        emergency: [
+          { name: "Emergência (PT)", sub: "Número europeu de emergência (24/7)", tel: "112", disp: "112", url: "https://www.psp.pt" }
+        ],
+        crisis: [
+          { name: "SOS Voz Amiga / Linha de Apoio", sub: "Escuta e apoio emocional confidencial", tel: "112", disp: "112 / Linha", url: "https://findahelpline.com/countries/pt" }
+        ],
+        fraud: [
+          { name: "Polícia Judiciária / Cibercrime", sub: "Comunicação de fraudes online e bancárias", tel: "112", disp: "112 / Online", url: "https://www.policiajudiciaria.pt" }
+        ]
+      },
+      SE: {
+        emergency: [
+          { name: "Nödnummer (SE)", sub: "Akut polis, ambulans och räddningstjänst", tel: "112", disp: "112", url: "https://www.112.se" }
+        ],
+        crisis: [
+          { name: "Mind Självmordslinjen (SE)", sub: "Stöd och samtal dygnet runt", tel: "90101", disp: "90101", url: "https://mind.se" }
+        ],
+        fraud: [
+          { name: "Polisen / Bedrägeri (SE)", sub: "Anmäl bedrägeri och spärrkort", tel: "11414", disp: "114 14", url: "https://polisen.se" }
+        ]
+      },
+      NO: {
+        emergency: [
+          { name: "Nødnummer (NO)", sub: "Politi 112 / Brann 110 / Ambulanse 113", tel: "112", disp: "112 / 113", url: "https://www.politiet.no" }
+        ],
+        crisis: [
+          { name: "Mental Helse / Krisetelefonen", sub: "Gratis og døgnåpen støtte", tel: "116123", disp: "116 123", url: "https://mentalhelse.no" }
+        ],
+        fraud: [
+          { name: "Politiet / Svindel (NO)", sub: "Rapporter svindel og sperr kort", tel: "02800", disp: "02800", url: "https://www.politiet.no" }
+        ]
+      },
+      DK: {
+        emergency: [
+          { name: "Alarmcentralen (DK)", sub: "Politi, brand og ambulance (24/7)", tel: "112", disp: "112", url: "https://politi.dk" }
+        ],
+        crisis: [
+          { name: "Livslinien (DK)", sub: "Rådgivning og støtte (24/7)", tel: "70201201", disp: "70 201 201", url: "https://livslinien.dk" }
+        ],
+        fraud: [
+          { name: "Politi / Svindel (DK)", sub: "Anmeld svindel og spær kort", tel: "114", disp: "114", url: "https://politi.dk" }
+        ]
+      },
+      FI: {
+        emergency: [
+          { name: "Hätänumero (FI)", sub: "Poliisi, ensihoito ja pelastus (24/7)", tel: "112", disp: "112", url: "https://112.fi" }
+        ],
+        crisis: [
+          { name: "MIELI Kriisipuhelin (FI)", sub: "Kriisiapua ympäri vuorokauden", tel: "+358925250111", disp: "09 2525 0111", url: "https://mieli.fi" }
+        ],
+        fraud: [
+          { name: "Poliisi / Rikosilmoitus (FI)", sub: "Ilmoita petoksesta ja sulje kortit", tel: "112", disp: "112 / Poliisi", url: "https://poliisi.fi" }
+        ]
+      },
+      IE: {
+        emergency: [
+          { name: "Emergency (Ireland)", sub: "Garda, fire, ambulance (24/7)", tel: "112", disp: "112 / 999", url: "https://www.garda.ie" }
+        ],
+        crisis: [
+          { name: "Samaritans Ireland", sub: "24/7 confidential support", tel: "116123", disp: "116 123", url: "https://www.samaritans.org" }
+        ],
+        fraud: [
+          { name: "FraudSMART / Garda", sub: "Fraud advice and reporting", tel: "112", disp: "112 / Garda", url: "https://www.fraudsmart.ie" }
+        ]
+      },
+      PL: {
+        emergency: [
+          { name: "Numer alarmowy (PL)", sub: "Policja, pogotowie, straż pożarna (24/7)", tel: "112", disp: "112", url: "https://www.gov.pl/web/112" }
+        ],
+        crisis: [
+          { name: "Wsparcie kryzysowe (PL)", sub: "Pomoc psychologiczna i kryzysowa", tel: "112", disp: "112 / Pomoc", url: "https://findahelpline.com/countries/pl" }
+        ],
+        fraud: [
+          { name: "CERT Polska / Policja", sub: "Zgłaszanie oszustw i incydentów", tel: "112", disp: "112 / CERT", url: "https://incydent.cert.pl" }
+        ]
+      },
+      UA: {
+        emergency: [
+          { name: "Екстрені служби (UA)", sub: "Єдиний номер екстреної допомоги", tel: "112", disp: "112", url: "https://findahelpline.com/countries/ua" }
+        ],
+        crisis: [
+          { name: "Lifeline Ukraine", sub: "24/7 confidential crisis support", tel: "7333", disp: "7333", url: "https://lifelineukraine.com" }
+        ],
+        fraud: [
+          { name: "Кіберполіція України", sub: "Повідомити про шахрайство онлайн", tel: "112", disp: "112 / Онлайн", url: "https://ticket.cyberpolice.gov.ua" }
+        ]
+      },
+      TR: {
+        emergency: [
+          { name: "Acil Çağrı (TR)", sub: "Polis, ambulans, itfaiye (7/24)", tel: "112", disp: "112", url: "https://www.icisleri.gov.tr" }
+        ],
+        crisis: [
+          { name: "Sosyal Destek / Acil Yardım", sub: "Destek ve acil durum yönlendirmesi", tel: "112", disp: "112 / 183", url: "https://findahelpline.com/countries/tr" }
+        ],
+        fraud: [
+          { name: "Siber Suçlar / Güvenli İnternet", sub: "Dolandırıcılık ve siber ihbar", tel: "112", disp: "112 / E-Devlet", url: "https://www.egm.gov.tr" }
+        ]
+      },
+      IL: {
+        emergency: [
+          { name: "Emergency (Israel)", sub: "Police 100 / Ambulance 101 / Fire 102", tel: "100", disp: "100 / 101", url: "https://findahelpline.com/countries/il" }
+        ],
+        crisis: [
+          { name: "ERAN Emotional First Aid", sub: "24/7 crisis support", tel: "1201", disp: "1201", url: "https://findahelpline.com/countries/il" }
+        ],
+        fraud: [
+          { name: "Police & Card Block (IL)", sub: "Report fraud and block cards immediately", tel: "100", disp: "100 / Bank", url: "https://findahelpline.com/countries/il" }
+        ]
+      },
+      SA: {
+        emergency: [
+          { name: "Emergency (Saudi Arabia)", sub: "Unified emergency services (24/7)", tel: "999", disp: "999 / 911", url: "https://findahelpline.com/countries/sa" }
+        ],
+        crisis: [
+          { name: "Mental Health Support (SA)", sub: "National support & counselling", tel: "999", disp: "999 / Line", url: "https://findahelpline.com/countries/sa" }
+        ],
+        fraud: [
+          { name: "Cyber Crime / Bank Block (SA)", sub: "Block cards and report scams", tel: "999", disp: "999 / Bank", url: "https://findahelpline.com/countries/sa" }
+        ]
+      },
+      AE: {
+        emergency: [
+          { name: "Emergency (UAE)", sub: "Police, ambulance, rescue (24/7)", tel: "999", disp: "999", url: "https://findahelpline.com/countries/ae" }
+        ],
+        crisis: [
+          { name: "HOPE Mental Health Line", sub: "Support and crisis guidance", tel: "8004673", disp: "800 4673", url: "https://findahelpline.com/countries/ae" }
+        ],
+        fraud: [
+          { name: "Report Fraud & Block Cards", sub: "Contact bank and police immediately", tel: "999", disp: "999 / Bank", url: "https://findahelpline.com/countries/ae" }
+        ]
+      },
+      EG: {
+        emergency: [
+          { name: "Emergency (Egypt)", sub: "Police / Ambulance (24/7)", tel: "122", disp: "122 / 123", url: "https://findahelpline.com/countries/eg" }
+        ],
+        crisis: [
+          { name: "Mental Health Support (EG)", sub: "Crisis and emotional support", tel: "122", disp: "122 / Line", url: "https://findahelpline.com/countries/eg" }
+        ],
+        fraud: [
+          { name: "Fraud & Card Block (EG)", sub: "Block cards via bank and report", tel: "122", disp: "122 / Bank", url: "https://findahelpline.com/countries/eg" }
+        ]
+      },
+      MA: {
+        emergency: [
+          { name: "Urgences / Police (MA)", sub: "Police / Secours (24/7)", tel: "19", disp: "19 / 15", url: "https://findahelpline.com/countries/ma" }
+        ],
+        crisis: [
+          { name: "Écoute & Aide (MA)", sub: "Soutien et orientation locale", tel: "19", disp: "19 / Guide", url: "https://findahelpline.com/countries/ma" }
+        ],
+        fraud: [
+          { name: "Opposition carte & Fraude", sub: "Bloquez votre carte via votre banque", tel: "19", disp: "19 / Banque", url: "https://findahelpline.com/countries/ma" }
+        ]
+      },
+      NG: {
+        emergency: [
+          { name: "Emergency (Nigeria)", sub: "National emergency response (24/7)", tel: "112", disp: "112", url: "https://findahelpline.com/countries/ng" }
+        ],
+        crisis: [
+          { name: "Crisis & Listening Support (NG)", sub: "Confidential support resources", tel: "112", disp: "112 / Guide", url: "https://findahelpline.com/countries/ng" }
+        ],
+        fraud: [
+          { name: "Bank Block & Fraud Report", sub: "Block cards immediately via bank", tel: "112", disp: "112 / Bank", url: "https://findahelpline.com/countries/ng" }
+        ]
+      },
+      ZA: {
+        emergency: [
+          { name: "Emergency (South Africa)", sub: "Mobile 112 / Ambulance 10177 / Police 10111", tel: "112", disp: "112 / 10111", url: "https://findahelpline.com/countries/za" }
+        ],
+        crisis: [
+          { name: "SADAG Suicide Crisis Helpline", sub: "24/7 toll-free crisis support", tel: "0800567567", disp: "0800 567 567", url: "https://www.sadag.org" }
+        ],
+        fraud: [
+          { name: "SA Fraud / Card Blocking", sub: "Block cards immediately via bank & SAFPS", tel: "10111", disp: "10111 / Bank", url: "https://findahelpline.com/countries/za" }
+        ]
+      },
+      KE: {
+        emergency: [
+          { name: "Emergency (Kenya)", sub: "Emergency response (24/7)", tel: "999", disp: "999 / 112", url: "https://findahelpline.com/countries/ke" }
+        ],
+        crisis: [
+          { name: "Befrienders Kenya / Crisis", sub: "Support and listening help", tel: "+254722178177", disp: "0722 178 177", url: "https://findahelpline.com/countries/ke" }
+        ],
+        fraud: [
+          { name: "Fraud & Card Block (KE)", sub: "Block cards/accounts via bank immediately", tel: "999", disp: "999 / Bank", url: "https://findahelpline.com/countries/ke" }
+        ]
+      },
+      IN: {
+        emergency: [
+          { name: "Emergency (India)", sub: "Unified emergency response (24/7)", tel: "112", disp: "112", url: "https://findahelpline.com/countries/in" }
+        ],
+        crisis: [
+          { name: "Tele-MANAS / Crisis Support", sub: "National mental health & crisis helpline", tel: "14416", disp: "14416", url: "https://findahelpline.com/countries/in" }
+        ],
+        fraud: [
+          { name: "Cyber Crime / Card Block (IN)", sub: "Report financial fraud & block cards", tel: "1930", disp: "1930 / 112", url: "https://findahelpline.com/countries/in" }
+        ]
+      },
+      CN: {
+        emergency: [
+          { name: "Emergency (China)", sub: "Police 110 / Medical 120 / Mobile 112", tel: "110", disp: "110 / 120", url: "https://findahelpline.com/countries/cn" }
+        ],
+        crisis: [
+          { name: "Crisis & Psychological Support", sub: "Support resources in China", tel: "120", disp: "120 / Guide", url: "https://findahelpline.com/countries/cn" }
+        ],
+        fraud: [
+          { name: "Fraud Report & Card Block", sub: "Contact bank and police immediately", tel: "110", disp: "110 / Bank", url: "https://findahelpline.com/countries/cn" }
+        ]
+      },
+      JP: {
+        emergency: [
+          { name: "Emergency (Japan)", sub: "Police 110 / Ambulance & Fire 119", tel: "110", disp: "110 / 119", url: "https://findahelpline.com/countries/jp" }
+        ],
+        crisis: [
+          { name: "TELL Lifeline / Crisis Support", sub: "Support lines in Japan", tel: "119", disp: "119 / Guide", url: "https://findahelpline.com/countries/jp" }
+        ],
+        fraud: [
+          { name: "Police & Card Block (JP)", sub: "Block cards and report scams", tel: "110", disp: "110 / Bank", url: "https://findahelpline.com/countries/jp" }
+        ]
+      },
+      KR: {
+        emergency: [
+          { name: "Emergency (South Korea)", sub: "Police 112 / Fire & Medical 119", tel: "112", disp: "112 / 119", url: "https://findahelpline.com/countries/kr" }
+        ],
+        crisis: [
+          { name: "Suicide Prevention Counselling", sub: "24/7 crisis support in Korea", tel: "109", disp: "109", url: "https://findahelpline.com/countries/kr" }
+        ],
+        fraud: [
+          { name: "Police & Card Block (KR)", sub: "Report scams and block cards", tel: "112", disp: "112 / Bank", url: "https://findahelpline.com/countries/kr" }
+        ]
+      },
+      TW: {
+        emergency: [
+          { name: "Emergency (Taiwan)", sub: "Police 110 / Fire & Medical 119", tel: "119", disp: "119 / 110", url: "https://findahelpline.com/countries/tw" }
+        ],
+        crisis: [
+          { name: "Taiwan Lifeline", sub: "Crisis and emotional support", tel: "1995", disp: "1995", url: "https://findahelpline.com/countries/tw" }
+        ],
+        fraud: [
+          { name: "Anti-Fraud & Card Block (TW)", sub: "Report scams and block cards", tel: "165", disp: "165 / 110", url: "https://findahelpline.com/countries/tw" }
+        ]
+      },
+      HK: {
+        emergency: [
+          { name: "Emergency (Hong Kong)", sub: "Police, fire, ambulance (24/7)", tel: "999", disp: "999", url: "https://findahelpline.com/countries/hk" }
+        ],
+        crisis: [
+          { name: "Crisis & Listening Support (HK)", sub: "Confidential support lines", tel: "999", disp: "999 / Guide", url: "https://findahelpline.com/countries/hk" }
+        ],
+        fraud: [
+          { name: "Anti-Deception & Card Block", sub: "Block cards and report scams", tel: "18222", disp: "18222 / 999", url: "https://findahelpline.com/countries/hk" }
+        ]
+      },
+      SG: {
+        emergency: [
+          { name: "Emergency (Singapore)", sub: "Police 999 / Ambulance & Fire 995", tel: "999", disp: "999 / 995", url: "https://findahelpline.com/countries/sg" }
+        ],
+        crisis: [
+          { name: "Samaritans of Singapore", sub: "24/7 confidential crisis support", tel: "1767", disp: "1767", url: "https://findahelpline.com/countries/sg" }
+        ],
+        fraud: [
+          { name: "ScamShield & Card Block (SG)", sub: "Block cards and report scams", tel: "999", disp: "999 / Bank", url: "https://findahelpline.com/countries/sg" }
+        ]
+      },
+      ID: {
+        emergency: [
+          { name: "Emergency (Indonesia)", sub: "Emergency response (24/7)", tel: "112", disp: "112", url: "https://findahelpline.com/countries/id" }
+        ],
+        crisis: [
+          { name: "Crisis Support (Indonesia)", sub: "Support and listening lines", tel: "119", disp: "119 / 112", url: "https://findahelpline.com/countries/id" }
+        ],
+        fraud: [
+          { name: "Fraud Report & Card Block", sub: "Block cards via bank immediately", tel: "112", disp: "112 / Bank", url: "https://findahelpline.com/countries/id" }
+        ]
+      },
+      TH: {
+        emergency: [
+          { name: "Emergency (Thailand)", sub: "Police 191 / Medical 1669", tel: "191", disp: "191 / 1669", url: "https://findahelpline.com/countries/th" }
+        ],
+        crisis: [
+          { name: "Crisis Support (Thailand)", sub: "Support and counselling resources", tel: "1669", disp: "1669 / Guide", url: "https://findahelpline.com/countries/th" }
+        ],
+        fraud: [
+          { name: "Fraud & Card Block (TH)", sub: "Block cards via bank and report", tel: "191", disp: "191 / Bank", url: "https://findahelpline.com/countries/th" }
+        ]
+      },
+      VN: {
+        emergency: [
+          { name: "Emergency (Vietnam)", sub: "Police 113 / Ambulance 115", tel: "113", disp: "113 / 115", url: "https://findahelpline.com/countries/vn" }
+        ],
+        crisis: [
+          { name: "Emergency & Support (VN)", sub: "Local emergency and support guide", tel: "115", disp: "115 / Guide", url: "https://findahelpline.com/countries/vn" }
+        ],
+        fraud: [
+          { name: "Fraud & Card Block (VN)", sub: "Contact bank immediately to block cards", tel: "113", disp: "113 / Bank", url: "https://findahelpline.com/countries/vn" }
+        ]
+      },
+      PH: {
+        emergency: [
+          { name: "Emergency (Philippines)", sub: "National emergency hotline (24/7)", tel: "911", disp: "911", url: "https://findahelpline.com/countries/ph" }
+        ],
+        crisis: [
+          { name: "Crisis Support (Philippines)", sub: "Support and listening lines", tel: "911", disp: "911 / Guide", url: "https://findahelpline.com/countries/ph" }
+        ],
+        fraud: [
+          { name: "Fraud & Card Block (PH)", sub: "Block cards via bank immediately", tel: "911", disp: "911 / Bank", url: "https://findahelpline.com/countries/ph" }
+        ]
+      },
+      AU: {
+        emergency: [
+          { name: "Emergency (Australia)", sub: "Police, fire, ambulance (24/7)", tel: "000", disp: "000", url: "https://www.triplezero.gov.au" }
+        ],
+        crisis: [
+          { name: "Lifeline Australia", sub: "24/7 crisis support and suicide prevention", tel: "131114", disp: "13 11 14", url: "https://www.lifeline.org.au" }
+        ],
+        fraud: [
+          { name: "Scamwatch (Australia)", sub: "Information & reporting for scams", tel: "000", disp: "000 / Online", url: "https://www.scamwatch.gov.au" }
+        ]
+      },
+      NZ: {
+        emergency: [
+          { name: "Emergency (New Zealand)", sub: "Police, fire, ambulance (24/7)", tel: "111", disp: "111", url: "https://www.police.govt.nz" }
+        ],
+        crisis: [
+          { name: "1737 Need to talk? (NZ)", sub: "Free 24/7 call or text support", tel: "1737", disp: "1737", url: "https://1737.org.nz" }
+        ],
+        fraud: [
+          { name: "Netsafe (New Zealand)", sub: "Online safety and scam support", tel: "0508638723", disp: "0508 638 723", url: "https://www.netsafe.org.nz" }
+        ]
+      },
+      BR: {
+        emergency: [
+          { name: "Emergência (Brasil)", sub: "Polícia 190 / SAMU 192 / Bombeiros 193", tel: "190", disp: "190 / 192", url: "https://findahelpline.com/countries/br" }
+        ],
+        crisis: [
+          { name: "CVV (Brasil)", sub: "Apoio emocional e prevenção do suicídio", tel: "188", disp: "188", url: "https://cvv.org.br" }
+        ],
+        fraud: [
+          { name: "Bloqueio de cartão e fraude", sub: "Avise o banco imediatamente e registre ocorrência", tel: "190", disp: "190 / Banco", url: "https://findahelpline.com/countries/br" }
+        ]
+      },
+      AR: {
+        emergency: [
+          { name: "Emergencias (Argentina)", sub: "Emergencias / Policía (24/7)", tel: "911", disp: "911", url: "https://findahelpline.com/countries/ar" }
+        ],
+        crisis: [
+          { name: "Asistencia al Suicida / Apoyo", sub: "Líneas de apoyo en Argentina", tel: "135", disp: "135 / 911", url: "https://findahelpline.com/countries/ar" }
+        ],
+        fraud: [
+          { name: "Fraude y bloqueo de tarjetas", sub: "Contacta a tu banco y denuncia", tel: "911", disp: "911 / Banco", url: "https://findahelpline.com/countries/ar" }
+        ]
+      },
+      CL: {
+        emergency: [
+          { name: "Emergencias (Chile)", sub: "Carabineros 133 / Ambulancia 131 / 911", tel: "133", disp: "133 / 911", url: "https://findahelpline.com/countries/cl" }
+        ],
+        crisis: [
+          { name: "Salud Responde / Apoyo (CL)", sub: "Orientación y apoyo emocional", tel: "6003607777", disp: "600 360 7777", url: "https://findahelpline.com/countries/cl" }
+        ],
+        fraud: [
+          { name: "Bloqueo tarjeta y denuncia", sub: "Bloquea tu tarjeta con tu banco de inmediato", tel: "133", disp: "133 / Banco", url: "https://findahelpline.com/countries/cl" }
+        ]
+      },
+      CO: {
+        emergency: [
+          { name: "Emergencias (Colombia)", sub: "Línea de emergencia nacional (24/7)", tel: "123", disp: "123 / 112", url: "https://findahelpline.com/countries/co" }
+        ],
+        crisis: [
+          { name: "Línea de apoyo emocional", sub: "Atención y orientación en Colombia", tel: "123", disp: "123 / Guía", url: "https://findahelpline.com/countries/co" }
+        ],
+        fraud: [
+          { name: "Bloqueo tarjeta y fraude", sub: "Contacta a tu banco y autoridades", tel: "123", disp: "123 / Banco", url: "https://findahelpline.com/countries/co" }
+        ]
+      },
+      PE: {
+        emergency: [
+          { name: "Emergencias (Perú)", sub: "Policía 105 / Emergencias 911", tel: "105", disp: "105 / 911", url: "https://findahelpline.com/countries/pe" }
+        ],
+        crisis: [
+          { name: "Línea 113 Salud Mental (PE)", sub: "Orientación y apoyo en salud mental", tel: "113", disp: "113", url: "https://findahelpline.com/countries/pe" }
+        ],
+        fraud: [
+          { name: "Bloqueo tarjeta y denuncia", sub: "Bloquea tarjetas en tu banco de inmediato", tel: "105", disp: "105 / Banco", url: "https://findahelpline.com/countries/pe" }
+        ]
+      },
+      MX: {
+        emergency: [
+          { name: "Emergencias (México)", sub: "Número único de emergencias (24/7)", tel: "911", disp: "911", url: "https://findahelpline.com/countries/mx" }
+        ],
+        crisis: [
+          { name: "Línea de la Vida / Apoyo", sub: "Apoyo emocional y prevención", tel: "8009112000", disp: "800 911 2000", url: "https://findahelpline.com/countries/mx" }
+        ],
+        fraud: [
+          { name: "Bloqueo tarjeta y reporte", sub: "Contacta a tu banco y policía cibernética", tel: "911", disp: "911 / Banco", url: "https://findahelpline.com/countries/mx" }
+        ]
+      },
+      INT: {
+        emergency: [
+          { name: "Local / International Emergency", sub: "112 (EU), 911 (US/CA), 999 (UK), 000 (AU)", tel: "112", disp: "112 / Local", url: "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers" }
+        ],
+        crisis: [
+          { name: "Find A Helpline (All Countries)", sub: "Free, confidential support lines worldwide", tel: "112", disp: "Directory", url: "https://findahelpline.com" }
+        ],
+        fraud: [
+          { name: "Block cards & report locally", sub: "Contact your bank immediately and local authorities", tel: "112", disp: "Bank / Local", url: "https://findahelpline.com" }
+        ]
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const countrySelect = document.getElementById("countrySelect");
+    const inputText = document.getElementById("inputText");
+    const inlineAnswerSlot = document.getElementById("inlineAnswerSlot");
+
+    const browserLang = (navigator.language || "nl").toLowerCase();
+    const regionPart = browserLang.includes("-") ? browserLang.split("-")[1].toUpperCase() : "";
+    if (regionPart && HELPLINES_BY_COUNTRY[regionPart]) {
+      countrySelect.value = regionPart;
+    } else {
+      countrySelect.value = "BE";
+    }
+
+    if (browserLang.startsWith("en")) langSelect.value = "en";
+    else if (browserLang.startsWith("fr")) langSelect.value = "fr";
+    else if (browserLang.startsWith("de")) langSelect.value = "de";
+    else if (browserLang.startsWith("es")) langSelect.value = "es";
+    else if (browserLang.startsWith("it")) langSelect.value = "it";
+    else if (browserLang.startsWith("pt")) langSelect.value = "pt";
+    else langSelect.value = COUNTRY_DEFAULT_LANG[countrySelect.value] || "nl";
+
+    let currentLang = langSelect.value;
+    let currentCountry = countrySelect.value;
+    let currentMode = "text";
+    let selectedPhoto = null;
+    let selectedDoc = null;
+    let replyMode = "both";
+    let lastSpokenText = "";
+    let isChecking = false;
+    let isListening = false;
+
+    const topHelpToggle = document.getElementById("topHelpToggle");
+    const topHelpMenu = document.getElementById("topHelpMenu");
+
+    topHelpToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = topHelpMenu.classList.contains("hidden");
+      topHelpMenu.classList.toggle("hidden", !willOpen);
+      topHelpToggle.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
+        topHelpMenu.classList.add("hidden");
+        topHelpToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    function renderTopHelpMenu(copy) {
+      const pack = HELPLINES_BY_COUNTRY[currentCountry] || HELPLINES_BY_COUNTRY.INT;
+      const renderGroup = (title, items) => {
+        if (!items || !items.length) return "";
+        return `
+          <div class="menu-category-title">${title}</div>
+          ${items.map(item => `
+            <div class="menu-item">
+              <div class="menu-item-name">${item.name}</div>
+              <div class="menu-item-sub">${item.sub}</div>
+              <div class="menu-links">
+                <a class="pill-call" href="tel:${item.tel}">${copy.callLabel}: ${item.disp}</a>
+                <a class="pill-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${copy.siteLabel}</a>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      };
+
+      document.getElementById("topHelpDynamicContent").innerHTML =
+        renderGroup(copy.catEmergency, pack.emergency) +
+        renderGroup(copy.catCrisis, pack.crisis) +
+        renderGroup(copy.catFraud, pack.fraud);
+    }
+
+    function applyUI() {
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      document.documentElement.lang = copy.htmlLang;
+
+      topHelpToggle.textContent = copy.topHelpBtn;
+      renderTopHelpMenu(copy);
+
+      document.getElementById("welcomeTitle").textContent = copy.welcomeTitle;
+      document.getElementById("welcomeCopy").textContent = copy.welcomeCopy;
+      document.getElementById("pillModes").textContent = copy.pillModes;
+      document.getElementById("pillAiCheck").textContent = copy.pillAiCheck;
+      document.getElementById("pillVoice").textContent = copy.pillVoice;
+      document.getElementById("pillHelp").textContent = copy.pillHelp;
+      document.getElementById("countryLabel").textContent = copy.countryLabel;
+      document.getElementById("langLabel").textContent = copy.langLabel;
+      document.getElementById("tabCheck").textContent = copy.tabCheck;
+      document.getElementById("tabHelp").textContent = copy.tabHelp;
+      document.getElementById("mainTitle").textContent = copy.mainTitle;
+      document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
+      document.getElementById("shareLabel").textContent = copy.shareLabel;
+      document.getElementById("modeTextBtn").textContent = copy.modeText;
+      document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
+      document.getElementById("modeDocBtn").textContent = copy.modeDoc;
+      document.getElementById("modeVoiceBtn").textContent = copy.modeVoice;
+      inputText.placeholder = copy.inputPlaceholder;
+      document.getElementById("newCheckBtn").textContent = copy.newCheckBtn;
+      document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
+      document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
+      document.getElementById("docChooseLabel").textContent = copy.docChoose;
+      document.getElementById("docText").placeholder = copy.docPlaceholder;
+      document.getElementById("voiceText").placeholder = copy.voicePlaceholder;
+      document.getElementById("replyLabel").textContent = copy.replyLabel;
+      document.getElementById("replyBothBtn").textContent = copy.replyBoth;
+      document.getElementById("replyTextBtn").textContent = copy.replyText;
+      document.getElementById("replyVoiceBtn").textContent = copy.replyVoice;
+      document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
+      document.getElementById("disclaimerText").textContent = copy.disclaimer;
+      document.getElementById("voiceOnlyNotice").textContent = copy.voiceOnlyNotice;
+      document.getElementById("speakBtn").textContent = copy.speakBtn;
+      document.getElementById("stopSpeakBtn").textContent = copy.stopSpeakBtn;
+      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
+      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
+
+      if (!selectedPhoto) {
+        document.getElementById("photoInfo").textContent = copy.photoNone;
+      } else {
+        document.getElementById("photoInfo").textContent = copy.photoSelected(
+          selectedPhoto.name,
+          Math.max(1, Math.round(selectedPhoto.size / 1024))
+        );
+      }
+
+      if (!selectedDoc) {
+        document.getElementById("docInfo").textContent = copy.docNone;
+      } else {
+        document.getElementById("docInfo").textContent = copy.docSelected(
+          selectedDoc.name,
+          Math.max(1, Math.round(selectedDoc.size / 1024))
+        );
+      }
+
+      if (!isListening) {
+        document.getElementById("voiceBtn").textContent = copy.voiceStart;
+        document.getElementById("voiceStatus").textContent = SpeechRecognition ? copy.voiceReady : copy.voiceUnsupported;
+      }
+
+      document.getElementById("helpTitle").textContent = copy.helpTitle;
+      document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
+      document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
+      document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
+      document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
+      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
+    }
+
+    countrySelect.addEventListener("change", () => {
+      currentCountry = countrySelect.value;
+      const suggestedLang = COUNTRY_DEFAULT_LANG[currentCountry];
+      if (suggestedLang && UI_COPY[suggestedLang]) {
+        currentLang = suggestedLang;
+        langSelect.value = suggestedLang;
+      }
+      applyUI();
+    });
+
+    langSelect.addEventListener("change", () => {
+      currentLang = langSelect.value;
+      applyUI();
+    });
+
+    const tabCheck = document.getElementById("tabCheck");
+    const tabHelp = document.getElementById("tabHelp");
+    const viewCheck = document.getElementById("viewCheck");
+    const viewHelp = document.getElementById("viewHelp");
+
+    tabCheck.addEventListener("click", () => {
+      tabCheck.classList.add("active");
+      tabHelp.classList.remove("active");
+      viewCheck.classList.remove("hidden");
+      viewHelp.classList.add("hidden");
+    });
+
+    tabHelp.addEventListener("click", () => {
+      tabHelp.classList.add("active");
+      tabCheck.classList.remove("active");
+      viewHelp.classList.remove("hidden");
+      viewCheck.classList.add("hidden");
+    });
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const panels = {
+      text: document.getElementById("panelText"),
+      photo: document.getElementById("panelPhoto"),
+      doc: document.getElementById("panelDoc"),
+      voice: document.getElementById("panelVoice")
+    };
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        modeButtons.forEach(b => b.classList.toggle("active", b === btn));
+        Object.entries(panels).forEach(([key, panel]) => {
+          panel.classList.toggle("hidden", key !== currentMode);
+        });
+      });
+    });
+
+    const replyButtons = document.querySelectorAll(".reply-btn");
+    replyButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        replyMode = btn.dataset.reply;
+        replyButtons.forEach(b => b.classList.toggle("active", b === btn));
+        if (replyMode === "text" && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        applyReplyVisibility();
+      });
+    });
+
+    function applyReplyVisibility() {
+      const writtenResult = document.getElementById("writtenResult");
+      const voiceOnlyNotice = document.getElementById("voiceOnlyNotice");
+      if (replyMode === "voice") {
+        writtenResult.classList.add("hidden");
+        voiceOnlyNotice.classList.remove("hidden");
+      } else {
+        writtenResult.classList.remove("hidden");
+        voiceOnlyNotice.classList.add("hidden");
+      }
+    }
+
+    function pickFriendlyVoice(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const prefix = (langCode || "nl").slice(0, 2).toLowerCase();
+      const matching = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+      const pool = matching.length ? matching : voices;
+      return pool.find(v => /natural|online|google|samantha|claire|lotte|flemish|friendly|neural/i.test(v.name)) || pool[0];
+    }
+
+    function speakTextInSelectedLang(textToSpeak) {
+      if (!("speechSynthesis" in window) || !textToSpeak) return;
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang = copy.speechLang;
+      const chosenVoice = pickFriendlyVoice(copy.speechLang);
+      if (chosenVoice) utterance.voice = chosenVoice;
+      utterance.pitch = 1.06;
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      speakTextInSelectedLang(lastSpokenText);
+    });
+
+    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("newCheckBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      inlineAnswerSlot.classList.add("hidden");
+      inputText.value = "";
+      inputText.classList.remove("hidden");
+      inputText.focus();
+    });
+
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      selectedPhoto = file;
+      applyUI();
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoPreview.src = reader.result;
+        photoPreview.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const docInput = document.getElementById("docInput");
+    const docText = document.getElementById("docText");
+
+    docInput.addEventListener("change", async () => {
+      const file = docInput.files?.[0];
+      if (!file) return;
+      selectedDoc = file;
+      applyUI();
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
+        const content = await file.text();
+        docText.value = content.slice(0, 2000);
+      } else {
+        docText.value = copy.docAttachedFallback(file.name);
+      }
+    });
+
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const voiceText = document.getElementById("voiceText");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.interimResults = true;
+
+      voiceBtn.addEventListener("click", () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        if (!isListening) {
+          recognition.lang = copy.speechLang;
+          recognition.start();
+          isListening = true;
+          voiceBtn.textContent = copy.voiceStop;
+          voiceBtn.classList.add("recording");
+          voiceStatus.textContent = copy.voiceListening;
+        } else {
+          recognition.stop();
+        }
+      });
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        voiceText.value = transcript;
+      };
+
+      recognition.onend = () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        isListening = false;
+        voiceBtn.textContent = copy.voiceStart;
+        voiceBtn.classList.remove("recording");
+        voiceStatus.textContent = copy.voiceDone;
+      };
+
+      recognition.onerror = () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        isListening = false;
+        voiceBtn.textContent = copy.voiceStart;
+        voiceBtn.classList.remove("recording");
+        voiceStatus.textContent = copy.voiceError;
+      };
+    } else {
+      voiceBtn.disabled = true;
+    }
+
+    function getPromptTextForCheck() {
+      if (currentMode === "text") return inputText.value.trim();
+      if (currentMode === "photo") {
+        const note = document.getElementById("photoNote").value.trim();
+        if (note) return note;
+        if (selectedPhoto) return `Photo attached: ${selectedPhoto.name}`;
+        return "";
+      }
+      if (currentMode === "doc") {
+        const extracted = docText.value.trim();
+        if (extracted) return extracted;
+        if (selectedDoc) return `Document attached: ${selectedDoc.name}`;
+        return "";
+      }
+      if (currentMode === "voice") return voiceText.value.trim();
+      return "";
+    }
+
+    function analyzeFallback(text) {
+      const lower = text.toLowerCase();
+      const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd|dringend|aujourd/.test(lower);
+      const hasPayment = /pay|payment|pin|code|card|iban|invoice|parcel|betaal|betaling|factuur|pakket|payer|colis/.test(lower);
+      const hasLink = /http:\/\/|https:\/\/|www\.|click here|link|klik hier|lien/.test(lower);
+      const score = (hasUrgency ? 1 : 0) + (hasPayment ? 1 : 0) + (hasLink ? 1 : 0);
+
+      if (score >= 2) {
+        return {
+          level: "red",
+          label: "RED — High Risk",
+          summary: "Multiple common scam or phishing signals were detected.",
+          signals: ["Urgency or pressure to act fast.", "Reference to payments, codes, or deliveries.", "Contains a link or call to action."],
+          actions: ["Do not click links or pay anything through this message.", "Check via an official app or website you find yourself.", "Delete the message."]
+        };
+      }
+      if (score === 1) {
+        return {
+          level: "amber",
+          label: "AMBER — Cautious / Check Carefully",
+          summary: "At least one notable signal is present. Take care.",
+          signals: ["Contains an element often used in misleading messages."],
+          actions: ["Verify the sender through a trusted channel before acting."]
+        };
+      }
+      return {
+        level: "green",
+        label: "GREEN — No Obvious Red Flags",
+        summary: "No clear scam signals stood out, though staying alert is always smart.",
+        signals: ["No immediate pressure, link, or payment request detected."],
+        actions: ["Stay cautious if money, codes, or private details are requested later."]
+      };
+    }
+
+    function renderResult(data) {
+      const badge = document.getElementById("statusBadge");
+      badge.className = "badge " + (data.level || "amber");
+      badge.textContent = data.label || "";
+
+      document.getElementById("summaryText").textContent = data.summary || "";
+      document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
+      document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+
+      lastSpokenText = [
+        data.label || "",
+        data.summary || "",
+        Array.isArray(data.signals) ? data.signals.join(". ") : "",
+        Array.isArray(data.actions) ? data.actions.join(". ") : ""
+      ].filter(Boolean).join(". ");
+
+      if (currentMode === "text") {
+        inputText.value = "";
+        inputText.classList.add("hidden");
+        inlineAnswerSlot.classList.remove("hidden");
+      }
+
+      applyReplyVisibility();
+
+      if (replyMode === "voice" || replyMode === "both") {
+        speakTextInSelectedLang(lastSpokenText);
+      }
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const text = getPromptTextForCheck();
+      if (!text) {
+        alert(copy.emptyInputAlert);
+        return;
+      }
+
+      const btn = document.getElementById("checkBtn");
+      isChecking = true;
+      btn.disabled = true;
+      btn.textContent = copy.checkingBtn;
+
+      try {
+        const res = await fetch("/api/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: text.slice(0, 2000),
+            mode: currentMode,
+            replyMode,
+            language: currentLang,
+            country: currentCountry
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          const extra = data.groqStatus ? ` (Groq ${data.groqStatus})` : "";
+          alert((data.error || copy.errorPrefix) + extra);
+        } else {
+          renderResult(data);
+        }
+      } catch (err) {
+        renderResult(analyzeFallback(text));
+      } finally {
+        isChecking = false;
+        btn.disabled = false;
+        btn.textContent = copy.checkBtn;
+      }
+    });
+
+    applyUI();
+  </script>
+</body>
+</html>
