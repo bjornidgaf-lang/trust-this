@@ -7,1616 +7,313 @@
   <meta name="theme-color" content="#0b0f17" />
   <title>Trust This?</title>
   <style>
-    :root {
-      --bg: #090c18;
-      --card: rgba(18, 24, 43, 0.9);
-      --text: #f8fafc;
-      --muted: #b8c5de;
-      --border: rgba(255, 255, 255, 0.15);
-      --accent-start: #ffbe3b;
-      --accent-mid: #ff6b8b;
-      --accent-end: #2dd4bf;
-      --green-bg: rgba(45, 212, 191, 0.16);
-      --green-text: #5eead4;
-      --amber-bg: rgba(255, 190, 59, 0.16);
-      --amber-text: #fcd34d;
-      --red-bg: rgba(251, 113, 133, 0.18);
-      --red-text: #fda4af;
-    }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #090c18;
+      color: #f8fafc;
       padding: 20px;
-      position: relative;
-      overflow-x: hidden;
     }
-
-    .lightshow {
-      position: fixed;
-      inset: -25%;
-      z-index: 0;
-      pointer-events: none;
-      filter: blur(55px);
-      opacity: 0.72;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(255, 190, 59, 0.32), transparent 42%),
-        radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.30), transparent 45%),
-        radial-gradient(circle at 75% 80%, rgba(255, 107, 139, 0.28), transparent 44%),
-        radial-gradient(circle at 25% 78%, rgba(129, 140, 248, 0.30), transparent 46%);
-    }
-
-    .app {
-      position: relative;
-      z-index: 2;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .top-header {
+    .app { max-width: 600px; margin: 0 auto; }
+    .top {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       position: relative;
-      z-index: 20;
     }
-
-    .brand-block h1 {
-      font-size: 1.55rem;
-      margin: 0 0 4px;
-      background: linear-gradient(90deg, #ffe082, #6ee7b7, #f9a8d4);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .brand-block p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .top-help-wrap {
-      position: relative;
-      flex-shrink: 0;
-      z-index: 40;
-    }
-
-    .top-help-btn {
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 190, 59, 0.48);
-      background: rgba(18, 24, 43, 0.96);
-      color: #fde68a;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .top-help-menu {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: min(370px, 90vw);
-      max-height: 76vh;
-      overflow-y: auto;
-      background: rgba(12, 17, 33, 0.99);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    h1 { margin: 0; font-size: 1.5rem; }
+    .card {
+      background: #12182b;
+      border: 1px solid rgba(255,255,255,0.15);
       border-radius: 18px;
-      padding: 14px;
-      z-index: 60;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      padding: 18px;
+      margin-bottom: 14px;
     }
-
-    .menu-category-title {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #6ee7b7;
-      font-weight: 700;
-      margin: 12px 0 6px;
-    }
-
-    .menu-category-title:first-child { margin-top: 0; }
-
-    .menu-item {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+    label { display: block; margin-bottom: 6px; color: #b8c5de; font-size: 0.9rem; }
+    select, textarea {
+      width: 100%;
+      padding: 12px;
       border-radius: 12px;
-      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #090c18;
+      color: #f8fafc;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+    textarea { min-height: 120px; }
+    button {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ffbe3b, #ff6b8b, #2dd4bf);
+      color: #090c18;
+    }
+    .btn-help {
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid rgba(255,190,59,0.45);
+      font-size: 0.9rem;
+    }
+    .btn-small {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      margin-right: 8px;
       margin-bottom: 8px;
     }
-
-    .menu-item-name { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
-    .menu-item-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-    .menu-links { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .pill-call, .pill-link {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .pill-call {
-      background: linear-gradient(135deg, #2dd4bf, #6ee7b7);
-      color: #090c18;
-    }
-
-    .pill-link {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: #fde68a;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      position: relative;
-      z-index: 3;
-    }
-
-    .gate-card { padding: 24px 20px; }
-    .gate-title { margin: 0 0 8px; font-size: 1.25rem; }
-    .gate-copy { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
-
-    .selectors-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 520px) {
-      .selectors-grid { grid-template-columns: 1fr; }
-    }
-
-    .section-label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-
-    select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.95);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .session-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .tabs { display: flex; gap: 8px; }
-
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-      color: #090c18;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      margin: 0 0 16px;
-      line-height: 1.45;
-      font-size: 0.94rem;
-    }
-
-    .input-modes, .reply-modes {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .input-modes { grid-template-columns: repeat(4, 1fr); }
-    .reply-modes { grid-template-columns: repeat(3, 1fr); }
-
-    .mode-btn, .reply-btn {
-      padding: 9px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mode-btn.active, .reply-btn.active {
-      background: rgba(45, 212, 191, 0.18);
-      border-color: var(--accent-end);
-      color: #99f6e4;
-    }
-
-    .mode-panel { margin-bottom: 12px; }
-
-    textarea {
-      width: 100%;
-      min-height: 130px;
-      padding: 13px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.85);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.96rem;
-      resize: vertical;
-      margin-bottom: 10px;
-    }
-
-    textarea::placeholder { color: #8b9bb8; }
-
-    .inline-answer-box {
-      border-radius: 16px;
-      padding: 15px;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      background: rgba(9, 12, 24, 0.9);
-      margin-bottom: 12px;
-    }
-
-    .inline-answer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
-
-    .badge.green { background: var(--green-bg); color: var(--green-text); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
-    .badge.red { background: var(--red-bg); color: var(--red-text); }
-
-    .upload-box, .voice-box {
-      border: 1px dashed rgba(255, 255, 255, 0.28);
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 8px;
+      width: 300px;
+      background: #0c1121;
+      border: 1px solid rgba(255,255,255,0.25);
       border-radius: 14px;
       padding: 14px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 10px;
+      z-index: 50;
     }
-
-    .helper-note {
-      font-size: 0.82rem;
-      color: #fde68a;
-      background: rgba(255, 190, 59, 0.1);
-      border: 1px solid rgba(255, 190, 59, 0.28);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 10px;
-      text-align: left;
-      line-height: 1.35;
-    }
-
-    .upload-label {
+    .menu a {
       display: inline-block;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: rgba(255, 190, 59, 0.18);
-      border: 1px solid rgba(255, 190, 59, 0.45);
-      color: #fde68a;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .file-info {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 8px;
-      word-break: break-word;
-    }
-
-    .preview-img {
-      max-width: 100%;
-      max-height: 200px;
-      border-radius: 12px;
-      margin-top: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .voice-btn {
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #ffbe3b, #ff6b8b);
-      color: #090c18;
+      margin-top: 6px;
+      margin-right: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      font-size: 0.85rem;
+      background: #2dd4bf;
       color: #090c18;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
     }
-
-    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .mini-btn {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .speech-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 4px; }
-
-    .speech-feedback {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .voice-only-note {
-      padding: 11px 12px;
+    .result {
+      margin-top: 14px;
+      padding: 14px;
       border-radius: 12px;
-      background: rgba(255, 190, 59, 0.12);
-      border: 1px solid rgba(255, 190, 59, 0.35);
-      color: #fde68a;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
+      background: #090c18;
+      border: 1px solid rgba(45,212,191,0.4);
     }
-
-    .disclaimer {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 10px;
-      line-height: 1.4;
-    }
-
-    h2 { font-size: 1rem; margin: 12px 0 6px; }
-    ul, ol { margin: 0; padding-left: 18px; line-height: 1.5; font-size: 0.92rem; }
-
-    details {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    summary { font-weight: 600; cursor: pointer; }
-    details ol { margin-top: 10px; }
-
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="lightshow" aria-hidden="true"></div>
-
   <div class="app">
-    <div class="top-header">
-      <div class="brand-block">
-        <h1 id="mainTitle">Trust This?</h1>
-        <p id="mainSubtitle">Choose your country &amp; language first / Kies eerst land &amp; taal</p>
+    <div class="top">
+      <div>
+        <h1 id="titleEl">Trust This?</h1>
       </div>
-
-      <div class="top-help-wrap">
-        <button type="button" class="top-help-btn" id="topHelpToggle" aria-expanded="false">
-          Helplines / Hulplijnen ▾
-        </button>
-
-        <div class="top-help-menu hidden" id="topHelpMenu" role="region" aria-label="Helplines">
-          <div id="topHelpDynamicContent"></div>
+      <div>
+        <button type="button" class="btn-help" id="helpBtn">Hulplijnen / Helplines</button>
+        <div class="menu hidden" id="helpMenu">
+          <div><strong>Spoed / Emergency:</strong></div>
+          <a href="tel:112">Bel 112</a>
+          <div style="margin-top:10px;"><strong>Zelfmoordlijn / Crisis:</strong></div>
+          <a href="tel:1813">Bel 1813 (BE)</a>
+          <a href="tel:08000113">Bel 0800-0113 (NL)</a>
+          <div style="margin-top:10px;"><strong>Fraude / Kaarten:</strong></div>
+          <a href="tel:+3278170170">Card Stop (BE)</a>
+          <a href="tel:+31887867372">Fraudehelpdesk (NL)</a>
         </div>
       </div>
     </div>
 
-    <section id="gateView" class="card gate-card">
-      <h2 class="gate-title" id="gateTitle">Select your country &amp; language / Kies eerst je land en taal</h2>
-      <p class="gate-copy" id="gateCopy">
-        Choose your country and preferred language first so you open the app in the right language for you.
-        Kies eerst je land en taal zodat je meteen de juiste versie voor jou opent.
-      </p>
+    <div class="card" id="gateCard">
+      <h2 style="margin-top:0;">Kies land en taal / Choose country &amp; language</h2>
+      <label for="countrySel">Land / Country</label>
+      <select id="countrySel">
+        <option value="BE">België / Belgique (BE)</option>
+        <option value="NL">Nederland (NL)</option>
+        <option value="GB">United Kingdom (UK)</option>
+        <option value="US">United States (US)</option>
+        <option value="FR">France (FR)</option>
+        <option value="DE">Deutschland (DE)</option>
+      </select>
 
-      <div class="selectors-grid">
-        <div>
-          <label for="countrySelect" class="section-label" id="countryLabel">Country / Land</label>
-          <select id="countrySelect">
-            <option value="BE">België / Belgique (BE)</option>
-            <option value="NL">Nederland (NL)</option>
-            <option value="GB">United Kingdom (UK)</option>
-            <option value="US">United States (US)</option>
-            <option value="CA">Canada (CA)</option>
-            <option value="FR">France (FR)</option>
-            <option value="DE">Deutschland (DE)</option>
-            <option value="CH">Schweiz / Suisse (CH)</option>
-            <option value="AT">Österreich (AT)</option>
-            <option value="ES">España (ES)</option>
-            <option value="IT">Italia (IT)</option>
-            <option value="PT">Portugal (PT)</option>
-            <option value="SE">Sverige (SE)</option>
-            <option value="NO">Norge (NO)</option>
-            <option value="DK">Danmark (DK)</option>
-            <option value="FI">Suomi / Finland (FI)</option>
-            <option value="IE">Ireland (IE)</option>
-            <option value="PL">Polska (PL)</option>
-            <option value="UA">Україна / Ukraine (UA)</option>
-            <option value="TR">Türkiye (TR)</option>
-            <option value="IL">Israel (IL)</option>
-            <option value="SA">Saudi Arabia (SA)</option>
-            <option value="AE">United Arab Emirates (AE)</option>
-            <option value="EG">Egypt (EG)</option>
-            <option value="MA">Morocco (MA)</option>
-            <option value="NG">Nigeria (NG)</option>
-            <option value="ZA">South Africa (ZA)</option>
-            <option value="KE">Kenya (KE)</option>
-            <option value="IN">India (IN)</option>
-            <option value="CN">China (CN)</option>
-            <option value="JP">Japan (JP)</option>
-            <option value="KR">South Korea (KR)</option>
-            <option value="TW">Taiwan (TW)</option>
-            <option value="HK">Hong Kong (HK)</option>
-            <option value="SG">Singapore (SG)</option>
-            <option value="ID">Indonesia (ID)</option>
-            <option value="TH">Thailand (TH)</option>
-            <option value="VN">Vietnam (VN)</option>
-            <option value="PH">Philippines (PH)</option>
-            <option value="AU">Australia (AU)</option>
-            <option value="NZ">New Zealand (NZ)</option>
-            <option value="BR">Brasil (BR)</option>
-            <option value="AR">Argentina (AR)</option>
-            <option value="CL">Chile (CL)</option>
-            <option value="CO">Colombia (CO)</option>
-            <option value="PE">Peru (PE)</option>
-            <option value="MX">México (MX)</option>
-            <option value="INT">Global / Wereldwijd</option>
-          </select>
-        </div>
+      <label for="langSel">Taal / Language</label>
+      <select id="langSel">
+        <option value="nl">Nederlands</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
 
-        <div>
-          <label for="langSelect" class="section-label" id="langLabel">Language / Taal</label>
-          <select id="langSelect">
-            <option value="en">English</option>
-            <option value="nl">Nederlands</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="es">Español</option>
-            <option value="it">Italiano</option>
-            <option value="pt">Português</option>
-            <option value="sv">Svenska</option>
-            <option value="nb">Norsk</option>
-            <option value="da">Dansk</option>
-            <option value="fi">Suomi</option>
-            <option value="pl">Polski</option>
-            <option value="uk">Українська</option>
-            <option value="tr">Türkçe</option>
-            <option value="ar">العربية</option>
-            <option value="he">עברית</option>
-            <option value="hi">हिन्दी</option>
-            <option value="zh">中文</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-            <option value="id">Bahasa Indonesia</option>
-            <option value="th">ไทย</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="tl">Tagalog</option>
-          </select>
-        </div>
+      <button type="button" class="btn-primary" id="enterBtn">Ga naar de app / Enter App →</button>
+    </div>
+
+    <div class="card hidden" id="appCard">
+      <div style="margin-bottom:12px;">
+        <span id="statusInfo" style="color:#99f6e4; font-size:0.9rem;"></span>
       </div>
+      <button type="button" class="btn-small" id="backBtn">Wijzig taal / land</button>
 
-      <button type="button" class="primary-btn" id="enterAppBtn">Enter App / Open App →</button>
-    </section>
+      <label for="msgInput" id="msgLabel">Plak of typ een bericht, link of betaalverzoek:</label>
+      <textarea id="msgInput" placeholder="Bijv. Spoed: klik op deze link om je rekening te deblokkeren..."></textarea>
 
-    <div id="mainAppContainer" class="hidden">
-      <div class="card" style="padding: 14px 16px; margin-bottom: 12px;">
-        <div class="session-bar">
-          <span id="activeSelectionLabel"></span>
-          <button type="button" class="mini-btn" id="changeLocaleBtn">Change country / language</button>
-        </div>
+      <button type="button" class="btn-primary" id="checkBtn">Check dit nu</button>
 
-        <div class="tabs">
-          <button type="button" class="tab-btn active" id="tabCheck">Check Message</button>
-          <button type="button" class="tab-btn" id="tabHelp">Help Steps</button>
-        </div>
-      </div>
-
-      <div id="viewCheck">
-        <div class="card">
-          <span class="section-label" id="shareLabel">How do you want to share?</span>
-          <div class="input-modes" role="tablist">
-            <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Text</button>
-            <button type="button" class="mode-btn" data-mode="photo" id="modePhotoBtn">Photo</button>
-            <button type="button" class="mode-btn" data-mode="doc" id="modeDocBtn">Document</button>
-            <button type="button" class="mode-btn" data-mode="voice" id="modeVoiceBtn">Voice</button>
-          </div>
-
-          <div id="panelText" class="mode-panel">
-            <textarea id="inputText" placeholder=""></textarea>
-          </div>
-
-          <div id="panelPhoto" class="mode-panel hidden">
-            <div class="upload-box">
-              <label for="photoInput" class="upload-label" id="photoChooseLabel"></label>
-              <input id="photoInput" type="file" accept="image/*" class="hidden" />
-              <div class="file-info" id="photoInfo"></div>
-              <img id="photoPreview" class="preview-img hidden" alt="Preview" />
-              <div class="helper-note" id="photoOcrNote"></div>
-            </div>
-            <textarea id="photoNote" placeholder=""></textarea>
-          </div>
-
-          <div id="panelDoc" class="mode-panel hidden">
-            <div class="upload-box">
-              <label for="docInput" class="upload-label" id="docChooseLabel"></label>
-              <input id="docInput" type="file" accept=".txt,.csv,.md,.json,.html,.pdf,.doc,.docx" class="hidden" />
-              <div class="file-info" id="docInfo"></div>
-            </div>
-            <textarea id="docText" placeholder=""></textarea>
-          </div>
-
-          <div id="panelVoice" class="mode-panel hidden">
-            <div class="voice-box">
-              <button type="button" class="voice-btn" id="voiceBtn"></button>
-              <div class="file-info" id="voiceStatus"></div>
-            </div>
-            <textarea id="voiceText" placeholder=""></textarea>
-          </div>
-
-          <div id="inlineAnswerSlot" class="inline-answer-box hidden">
-            <div class="inline-answer-top">
-              <span id="statusBadge" class="badge"></span>
-              <button type="button" class="mini-btn" id="newCheckBtn"></button>
-            </div>
-
-            <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
-
-            <div class="speech-controls">
-              <button type="button" class="mini-btn" id="speakBtn"></button>
-              <button type="button" class="mini-btn" id="stopSpeakBtn"></button>
-            </div>
-            <div class="speech-feedback" id="speechFeedback"></div>
-
-            <div id="writtenResult">
-              <p id="summaryText" style="margin: 8px 0;"></p>
-              <h2 id="signalsHeading"></h2>
-              <ul id="signalsList"></ul>
-              <h2 id="actionsHeading"></h2>
-              <ul id="actionsList"></ul>
-            </div>
-          </div>
-
-          <span class="section-label" id="replyLabel"></span>
-          <div class="reply-modes" role="group">
-            <button type="button" class="reply-btn active" data-reply="both" id="replyBothBtn"></button>
-            <button type="button" class="reply-btn" data-reply="text" id="replyTextBtn"></button>
-            <button type="button" class="reply-btn" data-reply="voice" id="replyVoiceBtn"></button>
-          </div>
-
-          <button type="button" class="primary-btn" id="checkBtn"></button>
-          <p class="disclaimer" id="disclaimerText"></p>
-        </div>
-      </div>
-
-      <div id="viewHelp" class="hidden">
-        <div class="card">
-          <h2 id="helpTitle" style="font-size: 1.25rem; margin-top: 0;"></h2>
-          <p class="subtitle" id="helpSubtitle"></p>
-
-          <details open>
-            <summary id="faqLinkTitle"></summary>
-            <ol id="faqLinkSteps"></ol>
-          </details>
-
-          <details>
-            <summary id="faqPayTitle"></summary>
-            <ol id="faqPaySteps"></ol>
-          </details>
-
-          <details>
-            <summary id="faqCallTitle"></summary>
-            <ol id="faqCallSteps"></ol>
-          </details>
-        </div>
+      <div class="result hidden" id="resultBox">
+        <div id="verdictEl" style="font-weight:700; margin-bottom:8px;"></div>
+        <div id="adviceEl" style="color:#cbd5e1; margin-bottom:12px;"></div>
+        <button type="button" class="btn-small" id="speakBtn">Luister met vriendelijke stem</button>
+        <button type="button" class="btn-small" id="stopBtn">Stop stem</button>
       </div>
     </div>
   </div>
 
   <script>
-    const FULL_COPY = {
-      en: {
-        htmlLang: "en",
-        speechLang: "en-US",
-        mainTitle: "Trust This?",
-        mainSubtitle: "Calmly check messages, links, requests, and possible AI.",
-        topHelpBtn: "Helplines ▾",
-        catEmergency: "Emergency Services",
-        catCrisis: "Crisis & Listening Support",
-        catFraud: "Fraud & Card Blocking",
-        callLabel: "Call",
-        siteLabel: "Website",
-        gateTitle: "Choose your country and language",
-        gateCopy: "Pick your country and language first, then enter the app in your language.",
-        countryLabel: "Country",
-        langLabel: "Language",
-        enterAppBtn: "Enter App →",
-        changeLocaleBtn: "Change country / language",
-        activeSelection: (country, lang) => `Country: ${country} · Language: ${lang}`,
-        tabCheck: "Check Message",
-        tabHelp: "Calm Help Steps",
-        shareLabel: "How do you want to share it?",
-        modeText: "Text",
-        modePhoto: "Photo",
-        modeDoc: "Document",
-        modeVoice: "Voice",
-        inputPlaceholder: "Paste or type a message, link, payment request, or text...",
-        newCheckBtn: "Check another message",
-        photoChoose: "Choose photo or screenshot",
-        photoNone: "No photo chosen yet.",
-        photoSelected: (name, kb) => `Photo selected: ${name} (${kb} KB)`,
-        photoOcrNote: "Note: photo text is not read automatically yet. Type or paste key text or details from the photo below so it can be checked properly.",
-        photoNotePlaceholder: "Paste or type text/details from the photo here...",
-        docChoose: "Choose document (.txt, .csv, .md, .json, .pdf, .docx)",
-        docNone: "No document chosen yet.",
-        docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
-        docPlaceholder: "Document text appears here...",
-        docAttachedFallback: (name) => `Attached "${name}". Paste key lines below if needed.`,
-        voiceStart: "Start Speaking",
-        voiceStop: "Stop Speaking",
-        voiceReady: "Tap to speak, or type/paste spoken text below.",
-        voiceListening: "Listening... speak calmly.",
-        voiceDone: "Voice captured. Edit if needed or tap Check This Now.",
-        voiceError: "Could not capture voice automatically on this browser/device. Type or paste below.",
-        voiceUnsupported: "Live speech recognition is not supported on this browser/device. Type or paste below.",
-        voicePlaceholder: "Spoken text appears here (or type/paste it here)...",
-        replyLabel: "How do you want the reply?",
-        replyBoth: "Message + Voice",
-        replyText: "Message Only",
-        replyVoice: "Friendly Voice",
-        checkBtn: "Check This Now",
-        checkingBtn: "Checking calmly...",
-        disclaimer: "Helper tool, not a guarantee. Never share passwords, PINs, or card details. In immediate danger, call Helplines top-right.",
-        voiceOnlyNotice: "Friendly Voice mode is active.",
-        speakBtn: "Listen with Friendly Voice",
-        stopSpeakBtn: "Stop Voice",
-        speechUnavailable: "Voice playback is not supported on this browser/device.",
-        speechStarted: "Reading aloud...",
-        speechStopped: "Voice stopped.",
-        speechFailed: "Could not play voice on this device. Read the written result above.",
-        signalsHeading: "Why this stands out (incl. possible AI)",
-        actionsHeading: "What to do next",
-        emptyInputAlert: "Please enter text, choose a file, or speak first.",
-        errorPrefix: "Something went wrong while checking.",
-        helpTitle: "Calm Help Steps",
-        helpSubtitle: "Take it step by step or open Helplines top-right.",
-        faqLinkTitle: "I clicked a suspicious link or feel unsure",
-        faqLinkSteps: [
-          "Take a calm breath, close the page if it feels off, and do not enter personal details.",
-          "If you entered a password, change it right away.",
-          "Paste the text in Check Message to review signals."
-        ],
-        faqPayTitle: "I sent money, shared a code, or entered card details",
-        faqPaySteps: [
-          "Contact your bank or Helplines top-right immediately to block cards.",
-          "Keep screenshots of the message, sender, and payment.",
-          "Report to local authorities via Helplines top-right."
-        ],
-        faqCallTitle: "I feel overwhelmed, unsafe, or need someone to talk to",
-        faqCallSteps: [
-          "Open Helplines top-right for free, confidential support in your country.",
-          "In immediate danger, call your country's emergency number right away."
-        ]
-      },
-      nl: {
-        htmlLang: "nl",
-        speechLang: "nl-BE",
-        mainTitle: "Trust This?",
-        mainSubtitle: "Check rustig berichten, links, verzoeken en mogelijke AI.",
-        topHelpBtn: "Hulplijnen ▾",
-        catEmergency: "Hulpdiensten & Spoed",
-        catCrisis: "Zelfmoordpreventie & Luisterlijn",
-        catFraud: "Fraude & Kaarten blokkeren",
-        callLabel: "Bel",
-        siteLabel: "Website",
-        gateTitle: "Kies eerst je land en taal",
-        gateCopy: "Kies eerst je land en taal en ga daarna de app in zodat alles meteen in jouw taal staat.",
-        countryLabel: "Land",
-        langLabel: "Taal",
-        enterAppBtn: "Ga naar de app →",
-        changeLocaleBtn: "Wijzig land / taal",
-        activeSelection: (country, lang) => `Land: ${country} · Taal: ${lang}`,
-        tabCheck: "Bericht checken",
-        tabHelp: "Rustige hulpstappen",
-        shareLabel: "Hoe wil je het delen?",
-        modeText: "Tekst",
-        modePhoto: "Foto",
-        modeDoc: "Document",
-        modeVoice: "Spraak",
-        inputPlaceholder: "Plak of typ een bericht, link, betaalverzoek of tekst...",
-        newCheckBtn: "Nieuw bericht checken",
-        photoChoose: "Kies foto of screenshot",
-        photoNone: "Nog geen foto gekozen.",
-        photoSelected: (name, kb) => `Foto gekozen: ${name} (${kb} KB)`,
-        photoOcrNote: "Let op: tekst uit een foto wordt nog niet automatisch uitgelezen. Typ of plak hieronder de tekst of wat je op de foto ziet zodat het gericht nagekeken kan worden.",
-        photoNotePlaceholder: "Typ of plak hier de tekst of wat je ziet op de foto...",
-        docChoose: "Kies document (.txt, .csv, .md, .json, .pdf, .docx)",
-        docNone: "Nog geen document gekozen.",
-        docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
-        docPlaceholder: "Documenttekst verschijnt hier...",
-        docAttachedFallback: (name) => `"${name}" toegevoegd. Plak belangrijke regels hieronder indien nodig.",
-        voiceStart: "Start inspreken",
-        voiceStop: "Stop inspreken",
-        voiceReady: "Tik om in te spreken, of typ/plak de tekst hieronder.",
-        voiceListening: "Ik luister... spreek rustig.",
-        voiceDone: "Spraak vastgelegd. Pas aan of tik op Check dit nu.",
-        voiceError: "Automatisch inspreken lukt hier niet op dit apparaat/deze browser. Typ of plak hieronder.",
-        voiceUnsupported: "Live spraakherkenning wordt hier niet ondersteund op dit apparaat/deze browser. Typ of plak hieronder.",
-        voicePlaceholder: "Ingesproken tekst verschijnt hier (of typ/plak het hier)...",
-        replyLabel: "Hoe wil je het antwoord ontvangen?",
-        replyBoth: "Bericht + Stem",
-        replyText: "Alleen bericht",
-        replyVoice: "Vriendelijke stem",
-        checkBtn: "Check dit nu",
-        checkingBtn: "Rustig aan het checken...",
-        disclaimer: "Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.",
-        voiceOnlyNotice: "Vriendelijke stem staat aan.",
-        speakBtn: "Luister met vriendelijke stem",
-        stopSpeakBtn: "Stop stem",
-        speechUnavailable: "Voorlezen wordt niet ondersteund op dit apparaat/deze browser.",
-        speechStarted: "Bezig met voorlezen...",
-        speechStopped: "Stem gestopt.",
-        speechFailed: "Kon de stem hier niet afspelen. Lees het antwoord hierboven.",
-        signalsHeading: "Waarom dit opvalt (incl. mogelijke AI)",
-        actionsHeading: "Wat je nu kunt doen",
-        emptyInputAlert: "Vul eerst tekst in, kies een bestand of spreek iets in.",
-        errorPrefix: "Er ging iets mis tijdens het checken.",
-        helpTitle: "Rustige hulpstappen",
-        helpSubtitle: "Doe het stap voor stap of open Hulplijnen rechtsboven.",
-        faqLinkTitle: "Ik heb op een verdachte link geklikt of twijfel",
-        faqLinkSteps: [
-          "Haal rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.",
-          "Heb je een wachtwoord ingevuld? Wijzig het direct.",
-          "Plak de tekst bij Bericht checken om signalen te bekijken."
-        ],
-        faqPayTitle: "Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld",
-        faqPaySteps: [
-          "Bel meteen je bank of Hulplijnen rechtsboven om kaarten te blokkeren.",
-          "Bewaar screenshots van bericht, afzender en betaling.",
-          "Doe melding via Hulplijnen rechtsboven."
-        ],
-        faqCallTitle: "Ik voel me overweldigd, onveilig of wil met iemand praten",
-        faqCallSteps: [
-          "Open Hulplijnen rechtsboven voor gratis, vertrouwelijke hulp in jouw land.",
-          "Bij direct gevaar: bel meteen het noodnummer van jouw land."
-        ]
-      },
-      fr: {
-        htmlLang: "fr",
-        speechLang: "fr-FR",
-        mainTitle: "Trust This ?",
-        mainSubtitle: "Vérifiez calmement messages, liens, demandes et piste IA.",
-        topHelpBtn: "Lignes d'aide ▾",
-        catEmergency: "Urgences & Secours",
-        catCrisis: "Prévention suicide & Écoute",
-        catFraud: "Fraude & Blocage carte",
-        callLabel: "Appeler",
-        siteLabel: "Site web",
-        gateTitle: "Choisissez d'abord votre pays et votre langue",
-        gateCopy: "Sélectionnez votre pays et votre langue avant d'entrer dans l'application.",
-        countryLabel: "Pays",
-        langLabel: "Langue",
-        enterAppBtn: "Entrer dans l'app →",
-        changeLocaleBtn: "Changer pays / langue",
-        activeSelection: (country, lang) => `Pays : ${country} · Langue : ${lang}`,
-        tabCheck: "Vérifier message",
-        tabHelp: "Étapes d'aide",
-        shareLabel: "Comment partager ?",
-        modeText: "Texte",
-        modePhoto: "Photo",
-        modeDoc: "Document",
-        modeVoice: "Voix",
-        inputPlaceholder: "Collez ou saisissez un message, lien, paiement ou texte...",
-        newCheckBtn: "Vérifier un autre message",
-        photoChoose: "Choisir photo ou capture",
-        photoNone: "Aucune photo choisie.",
-        photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
-        photoOcrNote: "Remarque : le texte d'une photo n'est pas encore lu automatiquement. Saisissez ou collez le texte ou les détails de la photo ci-dessous.",
-        photoNotePlaceholder: "Facultatif : ajoutez du contexte ou le texte de la photo...",
-        docChoose: "Choisir document (.txt, .csv, .md, .json, .pdf, .docx)",
-        docNone: "Aucun document choisi.",
-        docSelected: (name, kb) => `Document : ${name} (${kb} Ko)`,
-        docPlaceholder: "Le texte du document apparaît ici...",
-        docAttachedFallback: (name) => `"${name}" joint. Collez les lignes clés ci-dessous si besoin.`,
-        voiceStart: "Commencer à parler",
-        voiceStop: "Arrêter l'écoute",
-        voiceReady: "Appuyez pour dicter ou saisissez ci-dessous.",
-        voiceListening: "Écoute en cours... parlez calmement.",
-        voiceDone: "Voix capturée. Modifiez si besoin ou vérifiez.",
-        voiceError: "Enregistrement auto impossible ici. Écrivez ci-dessous.",
-        voiceUnsupported: "Dictée en direct non prise en charge ici. Écrivez ci-dessous.",
-        voicePlaceholder: "Le texte dicté apparaît ici...",
-        replyLabel: "Comment recevoir la réponse ?",
-        replyBoth: "Message + Voix",
-        replyText: "Message seul",
-        replyVoice: "Voix amicale",
-        checkBtn: "Vérifier maintenant",
-        checkingBtn: "Vérification en cours...",
-        disclaimer: "Outil d'aide, sans garantie. Ne partagez jamais mots de passe, PIN ou cartes. En urgence, utilisez Lignes d'aide en haut à droite.",
-        voiceOnlyNotice: "Mode Voix amicale actif.",
-        speakBtn: "Écouter avec une voix amicale",
-        stopSpeakBtn: "Arrêter la voix",
-        speechUnavailable: "La lecture vocale n'est pas prise en charge ici.",
-        speechStarted: "Lecture en cours...",
-        speechStopped: "Voix arrêtée.",
-        speechFailed: "Impossible de lire à voix haute sur cet appareil.",
-        signalsHeading: "Pourquoi cela attire l'attention (dont piste IA)",
-        actionsHeading: "Que faire maintenant",
-        emptyInputAlert: "Saisissez du texte, choisissez un fichier ou dictez d'abord.",
-        errorPrefix: "Un problème est survenu lors de la vérification.",
-        helpTitle: "Étapes d'aide",
-        helpSubtitle: "Avancez étape par étape ou ouvrez Lignes d'aide en haut à droite.",
-        faqLinkTitle: "J'ai cliqué sur un lien suspect ou j'ai un doute",
-        faqLinkSteps: [
-          "Respirez calmement, fermez la page en cas de doute et n'entrez aucune donnée.",
-          "Si un mot de passe a été saisi, changez-le immédiatement.",
-          "Collez le texte dans Vérifier message pour analyser les signaux."
-        ],
-        faqPayTitle: "J'ai envoyé de l'argent, partagé un code ou des infos de carte",
-        faqPaySteps: [
-          "Contactez votre banque ou Lignes d'aide en haut à droite immédiatement.",
-          "Gardez des captures du message, de l'expéditeur et du paiement.",
-          "Signalez via Lignes d'aide en haut à droite."
-        ],
-        faqCallTitle: "Je me sens dépassé(e), en insécurité ou j'ai besoin de parler",
-        faqCallSteps: [
-          "Ouvrez Lignes d'aide en haut à droite pour un soutien confidentiel dans votre pays.",
-          "En cas de danger immédiat, appelez directement le numéro d'urgence."
-        ]
-      },
-      de: {
-        htmlLang: "de",
-        speechLang: "de-DE",
-        mainTitle: "Trust This?",
-        mainSubtitle: "Nachrichten, Links, Anfragen und mögliche KI ruhig prüfen.",
-        topHelpBtn: "Hilfenummern ▾",
-        catEmergency: "Notruf & Rettungsdienste",
-        catCrisis: "Krisenhilfe & TelefonSeelsorge",
-        catFraud: "Betrug & Kartensperre",
-        callLabel: "Anrufen",
-        siteLabel: "Website",
-        gateTitle: "Zuerst Land und Sprache wählen",
-        gateCopy: "Wähle zuerst dein Land und deine Sprache, bevor du die App öffnest.",
-        countryLabel: "Land",
-        langLabel: "Sprache",
-        enterAppBtn: "App öffnen →",
-        changeLocaleBtn: "Land / Sprache ändern",
-        activeSelection: (country, lang) => `Land: ${country} · Sprache: ${lang}`,
-        tabCheck: "Nachricht prüfen",
-        tabHelp: "Ruhige Hilfeschritte",
-        shareLabel: "Wie möchtest du teilen?",
-        modeText: "Text",
-        modePhoto: "Foto",
-        modeDoc: "Dokument",
-        modeVoice: "Sprache",
-        inputPlaceholder: "Nachricht, Link, Zahlungsbitte oder Text einfügen...",
-        newCheckBtn: "Neue Nachricht prüfen",
-        photoChoose: "Foto oder Screenshot wählen",
-        photoNone: "Noch kein Foto gewählt.",
-        photoSelected: (name, kb) => `Foto gewählt: ${name} (${kb} KB)`,
-        photoOcrNote: "Hinweis: Text aus Fotos wird noch nicht automatisch ausgelesen. Füge unten Text oder Details aus dem Foto ein.",
-        photoNotePlaceholder: "Optional: Kontext oder Text aus dem Foto ergänzen...",
-        docChoose: "Dokument wählen (.txt, .csv, .md, .json, .pdf, .docx)",
-        docNone: "Noch kein Dokument gewählt.",
-        docSelected: (name, kb) => `Dokument: ${name} (${kb} KB)`,
-        docPlaceholder: "Dokumenttext erscheint hier...",
-        docAttachedFallback: (name) => `„${name}“ angehängt. Wichtige Zeilen unten einfügen.`,
-        voiceStart: "Sprechen starten",
-        voiceStop: "Aufnahme stoppen",
-        voiceReady: "Tippe zum Einsprechen oder tippe unten.",
-        voiceListening: "Ich höre zu... sprich ruhig.",
-        voiceDone: "Aufnahme beendet. Bei Bedarf anpassen oder prüfen.",
-        voiceError: "Sprache konnte hier nicht automatisch erfasst werden. Unten eintippen.",
-        voiceUnsupported: "Live-Spracherkennung wird hier nicht unterstützt. Unten eintippen.",
-        voicePlaceholder: "Eingesprochener Text erscheint hier...",
-        replyLabel: "Wie möchtest du die Antwort?",
-        replyBoth: "Nachricht + Stimme",
-        replyText: "Nur Nachricht",
-        replyVoice: "Freundliche Stimme",
-        checkBtn: "Jetzt prüfen",
-        checkingBtn: "Wird geprüft...",
-        disclaimer: "Hilfsmittel ohne Gewähr. Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr oben rechts Hilfenummern nutzen.",
-        voiceOnlyNotice: "Freundliche Stimme ist aktiv.",
-        speakBtn: "Mit freundlicher Stimme anhören",
-        stopSpeakBtn: "Stimme stoppen",
-        speechUnavailable: "Sprachausgabe wird hier nicht unterstützt.",
-        speechStarted: "Wird vorgelesen...",
-        speechStopped: "Stimme gestoppt.",
-        speechFailed: "Sprachausgabe auf diesem Gerät nicht möglich.",
-        signalsHeading: "Warum das auffällt (inkl. möglicher KI)",
-        actionsHeading: "Was du jetzt tun kannst",
-        emptyInputAlert: "Bitte zuerst Text eingeben, Datei wählen oder sprechen.",
-        errorPrefix: "Bei der Prüfung ist ein Fehler aufgetreten.",
-        helpTitle: "Ruhige Hilfeschritte",
-        helpSubtitle: "Schritt für Schritt vorgehen oder oben rechts Hilfenummern öffnen.",
-        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt oder bin unsicher",
-        faqLinkSteps: [
-          "Kurz durchatmen, Seite schließen und keine Daten eingeben.",
-          "Falls ein Passwort eingegeben wurde, sofort ändern.",
-          "Text unter Nachricht prüfen einfügen."
-        ],
-        faqPayTitle: "Ich habe Geld gesendet, einen Code geteilt oder Kartendaten eingegeben",
-        faqPaySteps: [
-          "Sofort Bank oder Hilfenummern oben rechts kontaktieren.",
-          "Screenshots von Nachricht, Absender und Zahlung sichern.",
-          "Über Hilfenummern oben rechts melden."
-        ],
-        faqCallTitle: "Ich fühle mich überfordert, unsicher oder brauche ein Gespräch",
-        faqCallSteps: [
-          "Oben rechts Hilfenummern für vertrauliche Unterstützung in deinem Land öffnen.",
-          "Bei akuter Gefahr sofort den Notruf anrufen."
-        ]
-      }
+    const helpBtn = document.getElementById("helpBtn");
+    const helpMenu = document.getElementById("helpMenu");
+    const gateCard = document.getElementById("gateCard");
+    const appCard = document.getElementById("appCard");
+    const countrySel = document.getElementById("countrySel");
+    const langSel = document.getElementById("langSel");
+    const enterBtn = document.getElementById("enterBtn");
+    const backBtn = document.getElementById("backBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const msgInput = document.getElementById("msgInput");
+    const resultBox = document.getElementById("resultBox");
+    const verdictEl = document.getElementById("verdictEl");
+    const adviceEl = document.getElementById("adviceEl");
+    const speakBtn = document.getElementById("speakBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusInfo = document.getElementById("statusInfo");
+
+    let lastSpeech = "";
+
+    const SPEECH_LOCALE = {
+      nl: "nl-BE",
+      en: "en-US",
+      fr: "fr-FR",
+      de: "de-DE"
     };
 
-    const LANG_PROFILES = {
-      en: { speechLang: "en-US" },
-      nl: { speechLang: "nl-BE" },
-      fr: { speechLang: "fr-FR" },
-      de: { speechLang: "de-DE" },
-      es: { speechLang: "es-ES" },
-      it: { speechLang: "it-IT" },
-      pt: { speechLang: "pt-PT" },
-      sv: { speechLang: "sv-SE" },
-      nb: { speechLang: "nb-NO" },
-      da: { speechLang: "da-DK" },
-      fi: { speechLang: "fi-FI" },
-      pl: { speechLang: "pl-PL" },
-      uk: { speechLang: "uk-UA" },
-      tr: { speechLang: "tr-TR" },
-      ar: { speechLang: "ar-SA" },
-      he: { speechLang: "he-IL" },
-      hi: { speechLang: "hi-IN" },
-      zh: { speechLang: "zh-CN" },
-      ja: { speechLang: "ja-JP" },
-      ko: { speechLang: "ko-KR" },
-      id: { speechLang: "id-ID" },
-      th: { speechLang: "th-TH" },
-      vi: { speechLang: "vi-VN" },
-      tl: { speechLang: "fil-PH" }
-    };
-
-    const LANG_LABELS = {
-      en: "English", nl: "Nederlands", fr: "Français", de: "Deutsch", es: "Español",
-      it: "Italiano", pt: "Português", sv: "Svenska", nb: "Norsk", da: "Dansk",
-      fi: "Suomi", pl: "Polski", uk: "Українська", tr: "Türkçe", ar: "العربية",
-      he: "עברית", hi: "हिन्दी", zh: "中文", ja: "日本語", ko: "한국어",
-      id: "Bahasa Indonesia", th: "ไทย", vi: "Tiếng Việt", tl: "Tagalog"
-    };
-
-    function getCopy(lang) {
-      if (FULL_COPY[lang]) return FULL_COPY[lang];
-      const base = FULL_COPY.en;
-      const profile = LANG_PROFILES[lang] || {};
-      const label = LANG_LABELS[lang] || lang.toUpperCase();
-      return {
-        ...base,
-        htmlLang: lang,
-        speechLang: profile.speechLang || lang,
-        mainSubtitle: `${base.mainSubtitle} (${label})`,
-        activeSelection: (c, l) => `Country: ${c} · Language: ${LANG_LABELS[l] || l}`
-      };
-    }
-
-    const HELPLINES_BY_COUNTRY = {
-      BE: {
-        emergency: [{ name: "Politie / Noodnummer (BE)", sub: "24/7 bij spoed", tel: "112", disp: "112", url: "https://www.112.be" }],
-        crisis: [{ name: "Zelfmoordlijn 1813 / Tele-Onthaal 106", sub: "24/7 luister- & crisishulp", tel: "1813", disp: "1813", url: "https://www.zelfmoord1813.be" }],
-        fraud: [{ name: "Card Stop (BE)", sub: "Kaarten blokkeren", tel: "+3278170170", disp: "078 170 170", url: "https://www.cardstop.be" }]
-      },
-      NL: {
-        emergency: [{ name: "Spoed / Noodnummer (NL)", sub: "24/7 bij spoed", tel: "112", disp: "112", url: "https://www.politie.nl" }],
-        crisis: [{ name: "113 Zelfmoordpreventie", sub: "24/7 gratis & anoniem", tel: "+318000113", disp: "0800-0113", url: "https://www.113.nl" }],
-        fraud: [{ name: "Fraudehelpdesk (NL)", sub: "Hulp & melding bij fraude", tel: "+31887867372", disp: "088-7867372", url: "https://www.fraudehelpdesk.nl" }]
-      },
-      GB: {
-        emergency: [{ name: "Emergency (UK)", sub: "24/7 emergency services", tel: "999", disp: "999 / 112", url: "https://www.police.uk" }],
-        crisis: [{ name: "Samaritans (UK)", sub: "24/7 confidential support", tel: "+44116123", disp: "116 123", url: "https://www.samaritans.org" }],
-        fraud: [{ name: "Report Fraud (UK)", sub: "Report scams & fraud", tel: "+443001232040", disp: "0300 123 2040", url: "https://www.reportfraud.police.uk" }]
-      },
-      US: {
-        emergency: [{ name: "Emergency (US)", sub: "24/7 police, fire, medical", tel: "911", disp: "911", url: "https://www.usa.gov/emergency-services" }],
-        crisis: [{ name: "988 Suicide & Crisis Lifeline", sub: "24/7 free & confidential", tel: "988", disp: "988", url: "https://988lifeline.org" }],
-        fraud: [{ name: "FTC Fraud Reporting", sub: "Report scams & fraud", tel: "+18773824357", disp: "1-877-382-4357", url: "https://reportfraud.ftc.gov" }]
-      },
-      FR: {
-        emergency: [{ name: "Urgences (FR)", sub: "Numéro d'urgence 24/7", tel: "112", disp: "112", url: "https://www.service-public.fr" }],
-        crisis: [{ name: "3114 Prévention suicide", sub: "Gratuit & confidentiel 24/7", tel: "3114", disp: "3114", url: "https://3114.fr" }],
-        fraud: [{ name: "33700 / Opposition carte", sub: "Signaler fraude & bloquer carte", tel: "+33892705705", disp: "33700", url: "https://www.33700.fr" }]
-      },
-      DE: {
-        emergency: [{ name: "Notruf (DE)", sub: "Polizei & Rettungsdienst 24/7", tel: "112", disp: "112", url: "https://www.polizei.de" }],
-        crisis: [{ name: "TelefonSeelsorge (DE)", sub: "Kostenlos & anonym 24/7", tel: "+498001110111", disp: "0800 111 0 111", url: "https://www.telefonseelsorge.de" }],
-        fraud: [{ name: "Sperr-Notruf (DE)", sub: "Karten sperren", tel: "116116", disp: "116 116", url: "https://www.sperr-notruf.de" }]
-      }
-    };
-
-    const FALLBACK_HELPLINES = {
-      emergency: [{ name: "Emergency Services", sub: "Call 112 / 911 / local emergency", tel: "112", disp: "112 / Local", url: "https://findahelpline.com" }],
-      crisis: [{ name: "Find A Helpline", sub: "Free, confidential support worldwide", tel: "112", disp: "Directory", url: "https://findahelpline.com" }],
-      fraud: [{ name: "Bank & Local Authorities", sub: "Block cards immediately and report locally", tel: "112", disp: "Bank / Local", url: "https://findahelpline.com" }]
-    };
-
-    const gateView = document.getElementById("gateView");
-    const mainAppContainer = document.getElementById("mainAppContainer");
-    const countrySelect = document.getElementById("countrySelect");
-    const langSelect = document.getElementById("langSelect");
-    const enterAppBtn = document.getElementById("enterAppBtn");
-    const changeLocaleBtn = document.getElementById("changeLocaleBtn");
-    const topHelpToggle = document.getElementById("topHelpToggle");
-    const topHelpMenu = document.getElementById("topHelpMenu");
-
-    let currentCountry = countrySelect.value;
-    let currentLang = langSelect.value;
-    let currentMode = "text";
-    let replyMode = "both";
-    let selectedPhoto = null;
-    let selectedDoc = null;
-    let lastSpokenText = "";
-    let isChecking = false;
-    let isListening = false;
-    let voiceNoticeState = "ready";
-
-    function renderHelpMenu() {
-      const copy = getCopy(currentLang);
-      const pack = HELPLINES_BY_COUNTRY[currentCountry] || FALLBACK_HELPLINES;
-      const section = (title, items) => `
-        <div class="menu-category-title">${title}</div>
-        ${(items || []).map(item => `
-          <div class="menu-item">
-            <div class="menu-item-name">${item.name}</div>
-            <div class="menu-item-sub">${item.sub}</div>
-            <div class="menu-links">
-              <a class="pill-call" href="tel:${item.tel}">${copy.callLabel}: ${item.disp}</a>
-              <a class="pill-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${copy.siteLabel}</a>
-            </div>
-          </div>
-        `).join("")}
-      `;
-      document.getElementById("topHelpDynamicContent").innerHTML =
-        section(copy.catEmergency, pack.emergency) +
-        section(copy.catCrisis, pack.crisis) +
-        section(copy.catFraud, pack.fraud);
-    }
-
-    function applyTranslations() {
-      const copy = getCopy(currentLang);
-      document.documentElement.lang = copy.htmlLang;
-      document.documentElement.dir = ["ar", "he"].includes(currentLang) ? "rtl" : "ltr";
-
-      document.getElementById("mainTitle").textContent = copy.mainTitle;
-      document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
-      topHelpToggle.textContent = copy.topHelpBtn;
-      renderHelpMenu();
-
-      document.getElementById("gateTitle").textContent = copy.gateTitle;
-      document.getElementById("gateCopy").textContent = copy.gateCopy;
-      document.getElementById("countryLabel").textContent = copy.countryLabel;
-      document.getElementById("langLabel").textContent = copy.langLabel;
-      enterAppBtn.textContent = copy.enterAppBtn;
-      changeLocaleBtn.textContent = copy.changeLocaleBtn;
-      document.getElementById("activeSelectionLabel").textContent = copy.activeSelection(currentCountry, currentLang);
-
-      document.getElementById("tabCheck").textContent = copy.tabCheck;
-      document.getElementById("tabHelp").textContent = copy.tabHelp;
-      document.getElementById("shareLabel").textContent = copy.shareLabel;
-      document.getElementById("modeTextBtn").textContent = copy.modeText;
-      document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
-      document.getElementById("modeDocBtn").textContent = copy.modeDoc;
-      document.getElementById("modeVoiceBtn").textContent = copy.modeVoice;
-
-      document.getElementById("inputText").placeholder = copy.inputPlaceholder;
-      document.getElementById("newCheckBtn").textContent = copy.newCheckBtn;
-      document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
-      document.getElementById("photoOcrNote").textContent = copy.photoOcrNote;
-      document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
-      document.getElementById("docChooseLabel").textContent = copy.docChoose;
-      document.getElementById("docText").placeholder = copy.docPlaceholder;
-      document.getElementById("voiceText").placeholder = copy.voicePlaceholder;
-
-      document.getElementById("replyLabel").textContent = copy.replyLabel;
-      document.getElementById("replyBothBtn").textContent = copy.replyBoth;
-      document.getElementById("replyTextBtn").textContent = copy.replyText;
-      document.getElementById("replyVoiceBtn").textContent = copy.replyVoice;
-
-      document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
-      document.getElementById("disclaimerText").textContent = copy.disclaimer;
-      document.getElementById("voiceOnlyNotice").textContent = copy.voiceOnlyNotice;
-      document.getElementById("speakBtn").textContent = copy.speakBtn;
-      document.getElementById("stopSpeakBtn").textContent = copy.stopSpeakBtn;
-      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
-      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
-
-      document.getElementById("photoInfo").textContent = selectedPhoto
-        ? copy.photoSelected(selectedPhoto.name, Math.max(1, Math.round(selectedPhoto.size / 1024)))
-        : copy.photoNone;
-
-      document.getElementById("docInfo").textContent = selectedDoc
-        ? copy.docSelected(selectedDoc.name, Math.max(1, Math.round(selectedDoc.size / 1024)))
-        : copy.docNone;
-
-      const voiceBtnEl = document.getElementById("voiceBtn");
-      const voiceStatusEl = document.getElementById("voiceStatus");
-      voiceBtnEl.textContent = isListening ? copy.voiceStop : copy.voiceStart;
-      if (voiceNoticeState === "listening") voiceStatusEl.textContent = copy.voiceListening;
-      else if (voiceNoticeState === "done") voiceStatusEl.textContent = copy.voiceDone;
-      else if (voiceNoticeState === "error") voiceStatusEl.textContent = copy.voiceError;
-      else if (voiceNoticeState === "unsupported") voiceStatusEl.textContent = copy.voiceUnsupported;
-      else voiceStatusEl.textContent = copy.voiceReady;
-
-      document.getElementById("helpTitle").textContent = copy.helpTitle;
-      document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
-      document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
-      document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
-      document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
-      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
-    }
-
-    countrySelect.addEventListener("change", () => {
-      currentCountry = countrySelect.value;
-      applyTranslations();
+    helpBtn.addEventListener("click", function () {
+      helpMenu.classList.toggle("hidden");
     });
 
-    langSelect.addEventListener("change", () => {
-      currentLang = langSelect.value;
-      applyTranslations();
+    enterBtn.addEventListener("click", function () {
+      const c = countrySel.value;
+      const l = langSel.value;
+      statusInfo.textContent = "Land: " + c + " · Taal: " + l;
+      gateCard.classList.add("hidden");
+      appCard.classList.remove("hidden");
     });
 
-    enterAppBtn.addEventListener("click", () => {
-      currentCountry = countrySelect.value;
-      currentLang = langSelect.value;
-      applyTranslations();
-      gateView.classList.add("hidden");
-      mainAppContainer.classList.remove("hidden");
-    });
-
-    changeLocaleBtn.addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      mainAppContainer.classList.add("hidden");
-      gateView.classList.remove("hidden");
-    });
-
-    topHelpToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = topHelpMenu.classList.contains("hidden");
-      topHelpMenu.classList.toggle("hidden", !willOpen);
-      topHelpToggle.setAttribute("aria-expanded", String(willOpen));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
-        topHelpMenu.classList.add("hidden");
-        topHelpToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    const tabCheck = document.getElementById("tabCheck");
-    const tabHelp = document.getElementById("tabHelp");
-    const viewCheck = document.getElementById("viewCheck");
-    const viewHelp = document.getElementById("viewHelp");
-
-    tabCheck.addEventListener("click", () => {
-      tabCheck.classList.add("active");
-      tabHelp.classList.remove("active");
-      viewCheck.classList.remove("hidden");
-      viewHelp.classList.add("hidden");
-    });
-
-    tabHelp.addEventListener("click", () => {
-      tabHelp.classList.add("active");
-      tabCheck.classList.remove("active");
-      viewHelp.classList.remove("hidden");
-      viewCheck.classList.add("hidden");
-    });
-
-    const modeButtons = document.querySelectorAll(".mode-btn");
-    const panels = {
-      text: document.getElementById("panelText"),
-      photo: document.getElementById("panelPhoto"),
-      doc: document.getElementById("panelDoc"),
-      voice: document.getElementById("panelVoice")
-    };
-
-    modeButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentMode = btn.dataset.mode;
-        modeButtons.forEach(b => b.classList.toggle("active", b === btn));
-        Object.entries(panels).forEach(([k, p]) => p.classList.toggle("hidden", k !== currentMode));
-      });
-    });
-
-    const replyButtons = document.querySelectorAll(".reply-btn");
-    replyButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        replyMode = btn.dataset.reply;
-        replyButtons.forEach(b => b.classList.toggle("active", b === btn));
-        if (replyMode === "text" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-        applyReplyVisibility();
-      });
-    });
-
-    function applyReplyVisibility() {
-      const writtenResult = document.getElementById("writtenResult");
-      const voiceOnlyNotice = document.getElementById("voiceOnlyNotice");
-      if (replyMode === "voice") {
-        writtenResult.classList.add("hidden");
-        voiceOnlyNotice.classList.remove("hidden");
-      } else {
-        writtenResult.classList.remove("hidden");
-        voiceOnlyNotice.classList.add("hidden");
-      }
-    }
-
-    function setSpeechFeedback(msg) {
-      document.getElementById("speechFeedback").textContent = msg || "";
-    }
-
-    function pickVoiceForLang(langCode, speechLang) {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-
-      const targetFull = (speechLang || "").toLowerCase();
-      const targetShort = (langCode || targetFull.split("-")[0] || "").toLowerCase();
-
-      let match = voices.find(v => (v.lang || "").toLowerCase() === targetFull);
-      if (match) return match;
-
-      if (targetShort === "nl") {
-        match =
-          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl-be")) ||
-          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl-nl")) ||
-          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl"));
-        if (match) return match;
-      }
-
-      if (targetShort) {
-        match = voices.find(v => (v.lang || "").toLowerCase().startsWith(targetShort));
-        if (match) return match;
-      }
-
-      return null;
-    }
-
-    function speakText(text) {
-      const copy = getCopy(currentLang);
-      if (!("speechSynthesis" in window) || !text) {
-        setSpeechFeedback(copy.speechUnavailable);
-        return;
-      }
-      try {
+    backBtn.addEventListener("click", function () {
+      if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        const chosenVoice = pickVoiceForLang(currentLang, copy.speechLang);
-        if (chosenVoice) {
-          u.voice = chosenVoice;
-          u.lang = chosenVoice.lang;
-        } else {
-          u.lang = copy.speechLang || currentLang;
-        }
-        u.rate = 0.96;
-        u.onstart = () => setSpeechFeedback(copy.speechStarted);
-        u.onend = () => setSpeechFeedback("");
-        u.onerror = () => setSpeechFeedback(copy.speechFailed);
-        window.speechSynthesis.speak(u);
-      } catch (_) {
-        setSpeechFeedback(copy.speechFailed);
       }
-    }
-
-    if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
-      window.speechSynthesis.addEventListener("voiceschanged", () => {
-        window.speechSynthesis.getVoices();
-      });
-    }
-
-    document.getElementById("speakBtn").addEventListener("click", () => speakText(lastSpokenText));
-    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      setSpeechFeedback(getCopy(currentLang).speechStopped);
+      appCard.classList.add("hidden");
+      gateCard.classList.remove("hidden");
     });
 
-    document.getElementById("newCheckBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      setSpeechFeedback("");
-      document.getElementById("inlineAnswerSlot").classList.add("hidden");
-      if (currentMode === "text") {
-        const inp = document.getElementById("inputText");
-        inp.value = "";
-        inp.classList.remove("hidden");
-        inp.focus();
-      } else if (currentMode === "photo") {
-        document.getElementById("photoNote").value = "";
-        document.getElementById("photoNote").focus();
-      } else if (currentMode === "doc") {
-        document.getElementById("docText").value = "";
-        document.getElementById("docText").focus();
-      } else if (currentMode === "voice") {
-        document.getElementById("voiceText").value = "";
-        document.getElementById("voiceText").focus();
-      }
-    });
+    function analyzeText(txt) {
+      const low = txt.toLowerCase();
+      let points = 0;
+      if (/spoed|dringend|vandaag|urgent|immediately|geblokkeerd|blocked/.test(low)) points++;
+      if (/betaal|betaling|factuur|pin|code|iban|pay|payment|card|invoice/.test(low)) points++;
+      if (/http:\/\/|https:\/\/|www\.|link|klik/.test(low)) points++;
 
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      selectedPhoto = file;
-      applyTranslations();
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = document.getElementById("photoPreview");
-        img.src = reader.result;
-        img.classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("docInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      selectedDoc = file;
-      applyTranslations();
-      const copy = getCopy(currentLang);
-      const lower = file.name.toLowerCase();
-      const docTextEl = document.getElementById("docText");
-      if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
-        docTextEl.value = (await file.text()).slice(0, 2000);
-      } else {
-        docTextEl.value = copy.docAttachedFallback(file.name);
-      }
-    });
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const voiceBtn = document.getElementById("voiceBtn");
-    const voiceText = document.getElementById("voiceText");
-
-    if (SpeechRecognition) {
-      const recognition = new SpeechRecognition();
-      recognition.interimResults = true;
-
-      voiceBtn.addEventListener("click", () => {
-        const copy = getCopy(currentLang);
-        if (!isListening) {
-          try {
-            recognition.lang = copy.speechLang;
-            recognition.start();
-            isListening = true;
-            voiceNoticeState = "listening";
-            applyTranslations();
-          } catch (_) {
-            isListening = false;
-            voiceNoticeState = "error";
-            applyTranslations();
-          }
-        } else {
-          try {
-            recognition.stop();
-          } catch (_) {
-            isListening = false;
-            voiceNoticeState = "ready";
-            applyTranslations();
-          }
-        }
-      });
-
-      recognition.onresult = (event) => {
-        let t = "";
-        for (let i = 0; i < event.results.length; i++) t += event.results[i][0].transcript;
-        voiceText.value = t;
-      };
-
-      recognition.onend = () => {
-        isListening = false;
-        voiceNoticeState = voiceText.value.trim() ? "done" : "ready";
-        applyTranslations();
-      };
-
-      recognition.onerror = () => {
-        isListening = false;
-        voiceNoticeState = "error";
-        applyTranslations();
-      };
-    } else {
-      voiceNoticeState = "unsupported";
-    }
-
-    function getPromptText() {
-      if (currentMode === "text") return document.getElementById("inputText").value.trim();
-      if (currentMode === "photo") {
-        const n = document.getElementById("photoNote").value.trim();
-        if (n) return selectedPhoto ? `Photo file: ${selectedPhoto.name}\nDetails/text: ${n}` : n;
-        return selectedPhoto ? `Photo file: ${selectedPhoto.name} (no text entered from photo)` : "";
-      }
-      if (currentMode === "doc") {
-        const d = document.getElementById("docText").value.trim();
-        return d || (selectedDoc ? `Document: ${selectedDoc.name}` : "");
-      }
-      if (currentMode === "voice") return voiceText.value.trim();
-      return "";
-    }
-
-    function fallbackCheck(text) {
-      const lower = text.toLowerCase();
-      const urgent = /urgent|today|immediately|spoed|vandaag|dringend|geblokkeerd|blocked|aujourd/.test(lower);
-      const pay = /pay|payment|pin|code|card|iban|invoice|betaal|betaling|factuur|payer/.test(lower);
-      const link = /http:\/\/|https:\/\/|www\.|link|klik|lien/.test(lower);
-      const score = (urgent ? 1 : 0) + (pay ? 1 : 0) + (link ? 1 : 0);
-      if (score >= 2) {
+      if (points >= 2) {
         return {
-          level: "red",
-          label: "RED — High Risk",
-          summary: "Multiple common risk or scam signals detected.",
-          signals: ["Urgency or pressure.", "Payment, code, or account reference.", "Link or call to action."],
-          actions: ["Do not click links or pay through this message.", "Verify via an official channel you find yourself."]
+          verdict: "ROOD — Hoog risico / Let extra op",
+          advice: "Er zitten meerdere opvallende signalen in dit bericht (zoals haast, een link of een betaal-/codeverzoek). Klik niet zomaar op links en deel nooit pincodes of wachtwoorden."
         };
       }
-      if (score === 1) {
+      if (points === 1) {
         return {
-          level: "amber",
-          label: "AMBER — Check Carefully",
-          summary: "At least one notable signal was spotted.",
-          signals: ["Contains an element often seen in misleading messages."],
-          actions: ["Double-check the sender before taking action."]
+          verdict: "ORANJE — Even rustig nakijken",
+          advice: "Er valt minstens één punt op in dit bericht. Controleer eerst via een eigen, officieel kanaal of dit echt klopt voordat je iets doet."
         };
       }
       return {
-        level: "green",
-        label: "GREEN — No Obvious Red Flags",
-        summary: "No obvious scam signals stood out.",
-        signals: ["No clear urgency, payment demand, or risky link detected."],
-        actions: ["Stay cautious if sensitive details are asked later."]
+        verdict: "GROEN — Geen duidelijke alarmsignalen",
+        advice: "Op het eerste gezicht vallen er geen typische valstrikken op, maar blijf altijd voorzichtig als er later om gevoelige gegevens wordt gevraagd."
       };
     }
 
-    function renderResult(data) {
-      const copy = getCopy(currentLang);
-      const badge = document.getElementById("statusBadge");
-      const signalsList = document.getElementById("signalsList");
-      const actionsList = document.getElementById("actionsList");
-
-      const photoOnlyWithoutNote = currentMode === "photo" && selectedPhoto && !document.getElementById("photoNote").value.trim();
-
-      if (photoOnlyWithoutNote) {
-        badge.className = "badge amber";
-        badge.textContent = currentLang === "nl" ? "Foto nog niet uitgelezen" : "Photo text not read yet";
-        document.getElementById("summaryText").textContent = copy.photoOcrNote;
-        signalsList.innerHTML = `<li>${copy.photoSelected(selectedPhoto.name, Math.max(1, Math.round(selectedPhoto.size / 1024)))}</li>`;
-        actionsList.innerHTML = `<li>${copy.photoNotePlaceholder}</li>`;
-      } else {
-        badge.className = "badge " + (data.level || "amber");
-        badge.textContent = data.label || "";
-        document.getElementById("summaryText").textContent = data.summary || "";
-        signalsList.innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
-        actionsList.innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+    function speak(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const targetLang = SPEECH_LOCALE[langSel.value] || langSel.value;
+      u.lang = targetLang;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const prefix = targetLang.split("-")[0].toLowerCase();
+      const match = voices.find(function (v) {
+        return (v.lang || "").toLowerCase().indexOf(prefix) === 0;
+      });
+      if (match) {
+        u.voice = match;
+        u.lang = match.lang;
       }
-
-      lastSpokenText = [
-        badge.textContent || "",
-        document.getElementById("summaryText").textContent || "",
-        Array.from(signalsList.querySelectorAll("li")).map(li => li.textContent).join(". "),
-        Array.from(actionsList.querySelectorAll("li")).map(li => li.textContent).join(". ")
-      ].filter(Boolean).join(". ");
-
-      if (currentMode === "text") {
-        const inp = document.getElementById("inputText");
-        inp.value = "";
-        inp.classList.add("hidden");
-      }
-
-      const answerBox = document.getElementById("inlineAnswerSlot");
-      answerBox.classList.remove("hidden");
-      answerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-      applyReplyVisibility();
-      if (replyMode === "voice" || replyMode === "both") speakText(lastSpokenText);
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
     }
 
-    document.getElementById("checkBtn").addEventListener("click", async () => {
-      const copy = getCopy(currentLang);
-      const text = getPromptText();
+    checkBtn.addEventListener("click", async function () {
+      const text = msgInput.value.trim();
       if (!text) {
-        alert(copy.emptyInputAlert);
+        alert("Vul eerst een bericht of tekst in.");
         return;
       }
 
-      const btn = document.getElementById("checkBtn");
-      isChecking = true;
-      btn.disabled = true;
-      btn.textContent = copy.checkingBtn;
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Bezig met checken...";
 
       try {
         const res = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: text.slice(0, 2000),
-            mode: currentMode,
-            replyMode,
-            language: currentLang,
-            country: currentCountry
+            text: text,
+            country: countrySel.value,
+            language: langSel.value
           })
         });
-        const data = await res.json();
-        if (!res.ok) {
-          renderResult(fallbackCheck(text));
+        if (res.ok) {
+          const data = await res.json();
+          verdictEl.textContent = data.label || data.verdict || "Resultaat";
+          adviceEl.textContent = data.summary || (data.actions && data.actions.join(" ")) || "";
         } else {
-          renderResult(data);
+          const fb = analyzeText(text);
+          verdictEl.textContent = fb.verdict;
+          adviceEl.textContent = fb.advice;
         }
-      } catch (_) {
-        renderResult(fallbackCheck(text));
+      } catch (e) {
+        const fb = analyzeText(text);
+        verdictEl.textContent = fb.verdict;
+        adviceEl.textContent = fb.advice;
       } finally {
-        isChecking = false;
-        btn.disabled = false;
-        btn.textContent = copy.checkBtn;
+        checkBtn.disabled = false;
+        checkBtn.textContent = "Check dit nu";
       }
+
+      lastSpeech = verdictEl.textContent + ". " + adviceEl.textContent;
+      resultBox.classList.remove("hidden");
+      speak(lastSpeech);
     });
 
-    applyTranslations();
+    speakBtn.addEventListener("click", function () {
+      speak(lastSpeech);
+    });
+
+    stopBtn.addEventListener("click", function () {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
   </script>
 </body>
 </html>
