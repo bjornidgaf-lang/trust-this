@@ -342,6 +342,18 @@
       margin-bottom: 10px;
     }
 
+    .helper-note {
+      font-size: 0.82rem;
+      color: #fde68a;
+      background: rgba(255, 190, 59, 0.1);
+      border: 1px solid rgba(255, 190, 59, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      text-align: left;
+      line-height: 1.35;
+    }
+
     .upload-label {
       display: inline-block;
       padding: 9px 14px;
@@ -404,7 +416,13 @@
       cursor: pointer;
     }
 
-    .speech-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+    .speech-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 4px; }
+
+    .speech-feedback {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
     .voice-only-note {
       padding: 11px 12px;
@@ -584,28 +602,6 @@
 
           <div id="panelText" class="mode-panel">
             <textarea id="inputText" placeholder=""></textarea>
-
-            <div id="inlineAnswerSlot" class="inline-answer-box hidden">
-              <div class="inline-answer-top">
-                <span id="statusBadge" class="badge"></span>
-                <button type="button" class="mini-btn" id="newCheckBtn"></button>
-              </div>
-
-              <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
-
-              <div class="speech-controls">
-                <button type="button" class="mini-btn" id="speakBtn"></button>
-                <button type="button" class="mini-btn" id="stopSpeakBtn"></button>
-              </div>
-
-              <div id="writtenResult">
-                <p id="summaryText" style="margin: 8px 0;"></p>
-                <h2 id="signalsHeading"></h2>
-                <ul id="signalsList"></ul>
-                <h2 id="actionsHeading"></h2>
-                <ul id="actionsList"></ul>
-              </div>
-            </div>
           </div>
 
           <div id="panelPhoto" class="mode-panel hidden">
@@ -614,6 +610,7 @@
               <input id="photoInput" type="file" accept="image/*" class="hidden" />
               <div class="file-info" id="photoInfo"></div>
               <img id="photoPreview" class="preview-img hidden" alt="Preview" />
+              <div class="helper-note" id="photoOcrNote"></div>
             </div>
             <textarea id="photoNote" placeholder=""></textarea>
           </div>
@@ -633,6 +630,29 @@
               <div class="file-info" id="voiceStatus"></div>
             </div>
             <textarea id="voiceText" placeholder=""></textarea>
+          </div>
+
+          <div id="inlineAnswerSlot" class="inline-answer-box hidden">
+            <div class="inline-answer-top">
+              <span id="statusBadge" class="badge"></span>
+              <button type="button" class="mini-btn" id="newCheckBtn"></button>
+            </div>
+
+            <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
+
+            <div class="speech-controls">
+              <button type="button" class="mini-btn" id="speakBtn"></button>
+              <button type="button" class="mini-btn" id="stopSpeakBtn"></button>
+            </div>
+            <div class="speech-feedback" id="speechFeedback"></div>
+
+            <div id="writtenResult">
+              <p id="summaryText" style="margin: 8px 0;"></p>
+              <h2 id="signalsHeading"></h2>
+              <ul id="signalsList"></ul>
+              <h2 id="actionsHeading"></h2>
+              <ul id="actionsList"></ul>
+            </div>
           </div>
 
           <span class="section-label" id="replyLabel"></span>
@@ -702,8 +722,9 @@
         newCheckBtn: "Check another message",
         photoChoose: "Choose photo or screenshot",
         photoNone: "No photo chosen yet.",
-        photoSelected: (name, kb) => `Photo: ${name} (${kb} KB)`,
-        photoNotePlaceholder: "Optional: add context or text from the photo...",
+        photoSelected: (name, kb) => `Photo selected: ${name} (${kb} KB)`,
+        photoOcrNote: "Note: photo text is not read automatically yet. Type or paste key text or details from the photo below so it can be checked properly.",
+        photoNotePlaceholder: "Paste or type text/details from the photo here...",
         docChoose: "Choose document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "No document chosen yet.",
         docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
@@ -711,12 +732,12 @@
         docAttachedFallback: (name) => `Attached "${name}". Paste key lines below if needed.`,
         voiceStart: "Start Speaking",
         voiceStop: "Stop Speaking",
-        voiceReady: "Tap to speak or read aloud.",
+        voiceReady: "Tap to speak, or type/paste spoken text below.",
         voiceListening: "Listening... speak calmly.",
-        voiceDone: "Voice captured. Edit if needed or tap Check Now.",
-        voiceError: "Could not capture voice automatically. Type below.",
-        voiceUnsupported: "Live speech recognition is not supported here. Type below.",
-        voicePlaceholder: "Spoken text appears here...",
+        voiceDone: "Voice captured. Edit if needed or tap Check This Now.",
+        voiceError: "Could not capture voice automatically on this browser/device. Type or paste below.",
+        voiceUnsupported: "Live speech recognition is not supported on this browser/device. Type or paste below.",
+        voicePlaceholder: "Spoken text appears here (or type/paste it here)...",
         replyLabel: "How do you want the reply?",
         replyBoth: "Message + Voice",
         replyText: "Message Only",
@@ -727,6 +748,10 @@
         voiceOnlyNotice: "Friendly Voice mode is active.",
         speakBtn: "Listen with Friendly Voice",
         stopSpeakBtn: "Stop Voice",
+        speechUnavailable: "Voice playback is not supported on this browser/device.",
+        speechStarted: "Reading aloud...",
+        speechStopped: "Voice stopped.",
+        speechFailed: "Could not play voice on this device. Read the written result above.",
         signalsHeading: "Why this stands out (incl. possible AI)",
         actionsHeading: "What to do next",
         emptyInputAlert: "Please enter text, choose a file, or speak first.",
@@ -780,8 +805,9 @@
         newCheckBtn: "Nieuw bericht checken",
         photoChoose: "Kies foto of screenshot",
         photoNone: "Nog geen foto gekozen.",
-        photoSelected: (name, kb) => `Foto: ${name} (${kb} KB)`,
-        photoNotePlaceholder: "Optioneel: voeg context of tekst uit de foto toe...",
+        photoSelected: (name, kb) => `Foto gekozen: ${name} (${kb} KB)`,
+        photoOcrNote: "Let op: tekst uit een foto wordt nog niet automatisch uitgelezen. Typ of plak hieronder de tekst of wat je op de foto ziet zodat het gericht nagekeken kan worden.",
+        photoNotePlaceholder: "Typ of plak hier de tekst of wat je ziet op de foto...",
         docChoose: "Kies document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Nog geen document gekozen.",
         docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
@@ -789,12 +815,12 @@
         docAttachedFallback: (name) => `"${name}" toegevoegd. Plak belangrijke regels hieronder indien nodig.`,
         voiceStart: "Start inspreken",
         voiceStop: "Stop inspreken",
-        voiceReady: "Tik om in te spreken of voor te lezen.",
+        voiceReady: "Tik om in te spreken, of typ/plak de tekst hieronder.",
         voiceListening: "Ik luister... spreek rustig.",
         voiceDone: "Spraak vastgelegd. Pas aan of tik op Check dit nu.",
-        voiceError: "Kon spraak niet automatisch opnemen. Typ hieronder.",
-        voiceUnsupported: "Live spraakherkenning wordt hier niet ondersteund. Typ hieronder.",
-        voicePlaceholder: "Ingesproken tekst verschijnt hier...",
+        voiceError: "Automatisch inspreken lukt hier niet op dit apparaat/deze browser. Typ of plak hieronder.",
+        voiceUnsupported: "Live spraakherkenning wordt hier niet ondersteund op dit apparaat/deze browser. Typ of plak hieronder.",
+        voicePlaceholder: "Ingesproken tekst verschijnt hier (of typ/plak het hier)...",
         replyLabel: "Hoe wil je het antwoord ontvangen?",
         replyBoth: "Bericht + Stem",
         replyText: "Alleen bericht",
@@ -805,6 +831,10 @@
         voiceOnlyNotice: "Vriendelijke stem staat aan.",
         speakBtn: "Luister met vriendelijke stem",
         stopSpeakBtn: "Stop stem",
+        speechUnavailable: "Voorlezen wordt niet ondersteund op dit apparaat/deze browser.",
+        speechStarted: "Bezig met voorlezen...",
+        speechStopped: "Stem gestopt.",
+        speechFailed: "Kon de stem hier niet afspelen. Lees het antwoord hierboven.",
         signalsHeading: "Waarom dit opvalt (incl. mogelijke AI)",
         actionsHeading: "Wat je nu kunt doen",
         emptyInputAlert: "Vul eerst tekst in, kies een bestand of spreek iets in.",
@@ -858,7 +888,8 @@
         newCheckBtn: "Vérifier un autre message",
         photoChoose: "Choisir photo ou capture",
         photoNone: "Aucune photo choisie.",
-        photoSelected: (name, kb) => `Photo : ${name} (${kb} Ko)`,
+        photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
+        photoOcrNote: "Remarque : le texte d'une photo n'est pas encore lu automatiquement. Saisissez ou collez le texte ou les détails de la photo ci-dessous.",
         photoNotePlaceholder: "Facultatif : ajoutez du contexte ou le texte de la photo...",
         docChoose: "Choisir document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Aucun document choisi.",
@@ -867,10 +898,10 @@
         docAttachedFallback: (name) => `"${name}" joint. Collez les lignes clés ci-dessous si besoin.`,
         voiceStart: "Commencer à parler",
         voiceStop: "Arrêter l'écoute",
-        voiceReady: "Appuyez pour dicter ou lire.",
+        voiceReady: "Appuyez pour dicter ou saisissez ci-dessous.",
         voiceListening: "Écoute en cours... parlez calmement.",
-        voiceDone: "Voce capturée. Modifiez si besoin ou vérifiez.",
-        voiceError: "Enregistrement auto impossible. Écrivez ci-dessous.",
+        voiceDone: "Voix capturée. Modifiez si besoin ou vérifiez.",
+        voiceError: "Enregistrement auto impossible ici. Écrivez ci-dessous.",
         voiceUnsupported: "Dictée en direct non prise en charge ici. Écrivez ci-dessous.",
         voicePlaceholder: "Le texte dicté apparaît ici...",
         replyLabel: "Comment recevoir la réponse ?",
@@ -883,6 +914,10 @@
         voiceOnlyNotice: "Mode Voix amicale actif.",
         speakBtn: "Écouter avec une voix amicale",
         stopSpeakBtn: "Arrêter la voix",
+        speechUnavailable: "La lecture vocale n'est pas prise en charge ici.",
+        speechStarted: "Lecture en cours...",
+        speechStopped: "Voix arrêtée.",
+        speechFailed: "Impossible de lire à voix haute sur cet appareil.",
         signalsHeading: "Pourquoi cela attire l'attention (dont piste IA)",
         actionsHeading: "Que faire maintenant",
         emptyInputAlert: "Saisissez du texte, choisissez un fichier ou dictez d'abord.",
@@ -936,7 +971,8 @@
         newCheckBtn: "Neue Nachricht prüfen",
         photoChoose: "Foto oder Screenshot wählen",
         photoNone: "Noch kein Foto gewählt.",
-        photoSelected: (name, kb) => `Foto: ${name} (${kb} KB)`,
+        photoSelected: (name, kb) => `Foto gewählt: ${name} (${kb} KB)`,
+        photoOcrNote: "Hinweis: Text aus Fotos wird noch nicht automatisch ausgelesen. Füge unten Text oder Details aus dem Foto ein.",
         photoNotePlaceholder: "Optional: Kontext oder Text aus dem Foto ergänzen...",
         docChoose: "Dokument wählen (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Noch kein Dokument gewählt.",
@@ -945,11 +981,11 @@
         docAttachedFallback: (name) => `„${name}“ angehängt. Wichtige Zeilen unten einfügen.`,
         voiceStart: "Sprechen starten",
         voiceStop: "Aufnahme stoppen",
-        voiceReady: "Tippe zum Einsprechen oder Vorlesen.",
+        voiceReady: "Tippe zum Einsprechen oder tippe unten.",
         voiceListening: "Ich höre zu... sprich ruhig.",
         voiceDone: "Aufnahme beendet. Bei Bedarf anpassen oder prüfen.",
-        voiceError: "Sprache konnte nicht automatisch erfasst werden. Unten eintippen.",
-        voiceUnsupported: "Live-Spracherkennung hier nicht unterstützt. Unten eintippen.",
+        voiceError: "Sprache konnte hier nicht automatisch erfasst werden. Unten eintippen.",
+        voiceUnsupported: "Live-Spracherkennung wird hier nicht unterstützt. Unten eintippen.",
         voicePlaceholder: "Eingesprochener Text erscheint hier...",
         replyLabel: "Wie möchtest du die Antwort?",
         replyBoth: "Nachricht + Stimme",
@@ -961,6 +997,10 @@
         voiceOnlyNotice: "Freundliche Stimme ist aktiv.",
         speakBtn: "Mit freundlicher Stimme anhören",
         stopSpeakBtn: "Stimme stoppen",
+        speechUnavailable: "Sprachausgabe wird hier nicht unterstützt.",
+        speechStarted: "Wird vorgelesen...",
+        speechStopped: "Stimme gestoppt.",
+        speechFailed: "Sprachausgabe auf diesem Gerät nicht möglich.",
         signalsHeading: "Warum das auffällt (inkl. möglicher KI)",
         actionsHeading: "Was du jetzt tun kannst",
         emptyInputAlert: "Bitte zuerst Text eingeben, Datei wählen oder sprechen.",
@@ -1064,6 +1104,7 @@
     let lastSpokenText = "";
     let isChecking = false;
     let isListening = false;
+    let voiceNoticeState = "ready";
 
     function renderHelpMenu() {
       const copy = getCopy(currentLang);
@@ -1116,6 +1157,7 @@
       document.getElementById("inputText").placeholder = copy.inputPlaceholder;
       document.getElementById("newCheckBtn").textContent = copy.newCheckBtn;
       document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
+      document.getElementById("photoOcrNote").textContent = copy.photoOcrNote;
       document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
       document.getElementById("docChooseLabel").textContent = copy.docChoose;
       document.getElementById("docText").placeholder = copy.docPlaceholder;
@@ -1142,10 +1184,14 @@
         ? copy.docSelected(selectedDoc.name, Math.max(1, Math.round(selectedDoc.size / 1024)))
         : copy.docNone;
 
-      if (!isListening) {
-        document.getElementById("voiceBtn").textContent = copy.voiceStart;
-        document.getElementById("voiceStatus").textContent = copy.voiceReady;
-      }
+      const voiceBtnEl = document.getElementById("voiceBtn");
+      const voiceStatusEl = document.getElementById("voiceStatus");
+      voiceBtnEl.textContent = isListening ? copy.voiceStop : copy.voiceStart;
+      if (voiceNoticeState === "listening") voiceStatusEl.textContent = copy.voiceListening;
+      else if (voiceNoticeState === "done") voiceStatusEl.textContent = copy.voiceDone;
+      else if (voiceNoticeState === "error") voiceStatusEl.textContent = copy.voiceError;
+      else if (voiceNoticeState === "unsupported") voiceStatusEl.textContent = copy.voiceUnsupported;
+      else voiceStatusEl.textContent = copy.voiceReady;
 
       document.getElementById("helpTitle").textContent = copy.helpTitle;
       document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
@@ -1252,28 +1298,55 @@
       }
     }
 
+    function setSpeechFeedback(msg) {
+      document.getElementById("speechFeedback").textContent = msg || "";
+    }
+
     function speakText(text) {
-      if (!("speechSynthesis" in window) || !text) return;
       const copy = getCopy(currentLang);
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = copy.speechLang;
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
+      if (!("speechSynthesis" in window) || !text) {
+        setSpeechFeedback(copy.speechUnavailable);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = copy.speechLang;
+        u.rate = 0.96;
+        u.onstart = () => setSpeechFeedback(copy.speechStarted);
+        u.onend = () => setSpeechFeedback("");
+        u.onerror = () => setSpeechFeedback(copy.speechFailed);
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        setSpeechFeedback(copy.speechFailed);
+      }
     }
 
     document.getElementById("speakBtn").addEventListener("click", () => speakText(lastSpokenText));
     document.getElementById("stopSpeakBtn").addEventListener("click", () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setSpeechFeedback(getCopy(currentLang).speechStopped);
     });
 
     document.getElementById("newCheckBtn").addEventListener("click", () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setSpeechFeedback("");
       document.getElementById("inlineAnswerSlot").classList.add("hidden");
-      const inp = document.getElementById("inputText");
-      inp.value = "";
-      inp.classList.remove("hidden");
-      inp.focus();
+      if (currentMode === "text") {
+        const inp = document.getElementById("inputText");
+        inp.value = "";
+        inp.classList.remove("hidden");
+        inp.focus();
+      } else if (currentMode === "photo") {
+        document.getElementById("photoNote").value = "";
+        document.getElementById("photoNote").focus();
+      } else if (currentMode === "doc") {
+        document.getElementById("docText").value = "";
+        document.getElementById("docText").focus();
+      } else if (currentMode === "voice") {
+        document.getElementById("voiceText").value = "";
+        document.getElementById("voiceText").focus();
+      }
     });
 
     document.getElementById("photoInput").addEventListener("change", (e) => {
@@ -1307,7 +1380,6 @@
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const voiceBtn = document.getElementById("voiceBtn");
-    const voiceStatus = document.getElementById("voiceStatus");
     const voiceText = document.getElementById("voiceText");
 
     if (SpeechRecognition) {
@@ -1317,13 +1389,25 @@
       voiceBtn.addEventListener("click", () => {
         const copy = getCopy(currentLang);
         if (!isListening) {
-          recognition.lang = copy.speechLang;
-          recognition.start();
-          isListening = true;
-          voiceBtn.textContent = copy.voiceStop;
-          voiceStatus.textContent = copy.voiceListening;
+          try {
+            recognition.lang = copy.speechLang;
+            recognition.start();
+            isListening = true;
+            voiceNoticeState = "listening";
+            applyTranslations();
+          } catch (_) {
+            isListening = false;
+            voiceNoticeState = "error";
+            applyTranslations();
+          }
         } else {
-          recognition.stop();
+          try {
+            recognition.stop();
+          } catch (_) {
+            isListening = false;
+            voiceNoticeState = "ready";
+            applyTranslations();
+          }
         }
       });
 
@@ -1334,27 +1418,26 @@
       };
 
       recognition.onend = () => {
-        const copy = getCopy(currentLang);
         isListening = false;
-        voiceBtn.textContent = copy.voiceStart;
-        voiceStatus.textContent = copy.voiceDone;
+        voiceNoticeState = voiceText.value.trim() ? "done" : "ready";
+        applyTranslations();
       };
 
       recognition.onerror = () => {
-        const copy = getCopy(currentLang);
         isListening = false;
-        voiceBtn.textContent = copy.voiceStart;
-        voiceStatus.textContent = copy.voiceError;
+        voiceNoticeState = "error";
+        applyTranslations();
       };
     } else {
-      voiceBtn.disabled = true;
+      voiceNoticeState = "unsupported";
     }
 
     function getPromptText() {
       if (currentMode === "text") return document.getElementById("inputText").value.trim();
       if (currentMode === "photo") {
         const n = document.getElementById("photoNote").value.trim();
-        return n || (selectedPhoto ? `Photo: ${selectedPhoto.name}` : "");
+        if (n) return selectedPhoto ? `Photo file: ${selectedPhoto.name}\nDetails/text: ${n}` : n;
+        return selectedPhoto ? `Photo file: ${selectedPhoto.name} (no text entered from photo)` : "";
       }
       if (currentMode === "doc") {
         const d = document.getElementById("docText").value.trim();
@@ -1398,26 +1481,43 @@
     }
 
     function renderResult(data) {
+      const copy = getCopy(currentLang);
       const badge = document.getElementById("statusBadge");
-      badge.className = "badge " + (data.level || "amber");
-      badge.textContent = data.label || "";
-      document.getElementById("summaryText").textContent = data.summary || "";
-      document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
-      document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+      const signalsList = document.getElementById("signalsList");
+      const actionsList = document.getElementById("actionsList");
+
+      const photoOnlyWithoutNote = currentMode === "photo" && selectedPhoto && !document.getElementById("photoNote").value.trim();
+
+      if (photoOnlyWithoutNote) {
+        badge.className = "badge amber";
+        badge.textContent = currentLang === "nl" ? "Foto nog niet uitgelezen" : "Photo text not read yet";
+        document.getElementById("summaryText").textContent = copy.photoOcrNote;
+        signalsList.innerHTML = `<li>${copy.photoSelected(selectedPhoto.name, Math.max(1, Math.round(selectedPhoto.size / 1024)))}</li>`;
+        actionsList.innerHTML = `<li>${copy.photoNotePlaceholder}</li>`;
+      } else {
+        badge.className = "badge " + (data.level || "amber");
+        badge.textContent = data.label || "";
+        document.getElementById("summaryText").textContent = data.summary || "";
+        signalsList.innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
+        actionsList.innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+      }
 
       lastSpokenText = [
-        data.label || "",
-        data.summary || "",
-        (data.signals || []).join(". "),
-        (data.actions || []).join(". ")
+        badge.textContent || "",
+        document.getElementById("summaryText").textContent || "",
+        Array.from(signalsList.querySelectorAll("li")).map(li => li.textContent).join(". "),
+        Array.from(actionsList.querySelectorAll("li")).map(li => li.textContent).join(". ")
       ].filter(Boolean).join(". ");
 
       if (currentMode === "text") {
         const inp = document.getElementById("inputText");
         inp.value = "";
         inp.classList.add("hidden");
-        document.getElementById("inlineAnswerSlot").classList.remove("hidden");
       }
+
+      const answerBox = document.getElementById("inlineAnswerSlot");
+      answerBox.classList.remove("hidden");
+      answerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
       applyReplyVisibility();
       if (replyMode === "voice" || replyMode === "both") speakText(lastSpokenText);
@@ -1450,7 +1550,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          alert(data.error || copy.errorPrefix);
+          renderResult(fallbackCheck(text));
         } else {
           renderResult(data);
         }
