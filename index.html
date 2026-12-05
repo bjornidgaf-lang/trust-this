@@ -661,6 +661,23 @@
             <option value="es">Español</option>
             <option value="it">Italiano</option>
             <option value="pt">Português</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="uk">Українська</option>
+            <option value="tr">Türkçe</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="hi">हिन्दी</option>
+            <option value="zh">中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="tl">Tagalog</option>
           </select>
         </div>
       </div>
@@ -795,7 +812,7 @@
   </div>
 
   <script>
-    const UI_COPY = {
+    const BASE_COPY = {
       nl: {
         htmlLang: "nl",
         speechLang: "nl-BE",
@@ -938,7 +955,7 @@
         docNone: "No document selected yet.",
         docSelected: (name, kb) => `Selected document: ${name} (${kb} KB)`,
         docPlaceholder: "Document text will appear here...",
-        docAttachedFallback: (name) => `Attached document "${name}". Paste key lines here if needed.`,
+        docAttachedFallback: (name) => `Attached document "${name}". Paste key lines here if needed.",
         voiceStart: "Start Speaking",
         voiceStop: "Stop Speaking",
         voiceReady: "Tap to speak what someone said or read a message aloud.",
@@ -1368,7 +1385,7 @@
         faqPrivacyTitle: "Privacy e limiti di questa app",
         faqPrivacySteps: [
           "Trust This? è un supporto senza garanzie; non sostituisce i soccorsi né consulenze mediche o legali.",
-          "L'app non chiama né avvisa automaticamente i soccorsi in background; chiama tu in caso di pericolo.",
+          "L'app non chiama né avvisa automaticamente i soccorsi in background; chiama tu in caso de pericolo.",
           "Il testo controllato viene inviato per l'analisi. La posizione viene letta solo su clic volontario e non viene mai inviata automaticamente ai soccorsi."
         ]
       },
@@ -1470,12 +1487,41 @@
       }
     };
 
+    const EXTRA_LANG_OVERRIDES = {
+      sv: { htmlLang: "sv", speechLang: "sv-SE", topHelpBtn: "Hjälplinjer ▾", modeText: "Text", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Röst", replyBoth: "Text + Röst", replyText: "Endast text", replyVoice: "Vänlig röst", checkBtn: "Kontrollera nu" },
+      nb: { htmlLang: "nb", speechLang: "nb-NO", topHelpBtn: "Hjelpetelefoner ▾", modeText: "Tekst", modePhoto: "Bilde", modeDoc: "Dokument", modeVoice: "Tale", replyBoth: "Tekst + Tale", replyText: "Kun tekst", replyVoice: "Vennlig stemme", checkBtn: "Sjekk nå" },
+      da: { htmlLang: "da", speechLang: "da-DK", topHelpBtn: "Hjælpelinjer ▾", modeText: "Tekst", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Stemme", replyBoth: "Tekst + Stemme", replyText: "Kun tekst", replyVoice: "Venlig stemme", checkBtn: "Tjek nu" },
+      fi: { htmlLang: "fi", speechLang: "fi-FI", topHelpBtn: "Auttavat puhelimet ▾", modeText: "Teksti", modePhoto: "Kuva", modeDoc: "Asiakirja", modeVoice: "Puhe", replyBoth: "Teksti + Puhe", replyText: "Vain teksti", replyVoice: "Ystävällinen ääni", checkBtn: "Tarkista nyt" },
+      pl: { htmlLang: "pl", speechLang: "pl-PL", topHelpBtn: "Pomoc ▾", modeText: "Tekst", modePhoto: "Zdjęcie", modeDoc: "Dokument", modeVoice: "Głos", replyBoth: "Tekst + Głos", replyText: "Tylko tekst", replyVoice: "Przyjazny głos", checkBtn: "Sprawdź teraz" },
+      uk: { htmlLang: "uk", speechLang: "uk-UA", topHelpBtn: "Допомога ▾", modeText: "Текст", modePhoto: "Фото", modeDoc: "Документ", modeVoice: "Голос", replyBoth: "Текст + Голос", replyText: "Лише текст", replyVoice: "Дружній голос", checkBtn: "Перевірити" },
+      tr: { htmlLang: "tr", speechLang: "tr-TR", topHelpBtn: "Yardım ▾", modeText: "Metin", modePhoto: "Fotoğraf", modeDoc: "Belge", modeVoice: "Ses", replyBoth: "Metin + Ses", replyText: "Yalnızca metin", replyVoice: "Dostça ses", checkBtn: "Şimdi kontrol et" },
+      ar: { htmlLang: "ar", speechLang: "ar-SA", topHelpBtn: "خطوط المساعدة ▾", modeText: "نص", modePhoto: "صورة", modeDoc: "مستند", modeVoice: "صوت", replyBoth: "نص + صوت", replyText: "نص فقط", replyVoice: "صوت ودود", checkBtn: "تحقق الآن" },
+      he: { htmlLang: "he", speechLang: "he-IL", topHelpBtn: "קווי סיוע ▾", modeText: "טקסט", modePhoto: "תמונה", modeDoc: "מסמך", modeVoice: "קול", replyBoth: "טקסט + קול", replyText: "טקסט בלבד", replyVoice: "קול ידידותי", checkBtn: "בדוק עכשיו" },
+      hi: { htmlLang: "hi", speechLang: "hi-IN", topHelpBtn: "हेल्पलाइन ▾", modeText: "टेक्स्ट", modePhoto: "फ़ोटो", modeDoc: "दस्तावेज़", modeVoice: "आवाज़", replyBoth: "टेक्स्ट + आवाज़", replyText: "केवल टेक्स्ट", replyVoice: "मित्रवत आवाज़", checkBtn: "अभी जांचें" },
+      zh: { htmlLang: "zh-CN", speechLang: "zh-CN", topHelpBtn: "求助热线 ▾", modeText: "文本", modePhoto: "照片", modeDoc: "文档", modeVoice: "语音", replyBoth: "文本 + 语音", replyText: "仅文本", replyVoice: "友善语音", checkBtn: "立即检查" },
+      ja: { htmlLang: "ja", speechLang: "ja-JP", topHelpBtn: "相談窓口 ▾", modeText: "テキスト", modePhoto: "写真", modeDoc: "書類", modeVoice: "音声", replyBoth: "テキスト + 音声", replyText: "テキストのみ", replyVoice: "やさしい音声", checkBtn: "今すぐ確認" },
+      ko: { htmlLang: "ko", speechLang: "ko-KR", topHelpBtn: "도움말 ▾", modeText: "텍스트", modePhoto: "사진", modeDoc: "문서", modeVoice: "음성", replyBoth: "텍스트 + 음성", replyText: "텍스트만", replyVoice: "친절한 음성", checkBtn: "지금 확인" },
+      id: { htmlLang: "id", speechLang: "id-ID", topHelpBtn: "Bantuan ▾", modeText: "Teks", modePhoto: "Foto", modeDoc: "Dokumen", modeVoice: "Suara", replyBoth: "Teks + Suara", replyText: "Hanya teks", replyVoice: "Suara ramah", checkBtn: "Periksa sekarang" },
+      th: { htmlLang: "th", speechLang: "th-TH", topHelpBtn: "สายด่วน ▾", modeText: "ข้อความ", modePhoto: "รูปภาพ", modeDoc: "เอกสาร", modeVoice: "เสียง", replyBoth: "ข้อความ + เสียง", replyText: "ข้อความอย่างเดียว", replyVoice: "เสียงเป็นมิตร", checkBtn: "ตรวจสอบเลย" },
+      vi: { htmlLang: "vi", speechLang: "vi-VN", topHelpBtn: "Hỗ trợ ▾", modeText: "Văn bản", modePhoto: "Ảnh", modeDoc: "Tài liệu", modeVoice: "Giọng nói", replyBoth: "Văn bản + Giọng", replyText: "Chỉ văn bản", replyVoice: "Giọng thân thiện", checkBtn: "Kiểm tra ngay" },
+      tl: { htmlLang: "tl", speechLang: "fil-PH", topHelpBtn: "Tulong ▾", modeText: "Teksto", modePhoto: "Larawan", modeDoc: "Dokumento", modeVoice: "Boses", replyBoth: "Teksto + Boses", replyText: "Teksto lang", replyVoice: "Magiliw na boses", checkBtn: "Suriin ngayon" }
+    };
+
+    const UI_COPY = new Proxy(BASE_COPY, {
+      get(target, prop) {
+        if (target[prop]) return target[prop];
+        const fallback = target.en;
+        const override = EXTRA_LANG_OVERRIDES[prop] || {};
+        return { ...fallback, ...override };
+      }
+    });
+
     const COUNTRY_DEFAULT_LANG = {
       BE: "nl", NL: "nl", GB: "en", US: "en", CA: "en", FR: "fr", DE: "de", CH: "de",
-      AT: "de", ES: "es", IT: "it", PT: "pt", SE: "en", NO: "en", DK: "en", FI: "en",
-      IE: "en", PL: "en", UA: "en", TR: "en", IL: "en", SA: "en", AE: "en", EG: "en",
-      MA: "fr", NG: "en", ZA: "en", KE: "en", IN: "en", CN: "en", JP: "en", KR: "en",
-      TW: "en", HK: "en", SG: "en", ID: "en", TH: "en", VN: "en", PH: "en", AU: "en",
+      AT: "de", ES: "es", IT: "it", PT: "pt", SE: "sv", NO: "nb", DK: "da", FI: "fi",
+      IE: "en", PL: "pl", UA: "uk", TR: "tr", IL: "he", SA: "ar", AE: "ar", EG: "ar",
+      MA: "ar", NG: "en", ZA: "en", KE: "en", IN: "hi", CN: "zh", JP: "ja", KR: "ko",
+      TW: "zh", HK: "zh", SG: "en", ID: "id", TH: "th", VN: "vi", PH: "tl", AU: "en",
       NZ: "en", BR: "pt", AR: "es", CL: "es", CO: "es", PE: "es", MX: "es", INT: "en"
     };
 
@@ -1649,7 +1695,7 @@
           { name: "Alarmcentralen (DK)", sub: "Politi, brand og ambulance (24/7)", tel: "112", disp: "112", url: "https://politi.dk" }
         ],
         crisis: [
-          { name: "Livslinien (DK)", sub: "Rådgivning og støtte (24/7)", tel: "70201201", disp: "70 201 201", url: "https://livslinien.dk" }
+          { name: "Livslinien (DK)", sub: "Rådgivning og støtte (24/7)", tel: "70201201", disp: "70 20 12 01", url: "https://livslinien.dk" }
         ],
         fraud: [
           { name: "Politi / Svindel (DK)", sub: "Anmeld svindel og spær kort", tel: "114", disp: "114", url: "https://politi.dk" }
@@ -2036,13 +2082,12 @@
       countrySelect.value = "BE";
     }
 
-    if (browserLang.startsWith("en")) langSelect.value = "en";
-    else if (browserLang.startsWith("fr")) langSelect.value = "fr";
-    else if (browserLang.startsWith("de")) langSelect.value = "de";
-    else if (browserLang.startsWith("es")) langSelect.value = "es";
-    else if (browserLang.startsWith("it")) langSelect.value = "it";
-    else if (browserLang.startsWith("pt")) langSelect.value = "pt";
-    else langSelect.value = COUNTRY_DEFAULT_LANG[countrySelect.value] || "nl";
+    const langPrefix = browserLang.split("-")[0];
+    if (langSelect.querySelector(`option[value="${langPrefix}"]`)) {
+      langSelect.value = langPrefix;
+    } else {
+      langSelect.value = COUNTRY_DEFAULT_LANG[countrySelect.value] || "nl";
+    }
 
     let currentLang = langSelect.value;
     let currentCountry = countrySelect.value;
@@ -2081,14 +2126,13 @@
       }
     });
 
-    function getPrimaryEmergency(copy) {
+    function getPrimaryEmergency() {
       const pack = HELPLINES_BY_COUNTRY[currentCountry] || HELPLINES_BY_COUNTRY.INT;
-      const first = (pack.emergency && pack.emergency[0]) || { tel: "112", disp: "112" };
-      return first;
+      return (pack.emergency && pack.emergency[0]) || { tel: "112", disp: "112" };
     }
 
     function updateSafetyEmergencyButton(copy) {
-      const em = getPrimaryEmergency(copy);
+      const em = getPrimaryEmergency();
       safetyCallBtn.href = `tel:${em.tel}`;
       safetyCallBtn.textContent = `${copy.callLabel}: ${em.disp}`;
     }
@@ -2105,7 +2149,7 @@
     }
 
     document.getElementById("shareLocationBtn").addEventListener("click", () => {
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const copy = UI_COPY[currentLang];
       locationResultBox.classList.remove("hidden");
       if (!("geolocation" in navigator)) {
         locationResultBox.textContent = copy.locationUnsupported;
@@ -2175,8 +2219,9 @@
     }
 
     function applyUI() {
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const copy = UI_COPY[currentLang];
       document.documentElement.lang = copy.htmlLang;
+      document.documentElement.dir = ["ar", "he"].includes(currentLang) ? "rtl" : "ltr";
 
       topHelpToggle.textContent = copy.topHelpBtn;
       renderTopHelpMenu(copy);
@@ -2266,7 +2311,7 @@
     countrySelect.addEventListener("change", () => {
       currentCountry = countrySelect.value;
       const suggestedLang = COUNTRY_DEFAULT_LANG[currentCountry];
-      if (suggestedLang && UI_COPY[suggestedLang]) {
+      if (suggestedLang && langSelect.querySelector(`option[value="${suggestedLang}"]`)) {
         currentLang = suggestedLang;
         langSelect.value = suggestedLang;
       }
@@ -2351,7 +2396,7 @@
 
     function speakTextInSelectedLang(textToSpeak) {
       if (!("speechSynthesis" in window) || !textToSpeak) return;
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const copy = UI_COPY[currentLang];
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
       utterance.lang = copy.speechLang;
@@ -2402,7 +2447,7 @@
       if (!file) return;
       selectedDoc = file;
       applyUI();
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const copy = UI_COPY[currentLang];
       const lower = file.name.toLowerCase();
       if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
         const content = await file.text();
@@ -2422,7 +2467,7 @@
       recognition.interimResults = true;
 
       voiceBtn.addEventListener("click", () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        const copy = UI_COPY[currentLang];
         if (!isListening) {
           recognition.lang = copy.speechLang;
           recognition.start();
@@ -2445,7 +2490,7 @@
       };
 
       recognition.onend = () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        const copy = UI_COPY[currentLang];
         isListening = false;
         voiceBtn.textContent = copy.voiceStart;
         voiceBtn.classList.remove("recording");
@@ -2454,7 +2499,7 @@
       };
 
       recognition.onerror = () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
+        const copy = UI_COPY[currentLang];
         isListening = false;
         voiceBtn.textContent = copy.voiceStart;
         voiceBtn.classList.remove("recording");
@@ -2546,7 +2591,7 @@
     }
 
     document.getElementById("checkBtn").addEventListener("click", async () => {
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const copy = UI_COPY[currentLang];
       const text = getPromptTextForCheck();
       if (!text) {
         alert(copy.emptyInputAlert);
