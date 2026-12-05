@@ -27,7 +27,7 @@ Rules:
 
   try {
     const endpoint = process.env.AI_ENDPOINT || "https://api.groq.com/openai/v1/chat/completions";
-    const model = process.env.AI_MODEL || "llama-3.1-8b-instant";
+    const model = process.env.AI_MODEL || "openai/gpt-oss-20b";
 
     const response = await fetch(endpoint, {
       method: "POST",
