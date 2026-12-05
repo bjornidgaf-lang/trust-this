@@ -25,70 +25,43 @@ const LANG_NAMES = {
   tl: "Tagalog"
 };
 
-const FALLBACK_COPY = {
-  nl: {
-    greenLabel: "Lijkt rustig en aannemelijk",
-    amberLabel: "Wees even extra voorzichtig",
-    redLabel: "Sterke waarschuwingssignalen",
-    greenSummary: "Er zijn geen directe oplichtingssignalen gevonden in dit bericht. Blijf toch alert bij links of verzoeken om persoonlijke gegevens.",
-    amberSummary: "Dit bericht bevat een paar punten waar je even rustig bij moet stilstaan voordat je actie onderneemt.",
-    redSummary: "Dit bericht vertoont meerdere signalen die vaak bij oplichting of misleidende verzoeken voorkomen.",
-    signalUrgency: "Dringende toon of tijdsdruk om snel te reageren",
-    signalMoney: "Verzoek om geld, betaling, pincode, wachtwoord of kaartgegevens",
-    signalLink: "Bevat een link of verwijzing naar een externe pagina",
-    signalAi: "Vlotte of sjabloonachtige formulering die mogelijk (deels) door AI is geschreven",
-    signalCalm: "Geen opvallende spoed- of betaaldruk herkend in de tekst",
-    actionStop: "Klik niet zomaar op links en deel nooit pincodes, wachtwoorden of bankgegevens.",
-    actionVerify: "Controleer de afzender via een officieel kanaal dat je zelf opzoekt.",
-    actionPause: "Neem even rustig afstand en bespreek het bericht eventueel met iemand die je vertrouwt."
-  },
-  en: {
-    greenLabel: "Looks calm and reasonable",
-    amberLabel: "Take a moment and stay cautious",
-    redLabel: "Strong warning signs detected",
-    greenSummary: "No obvious scam signals were found in this message. Still stay careful with links or requests for personal info.",
-    amberSummary: "This message has a few details worth checking calmly before you take action.",
-    redSummary: "This message shows several signs commonly seen in scams or misleading requests.",
-    signalUrgency: "Urgent tone or time pressure to act quickly",
-    signalMoney: "Mentions payment, money, PIN, password, or card details",
-    signalLink: "Includes a link or reference to an external site",
-    signalAi: "Smooth or template-like phrasing that may be partly AI-generated",
-    signalCalm: "No obvious urgency or payment pressure detected in the text",
-    actionStop: "Do not rush links and never share PINs, passwords, or payment details.",
-    actionVerify: "Verify the sender through an official channel you look up yourself.",
-    actionPause: "Take a calm pause and check with someone you trust if unsure."
-  }
-};
-
-function buildFallbackResponse(text, language) {
+function buildFallbackResponse(text, language = "nl") {
   const clean = String(text || "");
   const lower = clean.toLowerCase();
-  const c = FALLBACK_COPY[language] || FALLBACK_COPY.en;
+  const isNl = language === "nl";
 
-  const hasUrgency = /(dringend|spoed|vandaag|binnen \d+ uur|direct|onmiddellijk|urgent|immediately|today|expires|suspended|blocked|account)/i.test(lower);
+  const hasUrgency = /(dringend|spoed|vandaag|binnen \d+ uur|direct|onmiddellijk|urgent|immediately|today|expires|suspended|blocked)/i.test(lower);
   const hasMoney = /(€|\$|euro|betaling|betaal|douane|pakket|pincode|pin|wachtwoord|password|bank|kaart|credit|invoice|factuur|fee)/i.test(lower);
   const hasLink = /(https?:\/\/|www\.|\.[a-z]{2,}\/)/i.test(lower);
   const hasAiPattern = /(ik begrijp|het spijt me|belangrijk om te weten|samenvattend|hier zijn enkele|as an ai|furthermore|in conclusion|delve|crucial)/i.test(lower);
 
   const signals = [];
-  if (hasUrgency) signals.push(c.signalUrgency);
-  if (hasMoney) signals.push(c.signalMoney);
-  if (hasLink) signals.push(c.signalLink);
-  if (hasAiPattern) signals.push(c.signalAi);
-  if (signals.length === 0) signals.push(c.signalCalm);
+  if (hasUrgency) signals.push(isNl ? "Dringende toon of tijdsdruk om snel te reageren" : "Urgent tone or time pressure");
+  if (hasMoney) signals.push(isNl ? "Verwijzing naar geld, betaling, bank of inloggegevens" : "Mentions payment, money, banking, or login info");
+  if (hasLink) signals.push(isNl ? "Bevat een link of webadres" : "Contains a link or web address");
+  if (hasAiPattern) signals.push(isNl ? "Formulering doet mogelijk AI-achtig of standaard aan" : "Ph phrasing may look AI-generated or template-like");
+  if (signals.length === 0) {
+    signals.push(isNl ? "Geen directe risicosignalen herkend in de tekst" : "No obvious risk signals detected in the text");
+  }
 
   let level = "green";
-  let label = c.greenLabel;
-  let summary = c.greenSummary;
+  let label = isNl ? "Lijkt rustig en aannemelijk" : "Looks calm and reasonable";
+  let summary = isNl
+    ? "Er zijn geen sterke oplichtingssignalen gezien in deze tekst. Blijf toch rustig en alert."
+    : "No strong warning signs were seen in this text. Still stay calm and cautious.";
 
   if ((hasMoney && hasLink) || (hasUrgency && hasMoney) || signals.length >= 3) {
     level = "red";
-    label = c.redLabel;
-    summary = c.redSummary;
+    label = isNl ? "Sterke waarschuwingssignalen" : "Strong warning signs";
+    summary = isNl
+      ? "Dit bericht bevat combinaties die vaak bij oplichting of misleiding voorkomen."
+      : "This text contains combinations often seen in scams or misleading messages.";
   } else if (hasUrgency || hasMoney || hasLink || hasAiPattern) {
     level = "amber";
-    label = c.amberLabel;
-    summary = c.amberSummary;
+    label = isNl ? "Wees even extra voorzichtig" : "Take a moment and stay cautious";
+    summary = isNl
+      ? "Er zitten enkele aandachtspunten in dit bericht die het waard zijn om rustig na te gaan."
+      : "There are a few points worth checking calmly before acting.";
   }
 
   return {
@@ -96,7 +69,17 @@ function buildFallbackResponse(text, language) {
     label,
     summary,
     signals,
-    actions: [c.actionStop, c.actionVerify, c.actionPause]
+    actions: isNl
+      ? [
+          "Klik niet zomaar op links en deel nooit pincodes, wachtwoorden of bankgegevens.",
+          "Controleer de afzender via een kanaal dat je zelf vertrouwt.",
+          "Twijfel je nog steeds? Bespreek het even met iemand die je vertrouwt."
+        ]
+      : [
+          "Do not rush links and never share PINs, passwords, or payment details.",
+          "Verify the sender through an official channel you look up yourself.",
+          "Still unsure? Ask someone you trust for a second look."
+        ]
   };
 }
 
