@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,313 +7,1365 @@
   <meta name="theme-color" content="#0b0f17" />
   <title>Trust This?</title>
   <style>
+    :root {
+      --bg: #090c18;
+      --card: rgba(18, 24, 43, 0.92);
+      --surface: rgba(9, 12, 24, 0.9);
+      --text: #f8fafc;
+      --muted: #b8c5de;
+      --border: rgba(255, 255, 255, 0.15);
+      --accent-start: #ffbe3b;
+      --accent-mid: #ff6b8b;
+      --accent-end: #2dd4bf;
+      --green-bg: rgba(45, 212, 191, 0.16);
+      --green-text: #5eead4;
+      --amber-bg: rgba(255, 190, 59, 0.16);
+      --amber-text: #fcd34d;
+      --red-bg: rgba(251, 113, 133, 0.18);
+      --red-text: #fda4af;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #090c18;
-      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       padding: 20px;
-    }
-    .app { max-width: 600px; margin: 0 auto; }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
       position: relative;
+      overflow-x: hidden;
     }
-    h1 { margin: 0; font-size: 1.5rem; }
-    .card {
-      background: #12182b;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 18px;
-      padding: 18px;
+
+    .lightshow {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(55px);
+      opacity: 0.72;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 190, 59, 0.32), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.30), transparent 45%),
+        radial-gradient(circle at 75% 80%, rgba(255, 107, 139, 0.28), transparent 44%),
+        radial-gradient(circle at 25% 78%, rgba(129, 140, 248, 0.30), transparent 46%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
+      position: relative;
+      z-index: 20;
     }
-    label { display: block; margin-bottom: 6px; color: #b8c5de; font-size: 0.9rem; }
-    select, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: #090c18;
-      color: #f8fafc;
-      font-size: 1rem;
-      margin-bottom: 14px;
+
+    .brand-block h1 {
+      font-size: 1.55rem;
+      margin: 0 0 4px;
+      background: linear-gradient(90deg, #ffe082, #6ee7b7, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    textarea { min-height: 120px; }
-    button {
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
+
+    .brand-block p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.35;
     }
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #ffbe3b, #ff6b8b, #2dd4bf);
-      color: #090c18;
+
+    .top-help-wrap {
+      position: relative;
+      flex-shrink: 0;
+      z-index: 40;
     }
-    .btn-help {
-      background: #1e293b;
+
+    .top-help-btn {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 190, 59, 0.48);
+      background: rgba(18, 24, 43, 0.96);
       color: #fde68a;
-      border: 1px solid rgba(255,190,59,0.45);
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .btn-small {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.2);
-      font-size: 0.85rem;
-      padding: 8px 12px;
-      margin-right: 8px;
-      margin-bottom: 8px;
-    }
-    .menu {
+
+    .top-help-menu {
       position: absolute;
       right: 0;
-      top: 100%;
-      margin-top: 8px;
-      width: 300px;
-      background: #0c1121;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 14px;
+      top: calc(100% + 8px);
+      width: min(370px, 90vw);
+      max-height: 76vh;
+      overflow-y: auto;
+      background: rgba(12, 17, 33, 0.99);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
       padding: 14px;
-      z-index: 50;
+      z-index: 60;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
-    .menu a {
-      display: inline-block;
-      margin-top: 6px;
-      margin-right: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      text-decoration: none;
+
+    .menu-category-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
       font-weight: 700;
-      font-size: 0.85rem;
-      background: #2dd4bf;
+      margin: 12px 0 6px;
+    }
+
+    .menu-category-title:first-child { margin-top: 0; }
+
+    .menu-item {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-item-name { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+    .menu-item-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+    .menu-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pill-call, .pill-link {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .pill-call {
+      background: linear-gradient(135deg, #2dd4bf, #6ee7b7);
       color: #090c18;
     }
-    .result {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #090c18;
-      border: 1px solid rgba(45,212,191,0.4);
+
+    .pill-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fde68a;
     }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 3;
+    }
+
+    .gate-card { padding: 24px 20px; }
+    .gate-title { margin: 0 0 8px; font-size: 1.25rem; }
+    .gate-copy { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
+    .selectors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .selectors-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 12, 24, 0.95);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tabs { display: flex; gap: 8px; }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      color: #090c18;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.45;
+      font-size: 0.94rem;
+    }
+
+    .input-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: rgba(45, 212, 191, 0.18);
+      border-color: var(--accent-end);
+      color: #99f6e4;
+    }
+
+    .mode-panel { margin-bottom: 12px; }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(9, 12, 24, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    textarea::placeholder { color: #8b9bb8; }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-answer-box {
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(9, 12, 24, 0.92);
+      margin-bottom: 14px;
+    }
+
+    .inline-answer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .badge.green { background: var(--green-bg); color: var(--green-text); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge.red { background: var(--red-bg); color: var(--red-text); }
+
+    .upload-box {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+    }
+
+    .helper-note {
+      font-size: 0.82rem;
+      color: #fde68a;
+      background: rgba(255, 190, 59, 0.1);
+      border: 1px solid rgba(255, 190, 59, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .upload-label {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 190, 59, 0.18);
+      border: 1px solid rgba(255, 190, 59, 0.45);
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .file-info {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      color: #090c18;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .mini-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .followup-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 190, 59, 0.1);
+      border: 1px solid rgba(255, 190, 59, 0.3);
+      color: #fde68a;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    h2 { font-size: 1rem; margin: 12px 0 6px; }
+    ul, ol { margin: 0; padding-left: 18px; line-height: 1.5; font-size: 0.92rem; }
+
+    details {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    summary { font-weight: 600; cursor: pointer; }
+    details ol { margin-top: 10px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="lightshow" aria-hidden="true"></div>
+
   <div class="app">
-    <div class="top">
-      <div>
-        <h1 id="titleEl">Trust This?</h1>
+    <div class="top-header">
+      <div class="brand-block">
+        <h1 id="mainTitle">Trust This?</h1>
+        <p id="mainSubtitle">Check rustig berichten, links, verzoeken en stel je vragen.</p>
       </div>
-      <div>
-        <button type="button" class="btn-help" id="helpBtn">Hulplijnen / Helplines</button>
-        <div class="menu hidden" id="helpMenu">
-          <div><strong>Spoed / Emergency:</strong></div>
-          <a href="tel:112">Bel 112</a>
-          <div style="margin-top:10px;"><strong>Zelfmoordlijn / Crisis:</strong></div>
-          <a href="tel:1813">Bel 1813 (BE)</a>
-          <a href="tel:08000113">Bel 0800-0113 (NL)</a>
-          <div style="margin-top:10px;"><strong>Fraude / Kaarten:</strong></div>
-          <a href="tel:+3278170170">Card Stop (BE)</a>
-          <a href="tel:+31887867372">Fraudehelpdesk (NL)</a>
+
+      <div class="top-help-wrap">
+        <button type="button" class="top-help-btn" id="topHelpToggle" aria-expanded="false">
+          Hulplijnen ▾
+        </button>
+
+        <div class="top-help-menu hidden" id="topHelpMenu" role="region" aria-label="Hulplijnen">
+          <div id="topHelpDynamicContent"></div>
         </div>
       </div>
     </div>
 
-    <div class="card" id="gateCard">
-      <h2 style="margin-top:0;">Kies land en taal / Choose country &amp; language</h2>
-      <label for="countrySel">Land / Country</label>
-      <select id="countrySel">
-        <option value="BE">België / Belgique (BE)</option>
-        <option value="NL">Nederland (NL)</option>
-        <option value="GB">United Kingdom (UK)</option>
-        <option value="US">United States (US)</option>
-        <option value="FR">France (FR)</option>
-        <option value="DE">Deutschland (DE)</option>
-      </select>
+    <section id="gateView" class="card gate-card">
+      <h2 class="gate-title" id="gateTitle">Kies eerst je land en taal</h2>
+      <p class="gate-copy" id="gateCopy">
+        Kies eerst je land en taal zodat je meteen de juiste versie voor jou opent.
+      </p>
 
-      <label for="langSel">Taal / Language</label>
-      <select id="langSel">
-        <option value="nl">Nederlands</option>
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-      </select>
+      <div class="selectors-grid">
+        <div>
+          <label for="countrySelect" class="section-label" id="countryLabel">Land</label>
+          <select id="countrySelect">
+            <option value="BE">België / Belgique (BE)</option>
+            <option value="NL">Nederland (NL)</option>
+            <option value="GB">United Kingdom (UK)</option>
+            <option value="US">United States (US)</option>
+            <option value="CA">Canada (CA)</option>
+            <option value="FR">France (FR)</option>
+            <option value="DE">Deutschland (DE)</option>
+            <option value="CH">Schweiz / Suisse (CH)</option>
+            <option value="AT">Österreich (AT)</option>
+            <option value="ES">España (ES)</option>
+            <option value="IT">Italia (IT)</option>
+            <option value="PT">Portugal (PT)</option>
+            <option value="SE">Sverige (SE)</option>
+            <option value="NO">Norge (NO)</option>
+            <option value="DK">Danmark (DK)</option>
+            <option value="FI">Suomi / Finland (FI)</option>
+            <option value="IE">Ireland (IE)</option>
+            <option value="PL">Polska (PL)</option>
+            <option value="UA">Україна / Ukraine (UA)</option>
+            <option value="TR">Türkiye (TR)</option>
+            <option value="IL">Israel (IL)</option>
+            <option value="SA">Saudi Arabia (SA)</option>
+            <option value="AE">United Arab Emirates (AE)</option>
+            <option value="EG">Egypt (EG)</option>
+            <option value="MA">Morocco (MA)</option>
+            <option value="NG">Nigeria (NG)</option>
+            <option value="ZA">South Africa (ZA)</option>
+            <option value="KE">Kenya (KE)</option>
+            <option value="IN">India (IN)</option>
+            <option value="CN">China (CN)</option>
+            <option value="JP">Japan (JP)</option>
+            <option value="KR">South Korea (KR)</option>
+            <option value="TW">Taiwan (TW)</option>
+            <option value="HK">Hong Kong (HK)</option>
+            <option value="SG">Singapore (SG)</option>
+            <option value="ID">Indonesia (ID)</option>
+            <option value="TH">Thailand (TH)</option>
+            <option value="VN">Vietnam (VN)</option>
+            <option value="PH">Philippines (PH)</option>
+            <option value="AU">Australia (AU)</option>
+            <option value="NZ">New Zealand (NZ)</option>
+            <option value="BR">Brasil (BR)</option>
+            <option value="AR">Argentina (AR)</option>
+            <option value="CL">Chile (CL)</option>
+            <option value="CO">Colombia (CO)</option>
+            <option value="PE">Peru (PE)</option>
+            <option value="MX">México (MX)</option>
+            <option value="INT">Global / Wereldwijd</option>
+          </select>
+        </div>
 
-      <button type="button" class="btn-primary" id="enterBtn">Ga naar de app / Enter App →</button>
-    </div>
-
-    <div class="card hidden" id="appCard">
-      <div style="margin-bottom:12px;">
-        <span id="statusInfo" style="color:#99f6e4; font-size:0.9rem;"></span>
+        <div>
+          <label for="langSelect" class="section-label" id="langLabel">Taal</label>
+          <select id="langSelect">
+            <option value="nl">Nederlands</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
       </div>
-      <button type="button" class="btn-small" id="backBtn">Wijzig taal / land</button>
 
-      <label for="msgInput" id="msgLabel">Plak of typ een bericht, link of betaalverzoek:</label>
-      <textarea id="msgInput" placeholder="Bijv. Spoed: klik op deze link om je rekening te deblokkeren..."></textarea>
+      <button type="button" class="primary-btn" id="enterAppBtn">Ga naar de app →</button>
+    </section>
 
-      <button type="button" class="btn-primary" id="checkBtn">Check dit nu</button>
+    <div id="mainAppContainer" class="hidden">
+      <div class="card" style="padding: 14px 16px; margin-bottom: 12px;">
+        <div class="session-bar">
+          <span id="activeSelectionLabel"></span>
+          <button type="button" class="mini-btn" id="changeLocaleBtn">Wijzig land / taal</button>
+        </div>
 
-      <div class="result hidden" id="resultBox">
-        <div id="verdictEl" style="font-weight:700; margin-bottom:8px;"></div>
-        <div id="adviceEl" style="color:#cbd5e1; margin-bottom:12px;"></div>
-        <button type="button" class="btn-small" id="speakBtn">Luister met vriendelijke stem</button>
-        <button type="button" class="btn-small" id="stopBtn">Stop stem</button>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabCheck">Check &amp; Vraag</button>
+          <button type="button" class="tab-btn" id="tabHelp">Rustige hulpstappen</button>
+        </div>
+      </div>
+
+      <div id="viewCheck">
+        <div class="card">
+          <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
+          <div class="input-modes" role="tablist">
+            <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst / Vraag</button>
+            <button type="button" class="mode-btn" data-mode="photo" id="modePhotoBtn">Foto</button>
+            <button type="button" class="mode-btn" data-mode="doc" id="modeDocBtn">Document</button>
+          </div>
+
+          <div id="panelText" class="mode-panel">
+            <textarea id="inputText" placeholder="Plak een bericht, link of betaalverzoek, of stel je vraag..."></textarea>
+            <div class="quick-row">
+              <button type="button" class="chip-btn" data-sample="Ik heb op een verdachte link geklikt en twijfel of dit veilig is. Wat moet ik nu doen?">Verdachte link aangeklikt</button>
+              <button type="button" class="chip-btn" data-sample="Ik kreeg een dringend betaalverzoek met een link omdat mijn rekening zou worden geblokkeerd.">Dringend betaalverzoek</button>
+              <button type="button" class="chip-btn" data-sample="Hoe kan ik zelf controleren of een bericht of website echt is?">Hoe check ik een bericht?</button>
+            </div>
+          </div>
+
+          <div id="panelPhoto" class="mode-panel hidden">
+            <div class="upload-box">
+              <label for="photoInput" class="upload-label" id="photoChooseLabel">Kies foto of screenshot</label>
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+              <div class="file-info" id="photoInfo">Nog geen foto gekozen.</div>
+              <img id="photoPreview" class="preview-img hidden" alt="Voorbeeld" />
+              <div class="helper-note" id="photoOcrNote">
+                Let op: tekst uit een foto wordt niet automatisch uitgelezen. Typ of plak hieronder wat je op de foto ziet of wat je wilt vragen.
+              </div>
+            </div>
+            <textarea id="photoNote" placeholder="Typ of plak hier de tekst of vraag bij de foto..."></textarea>
+          </div>
+
+          <div id="panelDoc" class="mode-panel hidden">
+            <div class="upload-box">
+              <label for="docInput" class="upload-label" id="docChooseLabel">Kies document (.txt, .csv, .md, .json, .pdf, .docx)</label>
+              <input id="docInput" type="file" accept=".txt,.csv,.md,.json,.html,.pdf,.doc,.docx" class="hidden" />
+              <div class="file-info" id="docInfo">Nog geen document gekozen.</div>
+            </div>
+            <textarea id="docText" placeholder="Documenttekst of vraag verschijnt hier..."></textarea>
+          </div>
+
+          <div id="inlineAnswerSlot" class="inline-answer-box hidden">
+            <div class="inline-answer-top">
+              <span id="statusBadge" class="badge"></span>
+              <button type="button" class="mini-btn" id="newCheckBtn">Nieuwe check / vraag</button>
+            </div>
+
+            <div id="writtenResult">
+              <h2 id="answerHeading" style="margin-top:4px;"></h2>
+              <p id="summaryText" style="margin: 8px 0 12px; line-height: 1.5;"></p>
+              <h2 id="signalsHeading">Waarom dit opvalt / Wat meeweegt</h2>
+              <ul id="signalsList"></ul>
+              <h2 id="actionsHeading">Rustige stappen om nu te doen</h2>
+              <ul id="actionsList"></ul>
+              <div class="followup-box" id="followupBox"></div>
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn" id="checkBtn">Check dit nu / Vraag hulp</button>
+          <p class="disclaimer" id="disclaimerText">
+            Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.
+          </p>
+        </div>
+      </div>
+
+      <div id="viewHelp" class="hidden">
+        <div class="card">
+          <h2 id="helpTitle" style="font-size: 1.25rem; margin-top: 0;">Rustige hulpstappen</h2>
+          <p class="subtitle" id="helpSubtitle">Doe het stap voor stap of open Hulplijnen rechtsboven.</p>
+
+          <details open>
+            <summary id="faqLinkTitle">Ik heb op een verdachte link geklikt of twijfel</summary>
+            <ol id="faqLinkSteps">
+              <li>Haal rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.</li>
+              <li>Heb je een wachtwoord ingevuld? Wijzig het direct via een eigen kanaal.</li>
+              <li>Plak het bericht of je vraag bij Check &amp; Vraag om samen te kijken.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary id="faqPayTitle">Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld</summary>
+            <ol id="faqPaySteps">
+              <li>Bel meteen je bank of Hulplijnen rechtsboven om kaarten of toegang te blokkeren.</li>
+              <li>Bewaar screenshots van het bericht, de afzender en eventuele betalingen.</li>
+              <li>Doe melding via Hulplijnen rechtsboven.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary id="faqCallTitle">Ik voel me overweldigd, onveilig of wil met iemand praten</summary>
+            <ol id="faqCallSteps">
+              <li>Open Hulplijnen rechtsboven voor gratis, vertrouwelijke hulp in jouw land.</li>
+              <li>Bij direct gevaar: bel meteen het noodnummer van jouw land.</li>
+            </ol>
+          </details>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const helpBtn = document.getElementById("helpBtn");
-    const helpMenu = document.getElementById("helpMenu");
-    const gateCard = document.getElementById("gateCard");
-    const appCard = document.getElementById("appCard");
-    const countrySel = document.getElementById("countrySel");
-    const langSel = document.getElementById("langSel");
-    const enterBtn = document.getElementById("enterBtn");
-    const backBtn = document.getElementById("backBtn");
-    const checkBtn = document.getElementById("checkBtn");
-    const msgInput = document.getElementById("msgInput");
-    const resultBox = document.getElementById("resultBox");
-    const verdictEl = document.getElementById("verdictEl");
-    const adviceEl = document.getElementById("adviceEl");
-    const speakBtn = document.getElementById("speakBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const statusInfo = document.getElementById("statusInfo");
-
-    let lastSpeech = "";
-
-    const SPEECH_LOCALE = {
-      nl: "nl-BE",
-      en: "en-US",
-      fr: "fr-FR",
-      de: "de-DE"
+    const COPY = {
+      nl: {
+        htmlLang: "nl",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Check rustig berichten, links, verzoeken en stel je vragen.",
+        topHelpBtn: "Hulplijnen ▾",
+        catEmergency: "Hulpdiensten & Spoed",
+        catCrisis: "Zelfmoordpreventie & Luisterlijn",
+        catFraud: "Fraude & Kaarten blokkeren",
+        callLabel: "Bel",
+        siteLabel: "Website",
+        gateTitle: "Kies eerst je land en taal",
+        gateCopy: "Kies eerst je land en taal zodat je meteen de juiste versie voor jou opent.",
+        countryLabel: "Land",
+        langLabel: "Taal",
+        enterAppBtn: "Ga naar de app →",
+        changeLocaleBtn: "Wijzig land / taal",
+        activeSelection: (c, l) => `Land: ${c} · Taal: ${l}`,
+        tabCheck: "Check & Vraag",
+        tabHelp: "Rustige hulpstappen",
+        shareLabel: "Hoe wil je het delen?",
+        modeText: "Tekst / Vraag",
+        modePhoto: "Foto",
+        modeDoc: "Document",
+        inputPlaceholder: "Plak een bericht, link of betaalverzoek, of stel je vraag...",
+        newCheckBtn: "Nieuwe check / vraag",
+        photoChoose: "Kies foto of screenshot",
+        photoNone: "Nog geen foto gekozen.",
+        photoSelected: (name, kb) => `Foto gekozen: ${name} (${kb} KB)`,
+        photoOcrNote: "Let op: tekst uit een foto wordt niet automatisch uitgelezen. Typ of plak hieronder wat je op de foto ziet of wat je wilt vragen.",
+        photoNotePlaceholder: "Typ of plak hier de tekst of vraag bij de foto...",
+        docChoose: "Kies document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Nog geen document gekozen.",
+        docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
+        docPlaceholder: "Documenttekst of vraag verschijnt hier...",
+        docAttachedFallback: (name) => `"${name}" toegevoegd. Plak belangrijke regels of je vraag hieronder indien nodig.`,
+        checkBtn: "Check dit nu / Vraag hulp",
+        checkingBtn: "Rustig aan het meedenken...",
+        disclaimer: "Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.",
+        signalsHeading: "Waarom dit opvalt / Wat meeweegt",
+        actionsHeading: "Rustige stappen om nu te doen",
+        emptyInputAlert: "Vul eerst een bericht in, kies een bestand of stel je vraag.",
+        helpTitle: "Rustige hulpstappen",
+        helpSubtitle: "Doe het stap voor stap of open Hulplijnen rechtsboven.",
+        faqLinkTitle: "Ik heb op een verdachte link geklikt of twijfel",
+        faqLinkSteps: [
+          "Haal rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.",
+          "Heb je een wachtwoord ingevuld? Wijzig het direct via een eigen kanaal.",
+          "Plak het bericht of je vraag bij Check & Vraag om samen te kijken."
+        ],
+        faqPayTitle: "Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld",
+        faqPaySteps: [
+          "Bel meteen je bank of Hulplijnen rechtsboven om kaarten of toegang te blokkeren.",
+          "Bewaar screenshots van het bericht, de afzender en eventuele betalingen.",
+          "Doe melding via Hulplijnen rechtsboven."
+        ],
+        faqCallTitle: "Ik voel me overweldigd, onveilig of wil met iemand praten",
+        faqCallSteps: [
+          "Open Hulplijnen rechtsboven voor gratis, vertrouwelijke hulp in jouw land.",
+          "Bij direct gevaar: bel meteen het noodnummer van jouw land."
+        ]
+      },
+      en: {
+        htmlLang: "en",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Calmly check messages, links, requests, and ask questions.",
+        topHelpBtn: "Helplines ▾",
+        catEmergency: "Emergency Services",
+        catCrisis: "Crisis & Listening Support",
+        catFraud: "Fraud & Card Blocking",
+        callLabel: "Call",
+        siteLabel: "Website",
+        gateTitle: "Choose your country and language",
+        gateCopy: "Pick your country and language first, then enter the app.",
+        countryLabel: "Country",
+        langLabel: "Language",
+        enterAppBtn: "Enter App →",
+        changeLocaleBtn: "Change country / language",
+        activeSelection: (c, l) => `Country: ${c} · Language: ${l}`,
+        tabCheck: "Check & Ask",
+        tabHelp: "Calm Help Steps",
+        shareLabel: "How do you want to share it?",
+        modeText: "Text / Question",
+        modePhoto: "Photo",
+        modeDoc: "Document",
+        inputPlaceholder: "Paste a message, link, or payment request, or ask a question...",
+        newCheckBtn: "New check / question",
+        photoChoose: "Choose photo or screenshot",
+        photoNone: "No photo chosen yet.",
+        photoSelected: (name, kb) => `Photo selected: ${name} (${kb} KB)`,
+        photoOcrNote: "Note: photo text is not read automatically. Type or paste key text or your question below.",
+        photoNotePlaceholder: "Type or paste text or your question about the photo here...",
+        docChoose: "Choose document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "No document chosen yet.",
+        docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
+        docPlaceholder: "Document text or question appears here...",
+        docAttachedFallback: (name) => `Attached "${name}". Paste key lines or your question below if needed.`,
+        checkBtn: "Check This Now / Ask Help",
+        checkingBtn: "Thinking it through calmly...",
+        disclaimer: "Helper tool, not a guarantee. Never share passwords, PINs, or card details. In immediate danger, call Helplines top-right.",
+        signalsHeading: "Why this stands out / What matters",
+        actionsHeading: "Calm steps to take next",
+        emptyInputAlert: "Please enter a message, choose a file, or ask a question first.",
+        helpTitle: "Calm Help Steps",
+        helpSubtitle: "Take it step by step or open Helplines top-right.",
+        faqLinkTitle: "I clicked a suspicious link or feel unsure",
+        faqLinkSteps: [
+          "Take a calm breath, close the page if it feels off, and do not enter personal details.",
+          "If you entered a password, change it right away through an official channel.",
+          "Paste the text or ask a question in Check & Ask."
+        ],
+        faqPayTitle: "I sent money, shared a code, or entered card details",
+        faqPaySteps: [
+          "Contact your bank or Helplines top-right immediately to block cards.",
+          "Keep screenshots of the message, sender, and payment.",
+          "Report to local authorities via Helplines top-right."
+        ],
+        faqCallTitle: "I feel overwhelmed, unsafe, or need someone to talk to",
+        faqCallSteps: [
+          "Open Helplines top-right for free, confidential support in your country.",
+          "In immediate danger, call your country's emergency number right away."
+        ]
+      },
+      fr: {
+        htmlLang: "fr",
+        mainTitle: "Trust This ?",
+        mainSubtitle: "Vérifiez calmement messages, liens, demandes et posez vos questions.",
+        topHelpBtn: "Lignes d'aide ▾",
+        catEmergency: "Urgences & Secours",
+        catCrisis: "Prévention suicide & Écoute",
+        catFraud: "Fraude & Blocage carte",
+        callLabel: "Appeler",
+        siteLabel: "Site web",
+        gateTitle: "Choisissez d'abord votre pays et votre langue",
+        gateCopy: "Sélectionnez votre pays et votre langue avant d'entrer dans l'application.",
+        countryLabel: "Pays",
+        langLabel: "Langue",
+        enterAppBtn: "Entrer dans l'app →",
+        changeLocaleBtn: "Changer pays / langue",
+        activeSelection: (c, l) => `Pays : ${c} · Langue : ${l}`,
+        tabCheck: "Vérifier & Demander",
+        tabHelp: "Étapes d'aide",
+        shareLabel: "Comment partager ?",
+        modeText: "Texte / Question",
+        modePhoto: "Photo",
+        modeDoc: "Document",
+        inputPlaceholder: "Collez un message, lien ou paiement, ou posez votre question...",
+        newCheckBtn: "Nouvelle vérification / question",
+        photoChoose: "Choisir photo ou capture",
+        photoNone: "Aucune photo choisie.",
+        photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
+        photoOcrNote: "Remarque : le texte d'une photo n'est pas lu automatiquement. Saisissez ou collez le texte ou votre question ci-dessous.",
+        photoNotePlaceholder: "Saisissez ou collez le texte ou votre question sur la photo...",
+        docChoose: "Choisir document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Aucun document choisi.",
+        docSelected: (name, kb) => `Document : ${name} (${kb} Ko)`,
+        docPlaceholder: "Le texte du document ou votre question apparaît ici...",
+        docAttachedFallback: (name) => `"${name}" joint. Collez les lignes clés ou votre question ci-dessous si besoin.`,
+        checkBtn: "Vérifier / Demander de l'aide",
+        checkingBtn: "Réflexion en cours...",
+        disclaimer: "Outil d'aide, sans garantie. Ne partagez jamais mots de passe, PIN ou cartes. En urgence, utilisez Lignes d'aide en haut à droite.",
+        signalsHeading: "Pourquoi cela attire l'attention / Éléments clés",
+        actionsHeading: "Étapes calmes à suivre maintenant",
+        emptyInputAlert: "Saisissez un message, choisissez un fichier ou posez une question d'abord.",
+        helpTitle: "Étapes d'aide",
+        helpSubtitle: "Avancez étape par étape ou ouvrez Lignes d'aide en haut à droite.",
+        faqLinkTitle: "J'ai cliqué sur un lien suspect ou j'ai un doute",
+        faqLinkSteps: [
+          "Respirez calmement, fermez la page en cas de doute et n'entrez aucune donnée.",
+          "Si un mot de passe a été saisi, changez-le immédiatement.",
+          "Collez le texte ou posez votre question dans Vérifier & Demander."
+        ],
+        faqPayTitle: "J'ai envoyé de l'argent, partagé un code ou des infos de carte",
+        faqPaySteps: [
+          "Contactez votre banque ou Lignes d'aide en haut à droite immédiatement.",
+          "Gardez des captures du message, de l'expéditeur et du paiement.",
+          "Signalez via Lignes d'aide en haut à droite."
+        ],
+        faqCallTitle: "Je me sens dépassé(e), en insécurité ou j'ai besoin de parler",
+        faqCallSteps: [
+          "Ouvrez Lignes d'aide en haut à droite pour un soutien confidentiel dans votre pays.",
+          "En cas de danger immédiat, appelez directement le numéro d'urgence."
+        ]
+      },
+      de: {
+        htmlLang: "de",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Nachrichten, Links, Anfragen ruhig prüfen und Fragen stellen.",
+        topHelpBtn: "Hilfenummern ▾",
+        catEmergency: "Notruf & Rettungsdienste",
+        catCrisis: "Krisenhilfe & TelefonSeelsorge",
+        catFraud: "Betrug & Kartensperre",
+        callLabel: "Anrufen",
+        siteLabel: "Website",
+        gateTitle: "Zuerst Land und Sprache wählen",
+        gateCopy: "Wähle zuerst dein Land und deine Sprache, bevor du die App öffnest.",
+        countryLabel: "Land",
+        langLabel: "Sprache",
+        enterAppBtn: "App öffnen →",
+        changeLocaleBtn: "Land / Sprache ändern",
+        activeSelection: (c, l) => `Land: ${c} · Sprache: ${l}`,
+        tabCheck: "Prüfen & Fragen",
+        tabHelp: "Ruhige Hilfeschritte",
+        shareLabel: "Wie möchtest du teilen?",
+        modeText: "Text / Frage",
+        modePhoto: "Foto",
+        modeDoc: "Dokument",
+        inputPlaceholder: "Nachricht, Link oder Zahlungsbitte einfügen oder Frage stellen...",
+        newCheckBtn: "Neue Prüfung / Frage",
+        photoChoose: "Foto oder Screenshot wählen",
+        photoNone: "Noch kein Foto gewählt.",
+        photoSelected: (name, kb) => `Foto gewählt: ${name} (${kb} KB)`,
+        photoOcrNote: "Hinweis: Text aus Fotos wird nicht automatisch ausgelesen. Füge unten Text oder deine Frage ein.",
+        photoNotePlaceholder: "Text oder Frage zum Foto hier eingeben...",
+        docChoose: "Dokument wählen (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Noch kein Dokument gewählt.",
+        docSelected: (name, kb) => `Dokument: ${name} (${kb} KB)`,
+        docPlaceholder: "Dokumenttext oder Frage erscheint hier...",
+        docAttachedFallback: (name) => `„${name}“ angehängt. Wichtige Zeilen oder Frage unten einfügen.`,
+        checkBtn: "Jetzt prüfen / Hilfe fragen",
+        checkingBtn: "Wird ruhig durchdacht...",
+        disclaimer: "Hilfsmittel ohne Gewähr. Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr oben rechts Hilfenummern nutzen.",
+        signalsHeading: "Warum das auffällt / Was wichtig ist",
+        actionsHeading: "Ruhige Schritte für jetzt",
+        emptyInputAlert: "Bitte zuerst Nachricht eingeben, Datei wählen oder Frage stellen.",
+        helpTitle: "Ruhige Hilfeschritte",
+        helpSubtitle: "Schritt für Schritt vorgehen oder oben rechts Hilfenummern öffnen.",
+        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt oder bin unsicher",
+        faqLinkSteps: [
+          "Kurz durchatmen, Seite schließen und keine Daten eingeben.",
+          "Falls ein Passwort eingegeben wurde, sofort ändern.",
+          "Text oder Frage unter Prüfen & Fragen einfügen."
+        ],
+        faqPayTitle: "Ich habe Geld gesendet, einen Code geteilt oder Kartendaten eingegeben",
+        faqPaySteps: [
+          "Sofort Bank oder Hilfenummern oben rechts kontaktieren.",
+          "Screenshots von Nachricht, Absender und Zahlung sichern.",
+          "Über Hilfenummern oben rechts melden."
+        ],
+        faqCallTitle: "Ich fühle mich überfordert, unsicher oder brauche ein Gespräch",
+        faqCallSteps: [
+          "Oben rechts Hilfenummern für vertrauliche Unterstützung in deinem Land öffnen.",
+          "Bei akuter Gefahr sofort den Notruf anrufen."
+        ]
+      }
     };
 
-    helpBtn.addEventListener("click", function () {
-      helpMenu.classList.toggle("hidden");
-    });
-
-    enterBtn.addEventListener("click", function () {
-      const c = countrySel.value;
-      const l = langSel.value;
-      statusInfo.textContent = "Land: " + c + " · Taal: " + l;
-      gateCard.classList.add("hidden");
-      appCard.classList.remove("hidden");
-    });
-
-    backBtn.addEventListener("click", function () {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+    const HELPLINES_BY_COUNTRY = {
+      BE: {
+        emergency: [{ name: "Politie / Noodnummer (BE)", sub: "24/7 bij spoed", tel: "112", disp: "112", url: "https://www.112.be" }],
+        crisis: [{ name: "Zelfmoordlijn 1813 / Tele-Onthaal 106", sub: "24/7 luister- & crisishulp", tel: "1813", disp: "1813", url: "https://www.zelfmoord1813.be" }],
+        fraud: [{ name: "Card Stop (BE)", sub: "Kaarten blokkeren", tel: "+3278170170", disp: "078 170 170", url: "https://www.cardstop.be" }]
+      },
+      NL: {
+        emergency: [{ name: "Spoed / Noodnummer (NL)", sub: "24/7 bij spoed", tel: "112", disp: "112", url: "https://www.politie.nl" }],
+        crisis: [{ name: "113 Zelfmoordpreventie", sub: "24/7 gratis & anoniem", tel: "+318000113", disp: "0800-0113", url: "https://www.113.nl" }],
+        fraud: [{ name: "Fraudehelpdesk (NL)", sub: "Hulp & melding bij fraude", tel: "+31887867372", disp: "088-7867372", url: "https://www.fraudehelpdesk.nl" }]
+      },
+      GB: {
+        emergency: [{ name: "Emergency (UK)", sub: "24/7 emergency services", tel: "999", disp: "999 / 112", url: "https://www.police.uk" }],
+        crisis: [{ name: "Samaritans (UK)", sub: "24/7 confidential support", tel: "+44116123", disp: "116 123", url: "https://www.samaritans.org" }],
+        fraud: [{ name: "Report Fraud (UK)", sub: "Report scams & fraud", tel: "+443001232040", disp: "0300 123 2040", url: "https://www.reportfraud.police.uk" }]
+      },
+      US: {
+        emergency: [{ name: "Emergency (US)", sub: "24/7 police, fire, medical", tel: "911", disp: "911", url: "https://www.usa.gov/emergency-services" }],
+        crisis: [{ name: "988 Suicide & Crisis Lifeline", sub: "24/7 free & confidential", tel: "988", disp: "988", url: "https://988lifeline.org" }],
+        fraud: [{ name: "FTC Fraud Reporting", sub: "Report scams & fraud", tel: "+18773824357", disp: "1-877-382-4357", url: "https://reportfraud.ftc.gov" }]
+      },
+      FR: {
+        emergency: [{ name: "Urgences (FR)", sub: "Numéro d'urgence 24/7", tel: "112", disp: "112", url: "https://www.service-public.fr" }],
+        crisis: [{ name: "3114 Prévention suicide", sub: "Gratuit & confidentiel 24/7", tel: "3114", disp: "3114", url: "https://3114.fr" }],
+        fraud: [{ name: "33700 / Opposition carte", sub: "Signaler fraude & bloquer carte", tel: "+33892705705", disp: "33700", url: "https://www.33700.fr" }]
+      },
+      DE: {
+        emergency: [{ name: "Notruf (DE)", sub: "Polizei & Rettungsdienst 24/7", tel: "112", disp: "112", url: "https://www.polizei.de" }],
+        crisis: [{ name: "TelefonSeelsorge (DE)", sub: "Kostenlos & anonym 24/7", tel: "+498001110111", disp: "0800 111 0 111", url: "https://www.telefonseelsorge.de" }],
+        fraud: [{ name: "Sperr-Notruf (DE)", sub: "Karten sperren", tel: "116116", disp: "116 116", url: "https://www.sperr-notruf.de" }]
       }
-      appCard.classList.add("hidden");
-      gateCard.classList.remove("hidden");
+    };
+
+    const FALLBACK_HELPLINES = {
+      emergency: [{ name: "Emergency Services", sub: "Call 112 / 911 / local emergency", tel: "112", disp: "112 / Local", url: "https://findahelpline.com" }],
+      crisis: [{ name: "Find A Helpline", sub: "Free, confidential support worldwide", tel: "112", disp: "Directory", url: "https://findahelpline.com" }],
+      fraud: [{ name: "Bank & Local Authorities", sub: "Block cards immediately and report locally", tel: "112", disp: "Bank / Local", url: "https://findahelpline.com" }]
+    };
+
+    const gateView = document.getElementById("gateView");
+    const mainAppContainer = document.getElementById("mainAppContainer");
+    const countrySelect = document.getElementById("countrySelect");
+    const langSelect = document.getElementById("langSelect");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    const changeLocaleBtn = document.getElementById("changeLocaleBtn");
+    const topHelpToggle = document.getElementById("topHelpToggle");
+    const topHelpMenu = document.getElementById("topHelpMenu");
+
+    let currentCountry = countrySelect.value;
+    let currentLang = langSelect.value;
+    let currentMode = "text";
+    let selectedPhoto = null;
+    let selectedDoc = null;
+    let isChecking = false;
+
+    function getCopy() {
+      return COPY[currentLang] || COPY.nl;
+    }
+
+    function renderHelpMenu() {
+      const copy = getCopy();
+      const pack = HELPLINES_BY_COUNTRY[currentCountry] || FALLBACK_HELPLINES;
+      const section = (title, items) => `
+        <div class="menu-category-title">${title}</div>
+        ${(items || []).map(item => `
+          <div class="menu-item">
+            <div class="menu-item-name">${item.name}</div>
+            <div class="menu-item-sub">${item.sub}</div>
+            <div class="menu-links">
+              <a class="pill-call" href="tel:${item.tel}">${copy.callLabel}: ${item.disp}</a>
+              <a class="pill-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${copy.siteLabel}</a>
+            </div>
+          </div>
+        `).join("")}
+      `;
+      document.getElementById("topHelpDynamicContent").innerHTML =
+        section(copy.catEmergency, pack.emergency) +
+        section(copy.catCrisis, pack.crisis) +
+        section(copy.catFraud, pack.fraud);
+    }
+
+    function applyTranslations() {
+      const copy = getCopy();
+      document.documentElement.lang = copy.htmlLang;
+      document.getElementById("mainTitle").textContent = copy.mainTitle;
+      document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
+      topHelpToggle.textContent = copy.topHelpBtn;
+      renderHelpMenu();
+
+      document.getElementById("gateTitle").textContent = copy.gateTitle;
+      document.getElementById("gateCopy").textContent = copy.gateCopy;
+      document.getElementById("countryLabel").textContent = copy.countryLabel;
+      document.getElementById("langLabel").textContent = copy.langLabel;
+      enterAppBtn.textContent = copy.enterAppBtn;
+      changeLocaleBtn.textContent = copy.changeLocaleBtn;
+      document.getElementById("activeSelectionLabel").textContent = copy.activeSelection(currentCountry, currentLang);
+
+      document.getElementById("tabCheck").textContent = copy.tabCheck;
+      document.getElementById("tabHelp").textContent = copy.tabHelp;
+      document.getElementById("shareLabel").textContent = copy.shareLabel;
+      document.getElementById("modeTextBtn").textContent = copy.modeText;
+      document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
+      document.getElementById("modeDocBtn").textContent = copy.modeDoc;
+
+      document.getElementById("inputText").placeholder = copy.inputPlaceholder;
+      document.getElementById("newCheckBtn").textContent = copy.newCheckBtn;
+      document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
+      document.getElementById("photoOcrNote").textContent = copy.photoOcrNote;
+      document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
+      document.getElementById("docChooseLabel").textContent = copy.docChoose;
+      document.getElementById("docText").placeholder = copy.docPlaceholder;
+
+      document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
+      document.getElementById("disclaimerText").textContent = copy.disclaimer;
+      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
+      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
+
+      document.getElementById("photoInfo").textContent = selectedPhoto
+        ? copy.photoSelected(selectedPhoto.name, Math.max(1, Math.round(selectedPhoto.size / 1024)))
+        : copy.photoNone;
+
+      document.getElementById("docInfo").textContent = selectedDoc
+        ? copy.docSelected(selectedDoc.name, Math.max(1, Math.round(selectedDoc.size / 1024)))
+        : copy.docNone;
+
+      document.getElementById("helpTitle").textContent = copy.helpTitle;
+      document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
+      document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
+      document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
+      document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
+      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
+    }
+
+    countrySelect.addEventListener("change", () => {
+      currentCountry = countrySelect.value;
+      applyTranslations();
     });
 
-    function analyzeText(txt) {
-      const low = txt.toLowerCase();
-      let points = 0;
-      if (/spoed|dringend|vandaag|urgent|immediately|geblokkeerd|blocked/.test(low)) points++;
-      if (/betaal|betaling|factuur|pin|code|iban|pay|payment|card|invoice/.test(low)) points++;
-      if (/http:\/\/|https:\/\/|www\.|link|klik/.test(low)) points++;
+    langSelect.addEventListener("change", () => {
+      currentLang = langSelect.value;
+      applyTranslations();
+    });
 
-      if (points >= 2) {
+    enterAppBtn.addEventListener("click", () => {
+      currentCountry = countrySelect.value;
+      currentLang = langSelect.value;
+      applyTranslations();
+      gateView.classList.add("hidden");
+      mainAppContainer.classList.remove("hidden");
+    });
+
+    changeLocaleBtn.addEventListener("click", () => {
+      mainAppContainer.classList.add("hidden");
+      gateView.classList.remove("hidden");
+    });
+
+    topHelpToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = topHelpMenu.classList.contains("hidden");
+      topHelpMenu.classList.toggle("hidden", !willOpen);
+      topHelpToggle.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
+        topHelpMenu.classList.add("hidden");
+        topHelpToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const tabCheck = document.getElementById("tabCheck");
+    const tabHelp = document.getElementById("tabHelp");
+    const viewCheck = document.getElementById("viewCheck");
+    const viewHelp = document.getElementById("viewHelp");
+
+    tabCheck.addEventListener("click", () => {
+      tabCheck.classList.add("active");
+      tabHelp.classList.remove("active");
+      viewCheck.classList.remove("hidden");
+      viewHelp.classList.add("hidden");
+    });
+
+    tabHelp.addEventListener("click", () => {
+      tabHelp.classList.add("active");
+      tabCheck.classList.remove("active");
+      viewHelp.classList.remove("hidden");
+      viewCheck.classList.add("hidden");
+    });
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const panels = {
+      text: document.getElementById("panelText"),
+      photo: document.getElementById("panelPhoto"),
+      doc: document.getElementById("panelDoc")
+    };
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMode = btn.dataset.mode;
+        modeButtons.forEach(b => b.classList.toggle("active", b === btn));
+        Object.entries(panels).forEach(([k, p]) => p.classList.toggle("hidden", k !== currentMode));
+      });
+    });
+
+    document.querySelectorAll(".chip-btn").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("inputText").value = chip.getAttribute("data-sample") || "";
+        document.getElementById("inputText").focus();
+      });
+    });
+
+    document.getElementById("newCheckBtn").addEventListener("click", () => {
+      document.getElementById("inlineAnswerSlot").classList.add("hidden");
+      if (currentMode === "text") {
+        const inp = document.getElementById("inputText");
+        inp.value = "";
+        inp.classList.remove("hidden");
+        inp.focus();
+      } else if (currentMode === "photo") {
+        document.getElementById("photoNote").value = "";
+        document.getElementById("photoNote").focus();
+      } else if (currentMode === "doc") {
+        document.getElementById("docText").value = "";
+        document.getElementById("docText").focus();
+      }
+    });
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      selectedPhoto = file;
+      applyTranslations();
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById("photoPreview");
+        img.src = reader.result;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("docInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      selectedDoc = file;
+      applyTranslations();
+      const copy = getCopy();
+      const lower = file.name.toLowerCase();
+      const docTextEl = document.getElementById("docText");
+      if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
+        docTextEl.value = (await file.text()).slice(0, 2000);
+      } else {
+        docTextEl.value = copy.docAttachedFallback(file.name);
+      }
+    });
+
+    function getPromptText() {
+      if (currentMode === "text") return document.getElementById("inputText").value.trim();
+      if (currentMode === "photo") {
+        const n = document.getElementById("photoNote").value.trim();
+        if (n) return selectedPhoto ? `Foto: ${selectedPhoto.name}\nTekst/vraag: ${n}` : n;
+        return selectedPhoto ? `Foto: ${selectedPhoto.name}` : "";
+      }
+      if (currentMode === "doc") {
+        const d = document.getElementById("docText").value.trim();
+        return d || (selectedDoc ? `Document: ${selectedDoc.name}` : "");
+      }
+      return "";
+    }
+
+    function buildSmartHelperReply(rawText, lang) {
+      const low = rawText.toLowerCase();
+      const isEn = lang === "en";
+      const isFr = lang === "fr";
+      const isDe = lang === "de";
+
+      const urgent = /spoed|dringend|vandaag|meteen|direct|geblokkeerd|urgent|immediately|blocked|aujourd|vite|sofort/.test(low);
+      const pay = /betaal|betaling|factuur|pin|code|iban|kaart|geld|pay|payment|card|invoice|payer|carte|zahlen|zahlung|konto/.test(low);
+      const link = /http:\/\/|https:\/\/|www\.|link|klik|click|lien|klick/.test(low);
+      const question = /\?|hoe|wat|waarom|kan ik|moet ik|help|vraag|how|what|why|can i|should i|comment|pourquoi|wie|was|warum/.test(low);
+      const score = (urgent ? 1 : 0) + (pay ? 1 : 0) + (link ? 1 : 0);
+
+      if (score >= 2) {
         return {
-          verdict: "ROOD — Hoog risico / Let extra op",
-          advice: "Er zitten meerdere opvallende signalen in dit bericht (zoals haast, een link of een betaal-/codeverzoek). Klik niet zomaar op links en deel nooit pincodes of wachtwoorden."
+          level: "red",
+          badge: isEn ? "RED — High Risk" : isFr ? "ROUGE — Risque élevé" : isDe ? "ROT — Hohes Risiko" : "ROOD — Hoog risico",
+          heading: isEn ? "Multiple risk signals detected" : isFr ? "Plusieurs signaux de risque détectés" : isDe ? "Mehrere Risikosignale erkannt" : "Meerdere risicosignalen gevonden",
+          summary: isEn
+            ? "This combines urgency, links, or payment/code requests. Pause before taking action."
+            : isFr
+            ? "Ce message combine urgence, lien ou demande de paiement/code. Faites une pause avant d'agir."
+            : isDe
+            ? "Hier kommen Dringlichkeit, Links oder Zahlungs-/Code-Anfragen zusammen. Kurz durchatmen, bevor du handelst."
+            : "Dit bericht combineert opvallende signalen zoals haast, een link of een betaal-/codeverzoek. Neem even rust voor je iets doet.",
+          signals: isEn
+            ? ["Urgency or pressure to act fast.", "Reference to payment, account, or code.", "Link or prompt to verify independently."]
+            : isFr
+            ? ["Urgence ou incitation à agir vite.", "Mention d'un paiement, compte ou code.", "Lien ou demande à vérifier via une source officielle."]
+            : isDe
+            ? ["Zeitdruck oder Dringlichkeit.", "Bezug auf Zahlung, Konto oder Code.", "Link oder Aufforderung, die man selbst prüfen sollte."]
+            : ["Haast of druk om snel te reageren.", "Verwijzing naar betaling, rekening, code of gevoelige gegevens.", "Link of actie die je beter via een eigen kanaal controleert."],
+          actions: isEn
+            ? ["Do not click links, share codes/passwords, or pay through this message.", "If you already shared a code or password, change it immediately and contact your bank via its official number."]
+            : isFr
+            ? ["Ne cliquez pas sur le lien, ne partagez aucun code/mot de passe et ne payez pas via ce message.", "Si un code ou mot de passe a été partagé, changez-le tout de suite et contactez votre banque officiellement."]
+            : isDe
+            ? ["Keine Links öffnen, keine Codes/Passwörter teilen und nichts über diese Nachricht bezahlen.", "Falls schon etwas geteilt wurde: sofort Passwort ändern und Bank offiziell anrufen."]
+            : ["Klik niet op de link, deel geen codes of wachtwoorden en betaal niets via dit bericht.", "Heb je al iets gedeeld? Wijzig meteen je wachtwoord en bel je bank via het officiële nummer."],
+          followup: isEn
+            ? "Who does the sender claim to be, and did you already click or share anything?"
+            : isFr
+            ? "Qui l'expéditeur prétend-il être, et avez-vous déjà cliqué ou partagé quelque chose ?"
+            : isDe
+            ? "Wer gibt sich als Absender aus und hast du schon geklickt oder etwas geteilt?"
+            : "Wie zegt de afzender te zijn en heb je al ergens op geklikt of iets gedeeld?"
         };
       }
-      if (points === 1) {
+
+      if (score === 1 || question) {
         return {
-          verdict: "ORANJE — Even rustig nakijken",
-          advice: "Er valt minstens één punt op in dit bericht. Controleer eerst via een eigen, officieel kanaal of dit echt klopt voordat je iets doet."
+          level: "amber",
+          badge: isEn ? "AMBER — Calm Check & Guidance" : isFr ? "AMBRE — Vérification & conseil" : isDe ? "GELB — Ruhig prüfen & Rat" : "ORANJE — Rustig nakijken & advies",
+          heading: question
+            ? (isEn ? "Calm guidance on your question" : isFr ? "Conseil clair sur votre question" : isDe ? "Ruhige Antwort auf deine Frage" : "Rustig meedenken met je vraag")
+            : (isEn ? "Worth a careful check" : isFr ? "À vérifier calmement" : isDe ? "Kurz ruhig prüfen" : "Even rustig nakijken"),
+          summary: isEn
+            ? "There is no extreme alarm here, but checking through an official channel you look up yourself is always smart."
+            : isFr
+            ? "Pas d'alerte extrême ici, mais vérifier via une source officielle trouvée par vous-même reste prudent."
+            : isDe
+            ? "Kein Vollalarm, aber ein kurzer Check über eine selbst gesuchte offizielle Quelle ist sinnvoll."
+            : "Er gaat geen groot alarm af, maar even rustig nakijken via een eigen, officieel kanaal geeft de meeste zekerheid.",
+          signals: isEn
+            ? ["Unexpected messages or links deserve calm verification.", "Never share PINs, login codes, or card details without certainty."]
+            : isFr
+            ? ["Un message ou lien inattendu mérite une vérification calme.", "Ne partagez jamais de code PIN, d'accès ou de carte sans certitude."]
+            : isDe
+            ? ["Unerwartete Nachrichten oder Links sollte man in Ruhe prüfen.", "PINs, Codes oder Kartendaten niemals ohne Gewissheit weitergeben."]
+            : ["Een onverwacht bericht, link of vraag vraagt om rustige controle.", "Deel nooit pincodes, inlogcodes of kaartgegevens als je niet zeker bent."],
+          actions: isEn
+            ? ["Check the sender or topic via your own app or official website.", "Open Helplines top-right if you want direct support."]
+            : isFr
+            ? ["Vérifiez via votre application habituelle ou le site officiel.", "Ouvrez Lignes d'aide en haut à droite si vous souhaitez de l'aide."]
+            : isDe
+            ? ["Über die bekannte App oder offizielle Website selbst prüfen.", "Bei Bedarf oben rechts Hilfenummern öffnen."]
+            : ["Controleer de afzender of info via je eigen app of officiële website.", "Open Hulplijnen rechtsboven als je direct wilt bellen of hulp wilt."],
+          followup: isEn
+            ? "Want to paste more details or ask a follow-up question?"
+            : isFr
+            ? "Souhaitez-vous ajouter des détails ou poser une autre question ?"
+            : isDe
+            ? "Möchtest du noch Details ergänzen oder eine Anschlussfrage stellen?"
+            : "Wil je nog wat meer tekst plakken of een vervolgvraag stellen?"
         };
       }
+
       return {
-        verdict: "GROEN — Geen duidelijke alarmsignalen",
-        advice: "Op het eerste gezicht vallen er geen typische valstrikken op, maar blijf altijd voorzichtig als er later om gevoelige gegevens wordt gevraagd."
+        level: "green",
+        badge: isEn ? "GREEN — Calm Overview" : isFr ? "VERT — Aperçu calme" : isDe ? "GRÜN — Ruhige Einschätzung" : "GROEN — Rustige inschatting",
+        heading: isEn ? "No obvious red flags spotted" : isFr ? "Aucun signal d'alerte évident" : isDe ? "Keine offensichtlichen Warnsignale" : "Geen duidelijke alarmsignalen",
+        summary: isEn
+          ? "No obvious urgency, payment trap, or risky link stood out in what you shared."
+          : isFr
+          ? "Aucune urgence évidente, demande d'argent suspecte ou lien risqué repéré ici."
+          : isDe
+          ? "Keine deutliche Dringlichkeit, Zahlungsfalle oder riskanter Link erkannt."
+          : "Op basis van wat je hebt ingevuld vallen er geen duidelijke valstrikken op.",
+        signals: isEn
+          ? ["No clear high-risk combination detected.", "Stay mindful if sensitive information is requested later."]
+          : isFr
+          ? ["Aucune combinaison à haut risque détectée.", "Restez attentif si des données sensibles sont demandées plus tard."]
+          : isDe
+          ? ["Keine deutliche Hochrisiko-Kombination erkannt.", "Bleib aufmerksam, falls später nach sensiblen Daten gefragt wird."]
+          : ["Geen duidelijke combinatie van haast, betaling of verdachte link herkend.", "Blijf altijd opletten als er later alsnog om gevoelige gegevens wordt gevraagd."],
+        actions: isEn
+          ? ["If something still feels off, double-check independently.", "Ask any specific question you have."]
+          : isFr
+          ? ["Si un détail vous semble étrange, vérifiez-le de votre côté.", "Posez votre question si vous voulez aller plus loin."]
+          : isDe
+          ? ["Wenn sich etwas noch unklar anfühlt, kurz selbst prüfen.", "Stell gerne eine konkrete Frage."]
+          : ["Blijft er toch twijfel? Check het dan even via een eigen kanaal.", "Stel gerust een vraag als je ergens dieper op wilt ingaan."],
+        followup: isEn
+          ? "What else can I help you check or think through?"
+          : isFr
+          ? "En quoi puis-je vous aider d'autre ?"
+          : isDe
+          ? "Wobei kann ich dir als Nächstes helfen?"
+          : "Waarmee kan ik je verder helpen?"
       };
     }
 
-    function speak(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const targetLang = SPEECH_LOCALE[langSel.value] || langSel.value;
-      u.lang = targetLang;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const prefix = targetLang.split("-")[0].toLowerCase();
-      const match = voices.find(function (v) {
-        return (v.lang || "").toLowerCase().indexOf(prefix) === 0;
-      });
-      if (match) {
-        u.voice = match;
-        u.lang = match.lang;
+    function renderResult(data) {
+      const badge = document.getElementById("statusBadge");
+      badge.className = "badge " + (data.level || "amber");
+      badge.textContent = data.badge || "";
+
+      document.getElementById("answerHeading").textContent = data.heading || "";
+      document.getElementById("summaryText").textContent = data.summary || "";
+      document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
+      document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
+      document.getElementById("followupBox").textContent = data.followup || "";
+
+      if (currentMode === "text") {
+        const inp = document.getElementById("inputText");
+        inp.value = "";
+        inp.classList.add("hidden");
       }
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
+
+      const answerBox = document.getElementById("inlineAnswerSlot");
+      answerBox.classList.remove("hidden");
+      answerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    checkBtn.addEventListener("click", async function () {
-      const text = msgInput.value.trim();
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const copy = getCopy();
+      const text = getPromptText();
       if (!text) {
-        alert("Vul eerst een bericht of tekst in.");
+        alert(copy.emptyInputAlert);
         return;
       }
 
-      checkBtn.disabled = true;
-      checkBtn.textContent = "Bezig met checken...";
+      const btn = document.getElementById("checkBtn");
+      isChecking = true;
+      btn.disabled = true;
+      btn.textContent = copy.checkingBtn;
+
+      const localReply = buildSmartHelperReply(text, currentLang);
 
       try {
         const res = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: text,
-            country: countrySel.value,
-            language: langSel.value
+            text: text.slice(0, 2000),
+            mode: currentMode,
+            language: currentLang,
+            country: currentCountry
           })
         });
-        if (res.ok) {
-          const data = await res.json();
-          verdictEl.textContent = data.label || data.verdict || "Resultaat";
-          adviceEl.textContent = data.summary || (data.actions && data.actions.join(" ")) || "";
+        if (!res.ok) {
+          renderResult(localReply);
         } else {
-          const fb = analyzeText(text);
-          verdictEl.textContent = fb.verdict;
-          adviceEl.textContent = fb.advice;
+          const apiData = await res.json();
+          renderResult({
+            level: apiData.level || localReply.level,
+            badge: apiData.label || localReply.badge,
+            heading: apiData.title || localReply.heading,
+            summary: apiData.summary || localReply.summary,
+            signals: Array.isArray(apiData.signals) && apiData.signals.length ? apiData.signals : localReply.signals,
+            actions: Array.isArray(apiData.actions) && apiData.actions.length ? apiData.actions : localReply.actions,
+            followup: apiData.followup || localReply.followup
+          });
         }
-      } catch (e) {
-        const fb = analyzeText(text);
-        verdictEl.textContent = fb.verdict;
-        adviceEl.textContent = fb.advice;
+      } catch (_) {
+        renderResult(localReply);
       } finally {
-        checkBtn.disabled = false;
-        checkBtn.textContent = "Check dit nu";
-      }
-
-      lastSpeech = verdictEl.textContent + ". " + adviceEl.textContent;
-      resultBox.classList.remove("hidden");
-      speak(lastSpeech);
-    });
-
-    speakBtn.addEventListener("click", function () {
-      speak(lastSpeech);
-    });
-
-    stopBtn.addEventListener("click", function () {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        isChecking = false;
+        btn.disabled = false;
+        btn.textContent = copy.checkBtn;
       }
     });
+
+    applyTranslations();
   </script>
 </body>
 </html>
