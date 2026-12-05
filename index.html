@@ -1376,6 +1376,20 @@
         lower.includes("already clicked") ||
         lower.includes("already paid");
 
+      const asksAiOrVoice =
+        lower.includes("ai") ||
+        lower.includes("deepfake") ||
+        lower.includes("stem") ||
+        lower.includes("nepfoto") ||
+        lower.includes("video-oproep");
+
+      const asksWhereToGo =
+        lower.includes("waar") ||
+        lower.includes("hulp") ||
+        lower.includes("melding") ||
+        lower.includes("bank") ||
+        lower.includes("politie");
+
       if (asksAfterAction) {
         return {
           dangerPercent: Math.max(dangerPercent, 75),
@@ -1400,6 +1414,36 @@
             "Onbekende links (zeker via sociale media of berichten) kunnen leiden naar nep-inlogpagina's of schadelijke sites die gegevens of accounts stelen.",
             "Dringende verzoeken, betaallinks of onverwachte vragen om geld/codes zijn bedoeld om je te laten haasten zodat je minder goed oplet.",
             "Met AI kunnen berichten, foto's of stemmen overtuigend echt lijken terwijl de afzender niet is wie hij zegt te zijn."
+          ]
+        };
+      }
+
+      if (asksAiOrVoice) {
+        return {
+          dangerPercent: Math.max(dangerPercent, 85),
+          dangerLabel: getDangerLabel(Math.max(dangerPercent, 85), lang),
+          verdict: "Extra alert bij AI, stemmen of beelden — nooit zomaar vertrouwen.",
+          explanation:
+            "AI kan een bekende stem, foto of bericht heel overtuigend nabootsen, zeker als er haast of een geld-/codeverzoek bij komt kijken. Controleer de persoon altijd via een eigen, aparte lijn.",
+          steps: [
+            "Hang op of stop het gesprek als iemand met haast om geld, een overboeking, een code of stiekeme actie vraagt.",
+            "Bel de persoon zelf terug via een nummer dat je al kent (niet via een nieuw nummer of link uit het bericht).",
+            "Gebruik rechtsboven 'Hulplijnen' voor fraudemeldingen of directe ondersteuning als je twijfelt."
+          ]
+        };
+      }
+
+      if (asksWhereToGo) {
+        return {
+          dangerPercent: Math.max(dangerPercent, 70),
+          dangerLabel: getDangerLabel(Math.max(dangerPercent, 70), lang),
+          verdict: "De juiste route kiezen voor hulp of melding.",
+          explanation:
+            "Welke stap het meest logisch is hangt af van wat er is gebeurd. Hieronder zie je waar je het beste terechtkunt zonder risico te lopen.",
+          steps: [
+            "Geld, kaart of betaalverzoek geraakt? Neem direct contact op met je bank en open 'Hulplijnen' rechtsboven voor fraude- en kaartblokkering.",
+            "Wachtwoord of account gedeeld? Verander je wachtwoord via een zelf opgezochte officiële site en activeer tweestapsverificatie.",
+            "Wil je rustige stappen nalezen? Tik op het tabblad 'Rustige hulpstappen' bovenaan de app."
           ]
         };
       }
@@ -1474,6 +1518,13 @@
 
       let reply = buildProtectiveReply(message, dangerPercent, currentLang);
 
+      const lowerMsg = message.toLowerCase();
+      const isFollowUpPrompt =
+        lowerMsg.includes("waarom") ||
+        lowerMsg.includes("gereageerd") ||
+        lowerMsg.includes("geklikt") ||
+        lowerMsg.includes("wat als");
+
       try {
         const res = await fetch("/api/check", {
           method: "POST",
@@ -1490,7 +1541,7 @@
           })
         });
 
-        if (res.ok) {
+        if (res.ok && !isFollowUpPrompt) {
           const data = await res.json();
           const finalPercent = Math.max(dangerPercent, Number(data.dangerPercent || 0));
           reply = {
@@ -1504,13 +1555,6 @@
           };
         }
       } catch (_) {}
-
-      const lowerMsg = message.toLowerCase();
-      const isFollowUpPrompt =
-        lowerMsg.includes("waarom") ||
-        lowerMsg.includes("gereageerd") ||
-        lowerMsg.includes("geklikt") ||
-        lowerMsg.includes("wat als");
 
       if (!lastRiskContext || !isFollowUpPrompt) {
         lastRiskContext = {
