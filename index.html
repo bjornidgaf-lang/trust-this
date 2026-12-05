@@ -7,10 +7,10 @@
   <style>
     :root {
       --bg: #090c18;
-      --card: rgba(18, 24, 43, 0.84);
+      --card: rgba(18, 24, 43, 0.88);
       --text: #f8fafc;
-      --muted: #b6c2d9;
-      --border: rgba(255, 255, 255, 0.14);
+      --muted: #b8c5de;
+      --border: rgba(255, 255, 255, 0.15);
       --accent-start: #ffbe3b;
       --accent-mid: #ff6b8b;
       --accent-end: #2dd4bf;
@@ -41,13 +41,13 @@
       z-index: 0;
       pointer-events: none;
       filter: blur(55px);
-      opacity: 0.75;
+      opacity: 0.72;
       background:
-        radial-gradient(circle at 20% 25%, rgba(255, 190, 59, 0.34), transparent 42%),
-        radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.32), transparent 45%),
-        radial-gradient(circle at 75% 80%, rgba(255, 107, 139, 0.30), transparent 44%),
-        radial-gradient(circle at 25% 78%, rgba(129, 140, 248, 0.32), transparent 46%);
-      animation: lightDrift 18s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 25%, rgba(255, 190, 59, 0.32), transparent 42%),
+        radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.30), transparent 45%),
+        radial-gradient(circle at 75% 80%, rgba(255, 107, 139, 0.28), transparent 44%),
+        radial-gradient(circle at 25% 78%, rgba(129, 140, 248, 0.30), transparent 46%);
+      animation: lightDrift 20s ease-in-out infinite alternate;
     }
 
     .lightshow::after {
@@ -57,76 +57,152 @@
       background:
         conic-gradient(
           from 45deg at 50% 50%,
-          rgba(255, 190, 59, 0.14),
-          rgba(45, 212, 191, 0.16),
-          rgba(168, 85, 247, 0.16),
-          rgba(255, 107, 139, 0.15),
-          rgba(255, 190, 59, 0.14)
+          rgba(255, 190, 59, 0.12),
+          rgba(45, 212, 191, 0.14),
+          rgba(168, 85, 247, 0.14),
+          rgba(255, 107, 139, 0.13),
+          rgba(255, 190, 59, 0.12)
         );
       border-radius: 50%;
-      animation: lightSpin 28s linear infinite;
+      animation: lightSpin 32s linear infinite;
     }
 
     @keyframes lightDrift {
       0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-      50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
-      100% { transform: translate3d(-2%, 3%, 0) scale(1.03); }
+      50% { transform: translate3d(3%, 2%, 0) scale(1.05); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(1.02); }
     }
 
     @keyframes lightSpin {
       0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.08); }
+      50% { transform: rotate(180deg) scale(1.06); }
       100% { transform: rotate(360deg) scale(1); }
     }
 
     .app {
       position: relative;
       z-index: 1;
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
-    .selectors-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
+      position: relative;
     }
 
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
+    .brand-block h1 {
+      font-size: 1.55rem;
+      margin: 0 0 4px;
+      background: linear-gradient(90deg, #ffe082, #6ee7b7, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-block p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .top-help-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .top-help-btn {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 190, 59, 0.48);
+      background: rgba(18, 24, 43, 0.94);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      white-space: nowrap;
+    }
+
+    .top-help-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: min(360px, 90vw);
+      max-height: 76vh;
+      overflow-y: auto;
+      background: rgba(12, 17, 33, 0.98);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 14px;
+      z-index: 50;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+    }
+
+    .menu-category-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin: 12px 0 6px;
+    }
+
+    .menu-category-title:first-child {
+      margin-top: 0;
+    }
+
+    .menu-item {
       border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.85);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
-    .tabs {
+    .menu-item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .menu-item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .menu-links {
       display: flex;
       gap: 8px;
-      margin-bottom: 0;
+      flex-wrap: wrap;
     }
 
-    .tab-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-      color: #090c18;
-      border-color: transparent;
+    .pill-call, .pill-link {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
       font-weight: 700;
+      text-decoration: none;
+    }
+
+    .pill-call {
+      background: linear-gradient(135deg, #2dd4bf, #6ee7b7);
+      color: #090c18;
+    }
+
+    .pill-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fde68a;
     }
 
     .card {
@@ -139,28 +215,73 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    h1 {
-      font-size: 1.5rem;
+    .welcome-title {
+      font-size: 1.2rem;
       margin: 0 0 6px;
-      background: linear-gradient(90deg, #ffe082, #6ee7b7, #f9a8d4);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #f8fafc;
+    }
+
+    .welcome-copy {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .selectors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 12, 24, 0.88);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+      color: #090c18;
+      border-color: transparent;
+      font-weight: 700;
     }
 
     .subtitle {
       color: var(--muted);
       margin: 0 0 16px;
       line-height: 1.45;
-      font-size: 0.95rem;
-    }
-
-    .section-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
+      font-size: 0.94rem;
     }
 
     .input-modes, .reply-modes {
@@ -194,19 +315,48 @@
 
     textarea {
       width: 100%;
-      min-height: 120px;
-      padding: 12px;
+      min-height: 135px;
+      padding: 13px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.65);
+      background: rgba(9, 12, 24, 0.75);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       resize: vertical;
       margin-bottom: 10px;
     }
 
     textarea::placeholder { color: #8b9bb8; }
+
+    .inline-answer-box {
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(9, 12, 24, 0.84);
+      margin-bottom: 12px;
+    }
+
+    .inline-answer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .badge.green { background: var(--green-bg); color: var(--green-text); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge.red { background: var(--red-bg); color: var(--red-text); }
 
     .upload-box, .voice-box {
       border: 1px dashed rgba(255, 255, 255, 0.28);
@@ -288,111 +438,44 @@
       line-height: 1.4;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-
-    .badge.green { background: var(--green-bg); color: var(--green-text); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
-    .badge.red { background: var(--red-bg); color: var(--red-text); }
-
     .speech-controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin: 12px 0;
+      margin: 10px 0 4px;
     }
 
     .mini-btn {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .voice-only-note {
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 12px;
       background: rgba(255, 190, 59, 0.12);
       border: 1px solid rgba(255, 190, 59, 0.35);
       color: #fde68a;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    /* Directe contactkaarten */
-    .contact-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .contact-card {
-      border-radius: 14px;
-      padding: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-    }
-
-    .contact-card-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin: 0 0 4px;
-      color: #f8fafc;
-    }
-
-    .contact-card-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin: 0 0 10px;
-      line-height: 1.4;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .call-chip, .web-chip {
-      display: inline-block;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .call-chip {
-      background: linear-gradient(135deg, #2dd4bf, #6ee7b7);
-      color: #090c18;
-    }
-
-    .web-chip {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: #fde68a;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
     }
 
     h2 {
-      font-size: 1.05rem;
-      margin: 16px 0 8px;
+      font-size: 1rem;
+      margin: 12px 0 6px;
     }
 
     ul, ol {
       margin: 0;
       padding-left: 18px;
-      line-height: 1.55;
+      line-height: 1.5;
+      font-size: 0.92rem;
     }
 
     details {
@@ -417,44 +500,72 @@
   <div class="lightshow" aria-hidden="true"></div>
 
   <div class="app">
-    <div class="card" style="padding: 14px 18px; margin-bottom: 12px;">
+    <div class="top-header">
+      <div class="brand-block">
+        <h1 id="mainTitle">Trust This?</h1>
+        <p id="mainSubtitle">Even rustig ademen en checken — vriendelijk, helder en op het juiste moment.</p>
+      </div>
+
+      <div class="top-help-wrap">
+        <button type="button" class="top-help-btn" id="topHelpToggle" aria-expanded="false">
+          Hulplijnen ▾
+        </button>
+
+        <div class="top-help-menu hidden" id="topHelpMenu" role="region" aria-label="Directe hulplijnen">
+          <div id="topHelpDynamicContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kalme eerste stap: kies je land en taal, direct met toegang tot je check en hulplijnen -->
+    <div class="card" style="padding: 16px 18px; margin-bottom: 12px;">
+      <h2 class="welcome-title" id="welcomeTitle">Waar ben je nu en welke taal helpt het fijnst?</h2>
+      <p class="welcome-copy" id="welcomeCopy">
+        Kies eerst je land voor de juiste lokale hulpdiensten, luister-/crisis- en meldlijnen. Je taal past zich meteen mee aan en je kunt daarna direct je vraag of bericht checken.
+      </p>
+
       <div class="selectors-grid">
         <div>
-          <label for="langSelect" class="section-label" id="langLabel">Welke taal wil je?</label>
+          <label for="countrySelect" class="section-label" id="countryLabel">1. Kies je land</label>
+          <select id="countrySelect">
+            <option value="BE">België / Belgique (BE)</option>
+            <option value="NL">Nederland (NL)</option>
+            <option value="GB">United Kingdom (UK)</option>
+            <option value="US">United States (US)</option>
+            <option value="CA">Canada (CA)</option>
+            <option value="FR">France (FR)</option>
+            <option value="DE">Deutschland (DE)</option>
+            <option value="CH">Schweiz / Suisse (CH)</option>
+            <option value="AT">Österreich (AT)</option>
+            <option value="ES">España (ES)</option>
+            <option value="IT">Italia (IT)</option>
+            <option value="AU">Australia (AU)</option>
+            <option value="NZ">New Zealand (NZ)</option>
+            <option value="INT">Internationaal / Wereldwijd</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="langSelect" class="section-label" id="langLabel">2. Taal van de app</label>
           <select id="langSelect">
             <option value="nl">Nederlands</option>
             <option value="en">English</option>
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
-          </select>
-        </div>
-        <div>
-          <label for="countrySelect" class="section-label" id="countryLabel">Welk land / hulpdiensten?</label>
-          <select id="countrySelect">
-            <option value="BE">België (BE)</option>
-            <option value="NL">Nederland (NL)</option>
-            <option value="GB">United Kingdom (UK)</option>
-            <option value="US">United States (US)</option>
-            <option value="FR">France (FR)</option>
-            <option value="DE">Deutschland (DE)</option>
-            <option value="EU">Europa / Internationaal (112)</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
           </select>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" id="tabCheck">Bericht checken</button>
-        <button class="tab-btn" id="tabHelp">Snelle hulp</button>
+        <button type="button" class="tab-btn active" id="tabCheck">Bericht of vraag checken</button>
+        <button type="button" class="tab-btn" id="tabHelp">Rustige hulpstappen</button>
       </div>
     </div>
 
     <div id="viewCheck">
       <div class="card">
-        <h1 id="mainTitle">Trust This?</h1>
-        <p class="subtitle" id="mainSubtitle">
-          Deel een bericht, link, foto, document of spraaknotitie in jouw taal voor een rustige, duidelijke check.
-        </p>
-
         <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
         <div class="input-modes" role="tablist">
           <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst</button>
@@ -464,7 +575,29 @@
         </div>
 
         <div id="panelText" class="mode-panel">
-          <textarea id="inputText" placeholder="Plak hier een verdacht bericht, link of betaalverzoek..."></textarea>
+          <textarea id="inputText" placeholder="Plak of typ hier een bericht, link, betaalverzoek of situatie die je wilt checken..."></textarea>
+
+          <div id="inlineAnswerSlot" class="inline-answer-box hidden">
+            <div class="inline-answer-top">
+              <span id="statusBadge" class="badge"></span>
+              <button type="button" class="mini-btn" id="newCheckBtn">Nieuw bericht checken</button>
+            </div>
+
+            <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
+
+            <div class="speech-controls">
+              <button type="button" class="mini-btn" id="speakBtn">Luister met vriendelijke stem</button>
+              <button type="button" class="mini-btn" id="stopSpeakBtn">Stop stem</button>
+            </div>
+
+            <div id="writtenResult">
+              <p id="summaryText" style="margin: 8px 0;"></p>
+              <h2 id="signalsHeading">Waarom dit opvalt</h2>
+              <ul id="signalsList"></ul>
+              <h2 id="actionsHeading">Wat je nu kunt doen</h2>
+              <ul id="actionsList"></ul>
+            </div>
+          </div>
         </div>
 
         <div id="panelPhoto" class="mode-panel hidden">
@@ -494,59 +627,38 @@
           <textarea id="voiceText" placeholder="Ingesproken tekst verschijnt hier..."></textarea>
         </div>
 
-        <span class="section-label" id="replyLabel">Hoe moet de app antwoorden? (In jouw taal)</span>
+        <span class="section-label" id="replyLabel">Hoe wil je het antwoord ontvangen?</span>
         <div class="reply-modes" role="group">
           <button type="button" class="reply-btn active" data-reply="both" id="replyBothBtn">Bericht + Stem</button>
           <button type="button" class="reply-btn" data-reply="text" id="replyTextBtn">Alleen bericht</button>
           <button type="button" class="reply-btn" data-reply="voice" id="replyVoiceBtn">Vriendelijke stem</button>
         </div>
 
-        <button class="primary-btn" id="checkBtn">Check dit nu</button>
+        <button type="button" class="primary-btn" id="checkBtn">Check dit nu</button>
 
         <p class="disclaimer" id="disclaimerText">
-          Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens.
+          Vriendelijk hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar of nood: bel meteen de hulpdiensten via Hulplijnen rechtsboven.
         </p>
-      </div>
-
-      <div class="card hidden" id="resultCard">
-        <div id="statusBadge" class="badge"></div>
-        <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
-
-        <div class="speech-controls">
-          <button type="button" class="mini-btn" id="speakBtn">Luister met vriendelijke stem</button>
-          <button type="button" class="mini-btn" id="stopSpeakBtn">Stop stem</button>
-        </div>
-
-        <div id="writtenResult">
-          <p id="summaryText"></p>
-          <h2 id="signalsHeading">Waarom dit opvalt</h2>
-          <ul id="signalsList"></ul>
-          <h2 id="actionsHeading">Wat je nu kunt doen</h2>
-          <ul id="actionsList"></ul>
-        </div>
       </div>
     </div>
 
     <div id="viewHelp" class="hidden">
       <div class="card">
-        <h1 id="helpTitle">Snelle hulp</h1>
-        <p class="subtitle" id="helpSubtitle">Kies wat er nu speelt en tik op een directe contactkaart voor jouw land.</p>
-
-        <span class="section-label" id="hotlinesHeading">Directe contactkaarten</span>
-        <div class="contact-cards" id="contactCardsContainer"></div>
+        <h2 id="helpTitle" style="font-size: 1.25rem; margin-top: 0;">Rustige hulpstappen</h2>
+        <p class="subtitle" id="helpSubtitle">Je hoeft niet alles tegelijk te doen. Kies wat nu het meest speelt of open rechtsboven Hulplijnen.</p>
 
         <details open>
-          <summary id="faqLinkTitle">Ik heb op een verdachte link geklikt</summary>
+          <summary id="faqLinkTitle">Ik heb op een verdachte link geklikt of twijfel over een bericht</summary>
           <ol id="faqLinkSteps"></ol>
         </details>
 
         <details>
-          <summary id="faqPayTitle">Ik heb geld overgemaakt of een code gedeeld</summary>
+          <summary id="faqPayTitle">Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld</summary>
           <ol id="faqPaySteps"></ol>
         </details>
 
         <details>
-          <summary id="faqCallTitle">Iemand belde met spoed om geld of hulp</summary>
+          <summary id="faqCallTitle">Ik voel me overweldigd, onveilig of heb iemand nodig om te praten</summary>
           <ol id="faqCallSteps"></ol>
         </details>
       </div>
@@ -558,18 +670,27 @@
       nl: {
         htmlLang: "nl",
         speechLang: "nl-BE",
-        langLabel: "Welke taal wil je?",
-        countryLabel: "Welk land / hulpdiensten?",
-        tabCheck: "Bericht checken",
-        tabHelp: "Snelle hulp",
+        topHelpBtn: "Hulplijnen ▾",
+        catEmergency: "Hulpdiensten & Spoed",
+        catCrisis: "Zelfmoordpreventie & Luisterlijn",
+        catFraud: "Fraude, Kaarten & Tiplijnen",
+        callLabel: "Bel",
+        siteLabel: "Site",
+        welcomeTitle: "Waar ben je nu en welke taal helpt het fijnst?",
+        welcomeCopy: "Kies eerst je land voor de juiste lokale hulpdiensten, luister-/crisis- en meldlijnen. Je taal past zich meteen mee aan en je kunt daarna direct je vraag of bericht checken.",
+        countryLabel: "1. Kies je land",
+        langLabel: "2. Taal van de app",
+        tabCheck: "Bericht of vraag checken",
+        tabHelp: "Rustige hulpstappen",
         mainTitle: "Trust This?",
-        mainSubtitle: "Deel een bericht, link, foto, document of spraaknotitie in jouw taal voor een rustige, duidelijke check.",
+        mainSubtitle: "Even rustig ademen en checken — vriendelijk, helder en op het juiste moment.",
         shareLabel: "Hoe wil je het delen?",
         modeText: "Tekst",
         modePhoto: "Foto",
         modeDoc: "Document",
         modeVoice: "Spraak",
-        inputPlaceholder: "Plak hier een verdacht bericht, link of betaalverzoek...",
+        inputPlaceholder: "Plak of typ hier een bericht, link, betaalverzoek of situatie die je wilt checken...",
+        newCheckBtn: "Nieuw bericht checken",
         photoChoose: "Kies een foto of screenshot",
         photoNone: "Nog geen foto gekozen.",
         photoSelected: (name, kb) => `Gekozen foto: ${name} (${kb} KB)`,
@@ -587,58 +708,64 @@
         voiceError: "Kon spraak niet automatisch opnemen. Typ hieronder wat er gezegd is.",
         voiceUnsupported: "Live spraakherkenning wordt in deze browser niet ondersteund. Typ of plak de tekst hieronder.",
         voicePlaceholder: "Ingesproken tekst verschijnt hier...",
-        replyLabel: "Hoe moet de app antwoorden? (In jouw taal)",
+        replyLabel: "Hoe wil je het antwoord ontvangen?",
         replyBoth: "Bericht + Stem",
         replyText: "Alleen bericht",
         replyVoice: "Vriendelijke stem",
         checkBtn: "Check dit nu",
-        checkingBtn: "Bezig met checken...",
-        disclaimer: "Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens.",
-        voiceOnlyNotice: "Vriendelijke stem staat aan — de app leest het antwoord voor in jouw taal.",
+        checkingBtn: "Rustig aan het checken...",
+        disclaimer: "Vriendelijk hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens. Bij direct gevaar of nood: bel meteen de hulpdiensten via Hulplijnen rechtsboven.",
+        voiceOnlyNotice: "Vriendelijke stem staat aan — de app leest het antwoord rustig voor in jouw taal.",
         speakBtn: "Luister met vriendelijke stem",
         stopSpeakBtn: "Stop stem",
         signalsHeading: "Waarom dit opvalt",
         actionsHeading: "Wat je nu kunt doen",
         emptyInputAlert: "Vul eerst tekst in, kies een foto/document of spreek iets in.",
         errorPrefix: "Er ging iets mis tijdens het checken.",
-        helpTitle: "Snelle hulp",
-        helpSubtitle: "Kies wat er nu speelt en tik op een directe contactkaart voor jouw land.",
-        hotlinesHeading: "Directe contactkaarten",
-        callLabel: "Bel",
-        siteLabel: "Officiële site",
-        faqLinkTitle: "Ik heb op een verdachte link geklikt",
+        helpTitle: "Rustige hulpstappen",
+        helpSubtitle: "Je hoeft niet alles tegelijk te doen. Kies wat nu het meest speelt of open rechtsboven Hulplijnen.",
+        faqLinkTitle: "Ik heb op een verdachte link geklikt of twijfel over een bericht",
         faqLinkSteps: [
-          "Sluit de pagina meteen en vul geen gegevens in.",
-          "Heb je een wachtwoord ingevuld? Wijzig het direct (en op andere accounts waar je het hergebruikt).",
-          "Heb je bank- of kaartgegevens ingevuld? Bel meteen je bank en blokkeer je kaart via de contactkaart hierboven."
+          "Haal even rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.",
+          "Heb je een wachtwoord ingevuld? Wijzig het direct (en ook waar je het elders gebruikt).",
+          "Twijfel je nog? Plak de tekst bij 'Bericht of vraag checken' voor een snelle inschatting."
         ],
-        faqPayTitle: "Ik heb geld overgemaakt of een code gedeeld",
+        faqPayTitle: "Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld",
         faqPaySteps: [
-          "Bel meteen je bank om fraude te melden en te proberen de betaling tegen te houden.",
-          "Maak screenshots van het bericht, de afzender en de betaalbevestiging.",
-          "Doe melding bij de politie of het officiële meldpunt voor fraude in jouw land."
+          "Bel meteen je bank of het blokkeernummer rechtsboven bij Hulplijnen om fraude te melden.",
+          "Bewaar screenshots van het bericht, de afzender en de betaling.",
+          "Doe melding bij de politie of het meldpunt in jouw land via Hulplijnen rechtsboven."
         ],
-        faqCallTitle: "Iemand belde met spoed om geld of hulp",
+        faqCallTitle: "Ik voel me overweldigd, onveilig of heb iemand nodig om te praten",
         faqCallSteps: [
-          "Blijf rustig en geef nooit codes, wachtwoorden of bankgegevens door aan de telefoon.",
-          "Hang op en bel terug via een officieel nummer dat je zelf hebt opgezocht."
+          "Je staat er niet alleen voor. Open rechtsboven Hulplijnen voor directe, vaak gratis en anonieme luister- of crisislijnen in jouw land.",
+          "Bij direct gevaar of medische/politionele spoed: bel meteen het noodnummer van jouw land."
         ]
       },
       en: {
         htmlLang: "en",
         speechLang: "en-US",
-        langLabel: "Which language do you want?",
-        countryLabel: "Which country / emergency numbers?",
-        tabCheck: "Check Message",
-        tabHelp: "Quick Help",
+        topHelpBtn: "Helplines ▾",
+        catEmergency: "Emergency Services",
+        catCrisis: "Suicide Prevention & Crisis Support",
+        catFraud: "Fraud, Card Blocking & Tip Lines",
+        callLabel: "Call",
+        siteLabel: "Site",
+        welcomeTitle: "Where are you right now, and which language feels easiest?",
+        welcomeCopy: "Choose your country first for local emergency, crisis/listening, and fraud/tip lines. Your language updates automatically and you can check your message right away.",
+        countryLabel: "1. Choose your country",
+        langLabel: "2. App language",
+        tabCheck: "Check Message or Question",
+        tabHelp: "Calm Help Steps",
         mainTitle: "Trust This?",
-        mainSubtitle: "Share a message, link, photo, document, or voice note in your language for a calm, clear risk check.",
+        mainSubtitle: "Take a calm breath and check — friendly, clear, and right when you need it.",
         shareLabel: "How do you want to share it?",
         modeText: "Text",
         modePhoto: "Photo",
         modeDoc: "Document",
         modeVoice: "Voice",
-        inputPlaceholder: "Paste a suspicious message, link, or payment request here...",
+        inputPlaceholder: "Paste or type a message, link, payment request, or situation to check...",
+        newCheckBtn: "Check another message",
         photoChoose: "Choose a photo or screenshot",
         photoNone: "No photo selected yet.",
         photoSelected: (name, kb) => `Selected photo: ${name} (${kb} KB)`,
@@ -646,68 +773,74 @@
         docChoose: "Choose a document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "No document selected yet.",
         docSelected: (name, kb) => `Selected document: ${name} (${kb} KB)`,
-        docPlaceholder: "Document text will appear here (or paste text from your document)...",
+        docPlaceholder: "Document text will appear here...",
         docAttachedFallback: (name) => `Attached document "${name}". Paste key lines here if needed.`,
         voiceStart: "Start Speaking",
         voiceStop: "Stop Speaking",
         voiceReady: "Tap to speak what someone said or read a message aloud.",
-        voiceListening: "Listening... speak clearly.",
+        voiceListening: "Listening... speak calmly and clearly.",
         voiceDone: "Voice capture finished. You can edit the text or tap Check This Now.",
         voiceError: "Could not capture voice automatically. Type what was said below.",
         voiceUnsupported: "Live speech recognition is not supported in this browser. Type or paste below.",
         voicePlaceholder: "Spoken text will appear here...",
-        replyLabel: "How should the app answer? (In your language)",
+        replyLabel: "How would you like the answer?",
         replyBoth: "Message + Voice",
         replyText: "Message Only",
         replyVoice: "Friendly Voice",
         checkBtn: "Check This Now",
-        checkingBtn: "Checking...",
-        disclaimer: "Decision helper, not a guarantee. Never share passwords, PIN codes, or card details.",
-        voiceOnlyNotice: "Friendly Voice mode is active — reading the answer aloud in your language.",
+        checkingBtn: "Checking calmly...",
+        disclaimer: "Friendly decision helper, not a guarantee. Never share passwords, PIN codes, or card details. In immediate danger, call emergency services via Helplines top-right.",
+        voiceOnlyNotice: "Friendly Voice mode is active — reading the answer calmly in your language.",
         speakBtn: "Listen with Friendly Voice",
         stopSpeakBtn: "Stop Voice",
         signalsHeading: "Why This Stands Out",
         actionsHeading: "What To Do Next",
         emptyInputAlert: "Please enter text, choose a photo/document, or speak first.",
         errorPrefix: "Something went wrong while checking.",
-        helpTitle: "Quick Help",
-        helpSubtitle: "Choose what applies right now and tap a direct contact card for your country.",
-        hotlinesHeading: "Direct Contact Cards",
-        callLabel: "Call",
-        siteLabel: "Official site",
-        faqLinkTitle: "I clicked a suspicious link",
+        helpTitle: "Calm Help Steps",
+        helpSubtitle: "You don't have to do everything at once. Pick what fits right now or open Helplines top-right.",
+        faqLinkTitle: "I clicked a suspicious link or feel unsure about a message",
         faqLinkSteps: [
-          "Close the page immediately and do not enter any information.",
+          "Take a calm breath, close the page if it feels off, and do not enter personal details.",
           "If you entered a password, change it right away (and anywhere else you reuse it).",
-          "If you entered bank or payment details, contact your bank immediately using the contact cards above."
+          "Still unsure? Paste the text under 'Check Message or Question' for a quick look."
         ],
-        faqPayTitle: "I sent money or shared a verification code",
+        faqPayTitle: "I sent money, shared a code, or entered card details",
         faqPaySteps: [
-          "Contact your bank immediately to report fraud and try to stop or recover the transfer.",
-          "Take screenshots of the message, sender details, and payment confirmation.",
-          "Report the scam to the police or official fraud reporting service in your country."
+          "Contact your bank or use Helplines top-right immediately to report fraud and block cards.",
+          "Keep screenshots of the message, sender details, and payment confirmation.",
+          "Report it to local police or your country's fraud reporting line via Helplines top-right."
         ],
-        faqCallTitle: "Someone called with urgency asking for money or help",
+        faqCallTitle: "I feel overwhelmed, unsafe, or need someone to talk to",
         faqCallSteps: [
-          "Stay calm and never share codes, passwords, or financial details over the phone.",
-          "Hang up and call back using an official phone number you look up yourself."
+          "You're not alone. Open Helplines top-right for free, confidential crisis or listening support in your country.",
+          "If there is immediate danger or medical/police urgency, call your country's emergency number right away."
         ]
       },
       fr: {
         htmlLang: "fr",
         speechLang: "fr-FR",
-        langLabel: "Quelle langue souhaitez-vous ?",
-        countryLabel: "Quel pays / numéros d'urgence ?",
-        tabCheck: "Vérifier",
-        tabHelp: "Aide rapide",
+        topHelpBtn: "Lignes d'aide ▾",
+        catEmergency: "Urgences & Secours",
+        catCrisis: "Prévention suicide & Écoute",
+        catFraud: "Fraude, Blocage & Signalements",
+        callLabel: "Appeler",
+        siteLabel: "Site",
+        welcomeTitle: "Où êtes-vous et quelle langue vous aide le mieux ?",
+        welcomeCopy: "Choisissez d'abord votre pays pour les urgences locales, lignes d'écoute/crise et signalements. La langue s'adapte et vous pouvez vérifier juste après.",
+        countryLabel: "1. Choisissez votre pays",
+        langLabel: "2. Langue de l'app",
+        tabCheck: "Vérifier un message",
+        tabHelp: "Étapes d'aide",
         mainTitle: "Trust This ?",
-        mainSubtitle: "Partagez un message, un lien, une photo, un document ou une note vocale dans votre langue.",
+        mainSubtitle: "Soufflez calmement et vérifiez — bienveillant, clair et au bon moment.",
         shareLabel: "Comment souhaitez-vous partager ?",
         modeText: "Texte",
         modePhoto: "Photo",
         modeDoc: "Document",
         modeVoice: "Voix",
-        inputPlaceholder: "Collez ici un message suspect, un lien ou une demande de paiement...",
+        inputPlaceholder: "Collez ou saisissez un message, lien, demande de paiement ou situation...",
+        newCheckBtn: "Vérifier un autre message",
         photoChoose: "Choisir une photo ou capture d'écran",
         photoNone: "Aucune photo sélectionnée.",
         photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
@@ -720,63 +853,69 @@
         voiceStart: "Commencer à parler",
         voiceStop: "Arrêter l'écoute",
         voiceReady: "Appuyez pour dicter ce qui a été dit ou lire un message.",
-        voiceListening: "Écoute en cours... parlez clairement.",
+        voiceListening: "Écoute en cours... parlez calmement.",
         voiceDone: "Capture vocale terminée. Vous pouvez modifier le texte ou cliquer sur Vérifier.",
         voiceError: "Impossible d'enregistrer la voix automatiquement. Écrivez ci-dessous.",
         voiceUnsupported: "La reconnaissance vocale en direct n'est pas prise en charge ici. Écrivez ci-dessous.",
         voicePlaceholder: "Le texte dicté apparaîtra ici...",
-        replyLabel: "Comment l'application doit-elle répondre ? (Dans votre langue)",
+        replyLabel: "Comment souhaitez-vous la réponse ?",
         replyBoth: "Message + Voix",
         replyText: "Message seul",
         replyVoice: "Voix amicale",
         checkBtn: "Vérifier maintenant",
-        checkingBtn: "Vérification...",
-        disclaimer: "Outil d'aide, sans garantie. Ne partagez jamais mots de passe, codes PIN ou cartes.",
-        voiceOnlyNotice: "Le mode Voix amicale est actif — lecture à voix haute dans votre langue.",
+        checkingBtn: "Vérification en cours...",
+        disclaimer: "Outil d'aide bienveillant, sans garantie. Ne partagez jamais mots de passe, codes PIN ou cartes. En cas d'urgence vitale, appelez les secours via Lignes d'aide en haut à droite.",
+        voiceOnlyNotice: "Le mode Voix amicale est actif — lecture calme dans votre langue.",
         speakBtn: "Écouter avec une voix amicale",
         stopSpeakBtn: "Arrêter la voix",
         signalsHeading: "Pourquoi cela attire l'attention",
         actionsHeading: "Que faire maintenant",
         emptyInputAlert: "Saisissez du texte, choisissez un fichier ou dictez un message d'abord.",
         errorPrefix: "Un problème est survenu lors de la vérification.",
-        helpTitle: "Aide rapide",
-        helpSubtitle: "Choisissez votre situation et utilisez les cartes de contact directes de votre pays.",
-        hotlinesHeading: "Cartes de contact directes",
-        callLabel: "Appeler",
-        siteLabel: "Site officiel",
-        faqLinkTitle: "J'ai cliqué sur un lien suspect",
+        helpTitle: "Étapes d'aide",
+        helpSubtitle: "Pas besoin de tout faire d'un coup. Choisissez ce qui compte maintenant ou ouvrez Lignes d'aide en haut à droite.",
+        faqLinkTitle: "J'ai cliqué sur un lien suspect ou j'ai un doute",
         faqLinkSteps: [
-          "Fermez immédiatement la page sans saisir d'informations.",
-          "Changez votre mot de passe tout de suite s'il a été saisi.",
-          "Contactez immédiatement votre banque via les cartes ci-dessus pour bloquer votre carte."
+          "Respirez calmement, fermez la page si cela semble douteux et n'entrez aucune donnée.",
+          "Si un mot de passe a été saisi, changez-le immédiatement.",
+          "En cas de doute, collez le texte dans 'Vérifier un message' pour un premier avis."
         ],
-        faqPayTitle: "J'ai envoyé de l'argent ou partagé un code",
+        faqPayTitle: "J'ai envoyé de l'argent, partagé un code ou des infos de carte",
         faqPaySteps: [
-          "Contactez immédiatement votre banque pour signaler la fraude.",
-          "Faites des captures d'écran du message, de l'expéditeur et de la preuve de paiement.",
-          "Signalez l'arnaque à la police ou au guichet officiel de votre pays."
+          "Appelez immédiatement votre banque ou utilisez Lignes d'aide en haut à droite pour bloquer.",
+          "Gardez des captures d'écran du message, de l'expéditeur et du paiement.",
+          "Signalez l'arnaque via Lignes d'aide en haut à droite."
         ],
-        faqCallTitle: "Quelqu'un a appelé dans l'urgence pour de l'argent",
+        faqCallTitle: "Je me sens dépassé(e), en insécurité ou j'ai besoin de parler",
         faqCallSteps: [
-          "Restez calme et ne donnez jamais de codes, mots de passe ou infos bancaires par téléphone.",
-          "Raccrochez et rappelez via un numéro officiel vérifié par vous-même."
+          "Vous n'êtes pas seul(e). Ouvrez Lignes d'aide en haut à droite pour des numéros d'écoute et de crise.",
+          "En cas de danger immédiat, appelez directement le numéro d'urgence de votre pays."
         ]
       },
       de: {
         htmlLang: "de",
         speechLang: "de-DE",
-        langLabel: "Welche Sprache möchtest du?",
-        countryLabel: "Welches Land / Notrufnummern?",
+        topHelpBtn: "Hilfenummern ▾",
+        catEmergency: "Notruf & Rettungsdienste",
+        catCrisis: "Suizidprävention & Krisenhilfe",
+        catFraud: "Betrug, Sperren & Meldestellen",
+        callLabel: "Anrufen",
+        siteLabel: "Seite",
+        welcomeTitle: "Wo bist du gerade und welche Sprache hilft dir am besten?",
+        welcomeCopy: "Wähle zuerst dein Land für passende Notrufe, Krisen-/Telefonseelsorge und Meldestellen. Die Sprache passt sich an und du kannst direkt prüfen.",
+        countryLabel: "1. Land wählen",
+        langLabel: "2. App-Sprache",
         tabCheck: "Nachricht prüfen",
-        tabHelp: "Schnelle Hilfe",
+        tabHelp: "Ruhige Hilfeschritte",
         mainTitle: "Trust This?",
-        mainSubtitle: "Teile Nachricht, Link, Foto, Dokument oder Sprachnotiz in deiner Sprache für eine ruhige Prüfung.",
+        mainSubtitle: "Kurz durchatmen und prüfen — freundlich, klar und genau dann, wenn es zählt.",
         shareLabel: "Wie möchtest du teilen?",
         modeText: "Text",
         modePhoto: "Foto",
         modeDoc: "Dokument",
         modeVoice: "Sprache",
-        inputPlaceholder: "Füge hier eine verdächtige Nachricht, einen Link oder eine Zahlungsbitte ein...",
+        inputPlaceholder: "Füge hier eine Nachricht, einen Link, eine Zahlungsbitte oder Situation ein...",
+        newCheckBtn: "Neue Nachricht prüfen",
         photoChoose: "Foto oder Screenshot wählen",
         photoNone: "Noch kein Foto gewählt.",
         photoSelected: (name, kb) => `Gewähltes Foto: ${name} (${kb} KB)`,
@@ -789,583 +928,286 @@
         voiceStart: "Sprechen starten",
         voiceStop: "Aufnahme stoppen",
         voiceReady: "Tippe zum Einsprechen oder Vorlesen.",
-        voiceListening: "Ich höre zu... sprich deutlich.",
+        voiceListening: "Ich höre zu... sprich ruhig und deutlich.",
         voiceDone: "Sprachaufnahme beendet. Du kannst den Text anpassen oder jetzt prüfen.",
         voiceError: "Sprache konnte nicht automatisch erkannt werden. Bitte unten eintippen.",
         voiceUnsupported: "Live-Spracherkennung wird hier nicht unterstützt. Bitte unten eingeben.",
         voicePlaceholder: "Eingesprochener Text erscheint hier...",
-        replyLabel: "Wie soll die App antworten? (In deiner Sprache)",
+        replyLabel: "Wie möchtest du die Antwort erhalten?",
         replyBoth: "Nachricht + Stimme",
         replyText: "Nur Nachricht",
         replyVoice: "Freundliche Stimme",
         checkBtn: "Jetzt prüfen",
-        checkingBtn: "Wird geprüft...",
-        disclaimer: "Entscheidungshilfe, keine Garantie. Niemals Passwörter, PINs oder Kartendaten teilen.",
-        voiceOnlyNotice: "Freundliche Stimme ist aktiv — Antwort wird in deiner Sprache vorgelesen.",
+        checkingBtn: "Wird ruhig geprüft...",
+        disclaimer: "Freundliche Entscheidungshilfe, keine Garantie. Niemals Passwörter, PINs oder Kartendaten teilen. Bei akuter Gefahr sofort Notruf über Hilfenummern oben rechts wählen.",
+        voiceOnlyNotice: "Freundliche Stimme ist aktiv — Antwort wird ruhig in deiner Sprache vorgelesen.",
         speakBtn: "Mit freundlicher Stimme anhören",
         stopSpeakBtn: "Stimme stoppen",
         signalsHeading: "Warum das auffällt",
         actionsHeading: "Was du jetzt tun kannst",
         emptyInputAlert: "Bitte zuerst Text eingeben, Datei wählen oder sprechen.",
         errorPrefix: "Bei der Prüfung ist ein Fehler aufgetreten.",
-        helpTitle: "Schnelle Hilfe",
-        helpSubtitle: "Wähle deine Situation und nutze die direkten Kontaktkarten für dein Land.",
-        hotlinesHeading: "Direkte Kontaktkarten",
-        callLabel: "Anrufen",
-        siteLabel: "Offizielle Seite",
-        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt",
+        helpTitle: "Ruhige Hilfeschritte",
+        helpSubtitle: "Du musst nicht alles sofort erledigen. Wähle, was gerade passt, oder öffne oben rechts Hilfenummern.",
+        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt oder bin unsicher",
         faqLinkSteps: [
-          "Schließe die Seite sofort und gib keine Daten ein.",
-          "Ändere dein Passwort umgehend, falls du es eingegeben hast.",
-          "Kontaktiere sofort deine Bank über die Kontaktkarten oben, um Karten sperren zu lassen."
+          "Kurz durchatmen, Seite schließen, wenn sie komisch wirkt, und keine Daten eingeben.",
+          "Falls ein Passwort eingegeben wurde, sofort ändern (und woanders ebenfalls).",
+          "Unsicher? Text unter 'Nachricht prüfen' einfügen und einschätzen lassen."
         ],
-        faqPayTitle: "Ich habe Geld gesendet oder einen Code geteilt",
+        faqPayTitle: "Ich habe Geld gesendet, einen Code geteilt oder Kartendaten eingegeben",
         faqPaySteps: [
-          "Melde den Betrug sofort deiner Bank, um Zahlungen möglichst zu stoppen.",
-          "Mache Screenshots von Nachricht, Absender und Zahlungsbeleg.",
-          "Erstatte Anzeige bei der Polizei oder der zuständigen Meldestelle."
+          "Sofort Bank anrufen oder über Hilfenummern oben rechts sperren/melden.",
+          "Screenshots von Nachricht, Absender und Zahlung sichern.",
+          "Bei Polizei oder Meldestelle über Hilfenummern oben rechts melden."
         ],
-        faqCallTitle: "Jemand rief dringend wegen Geld oder Hilfe an",
+        faqCallTitle: "Ich fühle mich überfordert, unsicher oder brauche ein Gespräch",
         faqCallSteps: [
-          "Bleib ruhig und gib am Telefon niemals Codes, Passwörter oder Kontodaten weiter.",
-          "Leg auf und rufe über eine selbst recherchierte offizielle Nummer zurück."
+          "Du bist nicht allein. Über Hilfenummern oben rechts findest du vertrauliche Hilfe in deinem Land.",
+          "Bei akuter Gefahr sofort den Notruf deines Landes anrufen."
+        ]
+      },
+      es: {
+        htmlLang: "es",
+        speechLang: "es-ES",
+        topHelpBtn: "Ayuda ▾",
+        catEmergency: "Emergencias",
+        catCrisis: "Prevención del suicidio y apoyo",
+        catFraud: "Fraude, bloqueo y avisos",
+        callLabel: "Llamar",
+        siteLabel: "Web",
+        welcomeTitle: "¿Dónde estás ahora y qué idioma te resulta más cómodo?",
+        welcomeCopy: "Elige primero tu país para ver emergencias locales, líneas de apoyo y fraude. El idioma se ajusta y puedes revisar tu mensaje enseguida.",
+        countryLabel: "1. Elige tu país",
+        langLabel: "2. Idioma de la app",
+        tabCheck: "Revisar mensaje",
+        tabHelp: "Pasos de ayuda",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Respira con calma y revisa — amable, claro y cuando más lo necesitas.",
+        shareLabel: "¿Cómo quieres compartirlo?",
+        modeText: "Texto",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voz",
+        inputPlaceholder: "Pega o escribe aquí un mensaje, enlace, solicitud de pago o situación...",
+        newCheckBtn: "Revisar otro mensaje",
+        photoChoose: "Elegir foto o captura",
+        photoNone: "Aún no has elegido foto.",
+        photoSelected: (name, kb) => `Foto elegida: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Opcional: añade contexto o texto de la foto...",
+        docChoose: "Elegir documento (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Aún no has elegido documento.",
+        docSelected: (name, kb) => `Documento elegido: ${name} (${kb} KB)`,
+        docPlaceholder: "El texto del documento aparecerá aquí...",
+        docAttachedFallback: (name) => `Documento "${name}" adjuntado. Pega líneas clave aquí si hace falta.`,
+        voiceStart: "Empezar a hablar",
+        voiceStop: "Detener grabación",
+        voiceReady: "Toca para dictar lo que dijeron o leer un mensaje.",
+        voiceListening: "Escuchando... habla con calma y claridad.",
+        voiceDone: "Voz capturada. Puedes editar el texto o tocar Revisar ahora.",
+        voiceError: "No se pudo grabar la voz automáticamente. Escribe abajo.",
+        voiceUnsupported: "El dictado en vivo no es compatible aquí. Escribe o pega abajo.",
+        voicePlaceholder: "El texto dictado aparecerá aquí...",
+        replyLabel: "¿Cómo quieres recibir la respuesta?",
+        replyBoth: "Mensaje + Voz",
+        replyText: "Solo mensaje",
+        replyVoice: "Voz amable",
+        checkBtn: "Revisar ahora",
+        checkingBtn: "Revisando con calma...",
+        disclaimer: "Ayuda orientativa, sin garantía. Nunca compartas contraseñas, PIN ni datos de tarjeta. En peligro inmediato, llama a emergencias en Ayuda arriba a la derecha.",
+        voiceOnlyNotice: "Voz amable activa — leyendo la respuesta con calma en tu idioma.",
+        speakBtn: "Escuchar con voz amable",
+        stopSpeakBtn: "Detener voz",
+        signalsHeading: "Por qué llama la atención",
+        actionsHeading: "Qué puedes hacer ahora",
+        emptyInputAlert: "Escribe texto, elige un archivo o dicta algo primero.",
+        errorPrefix: "Ocurrió un problema al revisar.",
+        helpTitle: "Pasos de ayuda",
+        helpSubtitle: "No hace falta hacerlo todo a la vez. Elige lo que toca ahora o abre Ayuda arriba a la derecha.",
+        faqLinkTitle: "Hice clic en un enlace sospechoso o tengo dudas",
+        faqLinkSteps: [
+          "Respira tranquilo/a, cierra la página si parece dudosa y no introduzcas datos.",
+          "Si pusiste una contraseña, cámbiala de inmediato.",
+          "¿Dudas? Pega el texto en 'Revisar mensaje' para evaluarlo."
+        ],
+        faqPayTitle: "Envié dinero, compartí un código o datos de tarjeta",
+        faqPaySteps: [
+          "Llama enseguida a tu banco o usa Ayuda arriba a la derecha para bloquear y avisar.",
+          "Guarda capturas del mensaje, remitente y pago.",
+          "Denuncia ante la policía o canal oficial en Ayuda arriba a la derecha."
+        ],
+        faqCallTitle: "Me siento desbordado/a, inseguro/a o necesito hablar",
+        faqCallSteps: [
+          "No estás solo/a. Abre Ayuda arriba a la derecha para líneas de apoyo en tu país.",
+          "Si hay peligro inmediato, llama al número de emergencias de tu país."
+        ]
+      },
+      it: {
+        htmlLang: "it",
+        speechLang: "it-IT",
+        topHelpBtn: "Aiuto ▾",
+        catEmergency: "Emergenze",
+        catCrisis: "Prevenzione suicidio e ascolto",
+        catFraud: "Frode, blocco e segnalazioni",
+        callLabel: "Chiama",
+        siteLabel: "Sito",
+        welcomeTitle: "Dove ti trovi e quale lingua preferisci?",
+        welcomeCopy: "Scegli prima il tuo Paese per emergenze locali, ascolto/crisi e antifrode. La lingua si adatta e puoi controllare subito.",
+        countryLabel: "1. Scegli il Paese",
+        langLabel: "2. Lingua dell'app",
+        tabCheck: "Controlla messaggio",
+        tabHelp: "Passi di aiuto",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Fai un respiro calmo e controlla — gentile, chiaro e al momento giusto.",
+        shareLabel: "Come vuoi condividerlo?",
+        modeText: "Testo",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voce",
+        inputPlaceholder: "Incolla o scrivi un messaggio, link, richiesta di pagamento o situazione...",
+        newCheckBtn: "Controlla un altro messaggio",
+        photoChoose: "Scegli foto o screenshot",
+        photoNone: "Nessuna foto scelta.",
+        photoSelected: (name, kb) => `Foto scelta: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Facoltativo: aggiungi contesto o testo dalla foto...",
+        docChoose: "Scegli documento (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Nessun documento scelto.",
+        docSelected: (name, kb) => `Documento scelto: ${name} (${kb} KB)`,
+        docPlaceholder: "Il testo del documento apparirà qui...",
+        docAttachedFallback: (name) => `Documento "${name}" allegato. Incolla righe chiave qui se serve.`,
+        voiceStart: "Inizia a parlare",
+        voiceStop: "Ferma registrazione",
+        voiceReady: "Tocca per dettare ciò che è stato detto o leggere un messaggio.",
+        voiceListening: "In ascolto... parla con calma e chiarezza.",
+        voiceDone: "Voce acquisita. Puoi modificare il testo o toccare Controlla ora.",
+        voiceError: "Impossibile registrare la voce automaticamente. Scrivi sotto.",
+        voiceUnsupported: "La dettatura dal vivo non è supportata qui. Scrivi o incolla sotto.",
+        voicePlaceholder: "Il testo dettato apparirà qui...",
+        replyLabel: "Come vuoi ricevere la risposta?",
+        replyBoth: "Messaggio + Voce",
+        replyText: "Solo messaggio",
+        replyVoice: "Voce amichevole",
+        checkBtn: "Controlla ora",
+        checkingBtn: "Controllo in corso...",
+        disclaimer: "Supporto amichevole, non una garanzia. Non condividere mai password, PIN o dati carta. In pericolo immediato, chiama le emergenze in Aiuto in alto a destra.",
+        voiceOnlyNotice: "Voce amichevole attiva — lettura calma nella tua lingua.",
+        speakBtn: "Ascolta con voce amichevole",
+        stopSpeakBtn: "Ferma voce",
+        signalsHeading: "Perché colpisce l'attenzione",
+        actionsHeading: "Cosa puoi fare ora",
+        emptyInputAlert: "Inserisci del testo, scegli un file o parla prima.",
+        errorPrefix: "Si è verificato un problema durante il controllo.",
+        helpTitle: "Passi di aiuto",
+        helpSubtitle: "Non devi fare tutto subito. Scegli ciò che serve ora o apri Aiuto in alto a destra.",
+        faqLinkTitle: "Ho cliccato su un link sospetto o ho un dubbio",
+        faqLinkSteps: [
+          "Respira con calma, chiudi la pagina se sembra dubbia e non inserire dati.",
+          "Se hai inserito una password, cambiala subito.",
+          "Hai dubbi? Incolla il testo in 'Controlla messaggio' per una valutazione."
+        ],
+        faqPayTitle: "Ho inviato denaro, condiviso un codice o dati carta",
+        faqPaySteps: [
+          "Chiama subito la banca o usa Aiuto in alto a destra per bloccare e segnalare.",
+          "Salva screenshot di messaggio, mittente e pagamento.",
+          "Segnala alla polizia o al canale ufficiale in Aiuto in alto a destra."
+        ],
+        faqCallTitle: "Mi sento sopraffatto/a, insicuro/a o ho bisogno di parlare",
+        faqCallSteps: [
+          "Non sei solo/a. Apri Aiuto in alto a destra per numeri di ascolto e crisi nel tuo Paese.",
+          "In caso di pericolo immediato, chiama subito il numero di emergenza del tuo Paese."
         ]
       }
     };
 
-    const CONTACT_CARDS_BY_COUNTRY = {
-      BE: [
-        {
-          title: "Card Stop & Fraudstop (BE)",
-          desc: "Bank- en kredietkaarten blokkeren bij verlies, diefstal of fraude (24/7). Vanuit het buitenland: +32 78 170 170.",
-          phoneDisplay: "078 170 170",
-          phoneTel: "+3278170170",
-          url: "https://www.cardstop.be"
-        },
-        {
-          title: "Politie dringend / Noodnummer (BE)",
-          desc: "Dringende politiehulp op 101 of algemene nooddiensten (brandweer / ambulance / politie) op 112.",
-          phoneDisplay: "101 / 112",
-          phoneTel: "101",
-          url: "https://www.police.be"
-        },
-        {
-          title: "Safeonweb & Doc Stop (BE)",
-          desc: "Online fraude melden via Safeonweb; identiteitskaart blokkeren via Doc Stop (00800 2123 2123).",
-          phoneDisplay: "00800 2123 2123",
-          phoneTel: "0080021232123",
-          url: "https://safeonweb.be"
-        }
-      ],
-      NL: [
-        {
-          title: "Politie geen spoed & aangifte (NL)",
-          desc: "Aangifte van oplichting of vragen zonder spoed (24/7). Vanuit het buitenland: +31 34 357 8844.",
-          phoneDisplay: "0900-8844",
-          phoneTel: "+319008844",
-          url: "https://www.politie.nl/contact"
-        },
-        {
-          title: "Fraudehelpdesk (NL)",
-          desc: "Advies en melding van online oplichting en verdachte berichten.",
-          phoneDisplay: "088-7867372",
-          phoneTel: "+31887867372",
-          url: "https://www.fraudehelpdesk.nl"
-        },
-        {
-          title: "Spoed / Noodnummer (NL)",
-          desc: "Direct gevaar of spoedeisende noodhulp.",
-          phoneDisplay: "112",
-          phoneTel: "112",
-          url: "https://www.politie.nl"
-        }
-      ],
-      GB: [
-        {
-          title: "Report Fraud / Action Fraud (UK)",
-          desc: "Report fraud and cyber crime in England, Wales & Northern Ireland.",
-          phoneDisplay: "0300 123 2040",
-          phoneTel: "+443001232040",
-          url: "https://www.reportfraud.police.uk"
-        },
-        {
-          title: "Police Non-Emergency / Emergency (UK)",
-          desc: "Call 101 for non-emergency police enquiries, or 999 in an immediate emergency.",
-          phoneDisplay: "101 / 999",
-          phoneTel: "101",
-          url: "https://www.police.uk/pu/contact-us/"
-        }
-      ],
-      US: [
-        {
-          title: "FTC Consumer Response & Fraud (US)",
-          desc: "Report scams, identity theft, and fraud to the Federal Trade Commission.",
-          phoneDisplay: "1-877-382-4357",
-          phoneTel: "+18773824357",
-          url: "https://reportfraud.ftc.gov"
-        },
-        {
-          title: "IC3 & Emergency (US)",
-          desc: "Internet Crime Complaint Center for cyber-enabled fraud; call 911 in immediate danger.",
-          phoneDisplay: "911",
-          phoneTel: "911",
-          url: "https://www.ic3.gov"
-        }
-      ],
-      FR: [
-        {
-          title: "Police secours / Urgences (FR)",
-          desc: "Urgences européennes 112 ou police secours 17 en France.",
-          phoneDisplay: "112 / 17",
-          phoneTel: "112",
-          url: "https://www.service-public.fr"
-        },
-        {
-          title: "Opposition carte bancaire (FR)",
-          desc: "Bloquer rapidement une carte bancaire en cas de perte, vol ou fraude.",
-          phoneDisplay: "+33 892 705 705",
-          phoneTel: "+33892705705",
-          url: "https://www.33700.fr"
-        }
-      ],
-      DE: [
-        {
-          title: "Sperr-Notruf Karten & Zugänge (DE)",
-          desc: "Zentrale Sperrhotline in Deutschland für Karten und Konten.",
-          phoneDisplay: "116 116",
-          phoneTel: "116116",
-          url: "https://www.sperr-notruf.de"
-        },
-        {
-          title: "Notruf & Polizei (DE)",
-          desc: "Notruf 112 oder Polizei-Notruf 110.",
-          phoneDisplay: "112 / 110",
-          phoneTel: "112",
-          url: "https://www.polizei.de"
-        }
-      ],
-      EU: [
-        {
-          title: "Europees Noodnummer (EU / Internationaal)",
-          desc: "Gratis noodnummer in de hele Europese Unie voor politie, ambulance en brandweer.",
-          phoneDisplay: "112",
-          phoneTel: "112",
-          url: "https://europa.eu/youreurope/citizens/health/emergency-assistance/index_nl.htm"
-        }
-      ]
+    const COUNTRY_DEFAULT_LANG = {
+      BE: "nl",
+      NL: "nl",
+      GB: "en",
+      US: "en",
+      CA: "en",
+      FR: "fr",
+      DE: "de",
+      CH: "de",
+      AT: "de",
+      ES: "es",
+      IT: "it",
+      AU: "en",
+      NZ: "en",
+      INT: "en"
     };
 
-    const langSelect = document.getElementById("langSelect");
-    const countrySelect = document.getElementById("countrySelect");
-
-    const browserLang = (navigator.language || "nl").toLowerCase();
-    if (browserLang.startsWith("en")) langSelect.value = "en";
-    else if (browserLang.startsWith("fr")) langSelect.value = "fr";
-    else if (browserLang.startsWith("de")) langSelect.value = "de";
-    else langSelect.value = "nl";
-
-    if (browserLang.endsWith("-nl")) countrySelect.value = "NL";
-    else if (browserLang.endsWith("-gb")) countrySelect.value = "GB";
-    else if (browserLang.endsWith("-us")) countrySelect.value = "US";
-    else if (browserLang.endsWith("-fr")) countrySelect.value = "FR";
-    else if (browserLang.endsWith("-de")) countrySelect.value = "DE";
-    else countrySelect.value = "BE";
-
-    let currentLang = langSelect.value;
-    let currentCountry = countrySelect.value;
-    let currentMode = "text";
-    let selectedPhoto = null;
-    let selectedDoc = null;
-    let replyMode = "both";
-    let lastSpokenText = "";
-    let isChecking = false;
-    let isListening = false;
-
-    function renderContactCards(copy) {
-      const cards = CONTACT_CARDS_BY_COUNTRY[currentCountry] || CONTACT_CARDS_BY_COUNTRY.BE;
-      const container = document.getElementById("contactCardsContainer");
-      container.innerHTML = cards.map(c => `
-        <div class="contact-card">
-          <div class="contact-card-title">${c.title}</div>
-          <div class="contact-card-meta">${c.desc}</div>
-          <div class="contact-actions">
-            <a class="call-chip" href="tel:${c.phoneTel}">${copy.callLabel}: ${c.phoneDisplay}</a>
-            <a class="web-chip" href="${c.url}" target="_blank" rel="noopener noreferrer">${copy.siteLabel}</a>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function applyLanguageAndCountry() {
-      currentLang = langSelect.value;
-      currentCountry = countrySelect.value;
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
-      document.documentElement.lang = copy.htmlLang;
-
-      document.getElementById("langLabel").textContent = copy.langLabel;
-      document.getElementById("countryLabel").textContent = copy.countryLabel;
-      document.getElementById("tabCheck").textContent = copy.tabCheck;
-      document.getElementById("tabHelp").textContent = copy.tabHelp;
-      document.getElementById("mainTitle").textContent = copy.mainTitle;
-      document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
-      document.getElementById("shareLabel").textContent = copy.shareLabel;
-      document.getElementById("modeTextBtn").textContent = copy.modeText;
-      document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
-      document.getElementById("modeDocBtn").textContent = copy.modeDoc;
-      document.getElementById("modeVoiceBtn").textContent = copy.modeVoice;
-      document.getElementById("inputText").placeholder = copy.inputPlaceholder;
-      document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
-      document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
-      document.getElementById("docChooseLabel").textContent = copy.docChoose;
-      document.getElementById("docText").placeholder = copy.docPlaceholder;
-      document.getElementById("voiceText").placeholder = copy.voicePlaceholder;
-      document.getElementById("replyLabel").textContent = copy.replyLabel;
-      document.getElementById("replyBothBtn").textContent = copy.replyBoth;
-      document.getElementById("replyTextBtn").textContent = copy.replyText;
-      document.getElementById("replyVoiceBtn").textContent = copy.replyVoice;
-      document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
-      document.getElementById("disclaimerText").textContent = copy.disclaimer;
-      document.getElementById("voiceOnlyNotice").textContent = copy.voiceOnlyNotice;
-      document.getElementById("speakBtn").textContent = copy.speakBtn;
-      document.getElementById("stopSpeakBtn").textContent = copy.stopSpeakBtn;
-      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
-      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
-
-      if (!selectedPhoto) {
-        document.getElementById("photoInfo").textContent = copy.photoNone;
-      } else {
-        document.getElementById("photoInfo").textContent = copy.photoSelected(
-          selectedPhoto.name,
-          Math.max(1, Math.round(selectedPhoto.size / 1024))
-        );
-      }
-
-      if (!selectedDoc) {
-        document.getElementById("docInfo").textContent = copy.docNone;
-      } else {
-        document.getElementById("docInfo").textContent = copy.docSelected(
-          selectedDoc.name,
-          Math.max(1, Math.round(selectedDoc.size / 1024))
-        );
-      }
-
-      if (!isListening) {
-        document.getElementById("voiceBtn").textContent = copy.voiceStart;
-        document.getElementById("voiceStatus").textContent = SpeechRecognition ? copy.voiceReady : copy.voiceUnsupported;
-      }
-
-      document.getElementById("helpTitle").textContent = copy.helpTitle;
-      document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
-      document.getElementById("hotlinesHeading").textContent = copy.hotlinesHeading;
-      renderContactCards(copy);
-
-      document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
-      document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
-      document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
-      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
-    }
-
-    langSelect.addEventListener("change", applyLanguageAndCountry);
-    countrySelect.addEventListener("change", applyLanguageAndCountry);
-
-    const tabCheck = document.getElementById("tabCheck");
-    const tabHelp = document.getElementById("tabHelp");
-    const viewCheck = document.getElementById("viewCheck");
-    const viewHelp = document.getElementById("viewHelp");
-
-    tabCheck.addEventListener("click", () => {
-      tabCheck.classList.add("active");
-      tabHelp.classList.remove("active");
-      viewCheck.classList.remove("hidden");
-      viewHelp.classList.add("hidden");
-    });
-
-    tabHelp.addEventListener("click", () => {
-      tabHelp.classList.add("active");
-      tabCheck.classList.remove("active");
-      viewHelp.classList.remove("hidden");
-      viewCheck.classList.add("hidden");
-    });
-
-    const modeButtons = document.querySelectorAll(".mode-btn");
-    const panels = {
-      text: document.getElementById("panelText"),
-      photo: document.getElementById("panelPhoto"),
-      doc: document.getElementById("panelDoc"),
-      voice: document.getElementById("panelVoice")
-    };
-
-    modeButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentMode = btn.dataset.mode;
-        modeButtons.forEach(b => b.classList.toggle("active", b === btn));
-        Object.entries(panels).forEach(([key, panel]) => {
-          panel.classList.toggle("hidden", key !== currentMode);
-        });
-      });
-    });
-
-    const replyButtons = document.querySelectorAll(".reply-btn");
-    replyButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        replyMode = btn.dataset.reply;
-        replyButtons.forEach(b => b.classList.toggle("active", b === btn));
-        if (replyMode === "text" && "speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
-        applyReplyVisibility();
-      });
-    });
-
-    function applyReplyVisibility() {
-      const writtenResult = document.getElementById("writtenResult");
-      const voiceOnlyNotice = document.getElementById("voiceOnlyNotice");
-      if (replyMode === "voice") {
-        writtenResult.classList.add("hidden");
-        voiceOnlyNotice.classList.remove("hidden");
-      } else {
-        writtenResult.classList.remove("hidden");
-        voiceOnlyNotice.classList.add("hidden");
-      }
-    }
-
-    function pickFriendlyVoice(langCode) {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-      const prefix = (langCode || "nl").slice(0, 2).toLowerCase();
-      const matching = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
-      const pool = matching.length ? matching : voices;
-      return pool.find(v => /natural|online|google|samantha|claire|lotte|flemish|friendly|neural/i.test(v.name)) || pool[0];
-    }
-
-    function speakTextInSelectedLang(textToSpeak) {
-      if (!("speechSynthesis" in window) || !textToSpeak) return;
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = copy.speechLang;
-      const chosenVoice = pickFriendlyVoice(copy.speechLang);
-      if (chosenVoice) utterance.voice = chosenVoice;
-      utterance.pitch = 1.08;
-      utterance.rate = 0.98;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    document.getElementById("speakBtn").addEventListener("click", () => {
-      speakTextInSelectedLang(lastSpokenText);
-    });
-
-    document.getElementById("stopSpeakBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
-
-    const photoInput = document.getElementById("photoInput");
-    const photoPreview = document.getElementById("photoPreview");
-
-    photoInput.addEventListener("change", () => {
-      const file = photoInput.files?.[0];
-      if (!file) return;
-      selectedPhoto = file;
-      applyLanguageAndCountry();
-      const reader = new FileReader();
-      reader.onload = () => {
-        photoPreview.src = reader.result;
-        photoPreview.classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    const docInput = document.getElementById("docInput");
-    const docText = document.getElementById("docText");
-
-    docInput.addEventListener("change", async () => {
-      const file = docInput.files?.[0];
-      if (!file) return;
-      selectedDoc = file;
-      applyLanguageAndCountry();
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
-      const lower = file.name.toLowerCase();
-      if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
-        const content = await file.text();
-        docText.value = content.slice(0, 2000);
-      } else {
-        docText.value = copy.docAttachedFallback(file.name);
-      }
-    });
-
-    const voiceBtn = document.getElementById("voiceBtn");
-    const voiceStatus = document.getElementById("voiceStatus");
-    const voiceText = document.getElementById("voiceText");
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (SpeechRecognition) {
-      const recognition = new SpeechRecognition();
-      recognition.interimResults = true;
-
-      voiceBtn.addEventListener("click", () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
-        if (!isListening) {
-          recognition.lang = copy.speechLang;
-          recognition.start();
-          isListening = true;
-          voiceBtn.textContent = copy.voiceStop;
-          voiceBtn.classList.add("recording");
-          voiceStatus.textContent = copy.voiceListening;
-        } else {
-          recognition.stop();
-        }
-      });
-
-      recognition.onresult = (event) => {
-        let transcript = "";
-        for (let i = 0; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
-        }
-        voiceText.value = transcript;
-      };
-
-      recognition.onend = () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
-        isListening = false;
-        voiceBtn.textContent = copy.voiceStart;
-        voiceBtn.classList.remove("recording");
-        voiceStatus.textContent = copy.voiceDone;
-      };
-
-      recognition.onerror = () => {
-        const copy = UI_COPY[currentLang] || UI_COPY.nl;
-        isListening = false;
-        voiceBtn.textContent = copy.voiceStart;
-        voiceBtn.classList.remove("recording");
-        voiceStatus.textContent = copy.voiceError;
-      };
-    } else {
-      voiceBtn.disabled = true;
-    }
-
-    function getPromptTextForCheck() {
-      if (currentMode === "text") return document.getElementById("inputText").value.trim();
-      if (currentMode === "photo") {
-        const note = document.getElementById("photoNote").value.trim();
-        if (note) return note;
-        if (selectedPhoto) return `Photo attached: ${selectedPhoto.name}`;
-        return "";
-      }
-      if (currentMode === "doc") {
-        const extracted = docText.value.trim();
-        if (extracted) return extracted;
-        if (selectedDoc) return `Document attached: ${selectedDoc.name}`;
-        return "";
-      }
-      if (currentMode === "voice") return voiceText.value.trim();
-      return "";
-    }
-
-    function analyzeFallback(text) {
-      const lower = text.toLowerCase();
-      const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd|dringend|aujourd/.test(lower);
-      const hasPayment = /pay|payment|pin|code|card|iban|invoice|parcel|betaal|betaling|factuur|pakket|payer|colis/.test(lower);
-      const hasLink = /http:\/\/|https:\/\/|www\.|click here|link|klik hier|lien/.test(lower);
-      const score = (hasUrgency ? 1 : 0) + (hasPayment ? 1 : 0) + (hasLink ? 1 : 0);
-
-      if (score >= 2) {
-        return {
-          level: "red",
-          label: "RED — High Risk",
-          summary: "Multiple common scam or phishing signals were detected.",
-          signals: ["Urgency or pressure to act fast.", "Reference to payments, codes, or deliveries.", "Contains a link or call to action."],
-          actions: ["Do not click links or pay anything through this message.", "Check via an official app or website you find yourself.", "Delete the message."]
-        };
-      }
-      if (score === 1) {
-        return {
-          level: "amber",
-          label: "AMBER — Cautious / Check Carefully",
-          summary: "At least one notable signal is present. Take care.",
-          signals: ["Contains an element often used in misleading messages."],
-          actions: ["Verify the sender through a trusted channel before acting."]
-        };
-      }
-      return {
-        level: "green",
-        label: "GREEN — No Obvious Red Flags",
-        summary: "No clear scam signals stood out, though staying alert is always smart.",
-        signals: ["No immediate pressure, link, or payment request detected."],
-        actions: ["Stay cautious if money, codes, or private details are requested later."]
-      };
-    }
-
-    function renderResult(data) {
-      const resultCard = document.getElementById("resultCard");
-      const badge = document.getElementById("statusBadge");
-      badge.className = "badge " + (data.level || "amber");
-      badge.textContent = data.label || "";
-
-      document.getElementById("summaryText").textContent = data.summary || "";
-      document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
-      document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
-
-      lastSpokenText = [
-        data.label || "",
-        data.summary || "",
-        Array.isArray(data.signals) ? data.signals.join(". ") : "",
-        Array.isArray(data.actions) ? data.actions.join(". ") : ""
-      ].filter(Boolean).join(". ");
-
-      applyReplyVisibility();
-      resultCard.classList.remove("hidden");
-
-      if (replyMode === "voice" || replyMode === "both") {
-        speakTextInSelectedLang(lastSpokenText);
-      }
-    }
-
-    document.getElementById("checkBtn").addEventListener("click", async () => {
-      const copy = UI_COPY[currentLang] || UI_COPY.nl;
-      const text = getPromptTextForCheck();
-      if (!text) {
-        alert(copy.emptyInputAlert);
-        return;
-      }
-
-      const btn = document.getElementById("checkBtn");
-      isChecking = true;
-      btn.disabled = true;
-      btn.textContent = copy.checkingBtn;
-
-      try {
-        const res = await fetch("/api/check", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            text: text.slice(0, 2000),
-            mode: currentMode,
-            replyMode,
-            language: currentLang,
-            country: currentCountry
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          const extra = data.groqStatus ? ` (Groq ${data.groqStatus})` : "";
-          alert((data.error || copy.errorPrefix) + extra);
-        } else {
-          renderResult(data);
-        }
-      } catch (err) {
-        renderResult(analyzeFallback(text));
-      } finally {
-        isChecking = false;
-        btn.disabled = false;
-        btn.textContent = copy.checkBtn;
-      }
-    });
-
-    applyLanguageAndCountry();
-  </script>
-</body>
-</html>
+    const HELPLINES_BY_COUNTRY = {
+      BE: {
+        emergency: [
+          { name: "Dringende politiehulp (BE)", sub: "24/7 bij spoed of verdachte situaties", tel: "101", disp: "101", url: "https://www.police.be" },
+          { name: "Noodnummer (112)", sub: "Brandweer, ambulance en politie (24/7)", tel: "112", disp: "112", url: "https://www.112.be" }
+        ],
+        crisis: [
+          { name: "Zelfmoordlijn (BE)", sub: "Gratis en anoniem gesprek (24/7)", tel: "1813", disp: "1813", url: "https://www.zelfmoord1813.be" },
+          { name: "Tele-Onthaal (BE)", sub: "Luisterend oor bij zorgen of nood (24/7)", tel: "106", disp: "106", url: "https://www.tele-onthaal.be" }
+        ],
+        fraud: [
+          { name: "Card Stop (BE)", sub: "Bank- en kredietkaarten blokkeren", tel: "+3278170170", disp: "078 170 170", url: "https://www.cardstop.be" },
+          { name: "Safeonweb & Meldpunt", sub: "Verdachte berichten en oplichting melden", tel: "101", disp: "Politie 101", url: "https://safeonweb.be" }
+        ]
+      },
+      NL: {
+        emergency: [
+          { name: "Spoed / Noodnummer (NL)", sub: "Direct gevaar of spoed (24/7)", tel: "112", disp: "112", url: "https://www.politie.nl" },
+          { name: "Politie geen spoed", sub: "Aangifte en meldingen zonder spoed", tel: "+319008844", disp: "0900-8844", url: "https://www.politie.nl/contact" }
+        ],
+        crisis: [
+          { name: "113 Zelfmoordpreventie (NL)", sub: "Gratis en anoniem bereikbaar (24/7)", tel: "+318000113", disp: "0800-0113 / 113", url: "https://www.113.nl" },
+          { name: "De Luisterlijn (NL)", sub: "Dag en nacht een luisterend oor", tel: "+31880767000", disp: "088-0767 000", url: "https://www.deluisterlijn.nl" }
+        ],
+        fraud: [
+          { name: "Fraudehelpdesk (NL)", sub: "Hulp en melding bij online oplichting", tel: "+31887867372", disp: "088-7867372", url: "https://www.fraudehelpdesk.nl" },
+          { name: "Meld Misdaad Anoniem", sub: "Anonieme tiplijn voor misdaad", tel: "+318007000", disp: "0800-7000", url: "https://www.meldmisdaadanoniem.nl" }
+        ]
+      },
+      GB: {
+        emergency: [
+          { name: "Emergency (UK)", sub: "Immediate danger / Police / Ambulance / Fire", tel: "999", disp: "999 / 112", url: "https://www.police.uk" },
+          { name: "Police Non-Emergency", sub: "General police enquiries & reporting", tel: "101", disp: "101", url: "https://www.police.uk/pu/contact-us/" }
+        ],
+        crisis: [
+          { name: "Samaritans (UK)", sub: "24/7 confidential listening & suicide support", tel: "+44116123", disp: "116 123", url: "https://www.samaritans.org" }
+        ],
+        fraud: [
+          { name: "Report Fraud (UK)", sub: "Fraud & cyber crime reporting", tel: "+443001232040", disp: "0300 123 2040", url: "https://www.reportfraud.police.uk" },
+          { name: "Crimestoppers Tip Line", sub: "Anonymous crime tips (UK)", tel: "+44800555111", disp: "0800 555 111", url: "https://crimestoppers-uk.org" }
+        ]
+      },
+      US: {
+        emergency: [
+          { name: "Emergency (US)", sub: "Police, fire, medical emergency (24/7)", tel: "911", disp: "911", url: "https://www.usa.gov/emergency-services" }
+        ],
+        crisis: [
+          { name: "988 Suicide & Crisis Lifeline", sub: "Free, confidential 24/7 support (call or text)", tel: "988", disp: "988", url: "https://988lifeline.org" }
+        ],
+        fraud: [
+          { name: "FTC Fraud Reporting", sub: "Report scams and identity theft", tel: "+18773824357", disp: "1-877-382-4357", url: "https://reportfraud.ftc.gov" },
+          { name: "FBI IC3", sub: "Internet crime & cyber fraud portal", tel: "911", disp: "Online / 911", url: "https://www.ic3.gov" }
+        ]
+      },
+      CA: {
+        emergency: [
+          { name: "Emergency (Canada)", sub: "Police, fire, medical emergency (24/7)", tel: "911", disp: "911", url: "https://www.getprepared.gc.ca" }
+        ],
+        crisis: [
+          { name: "988 Suicide Crisis Helpline (CA)", sub: "Free, confidential 24/7 call or text support", tel: "988", disp: "988", url: "https://988.ca" }
+        ],
+        fraud: [
+          { name: "Canadian Anti-Fraud Centre", sub: "Report scams and fraud in Canada", tel: "+18884958501", disp: "1-888-495-8501", url: "https://antifraudcentre-centreantifraude.ca" }
+        ]
+      },
+      FR: {
+        emergency: [
+          { name: "Urgences / Police secours", sub: "Numéro d'urgence européen 112 / police 17", tel: "112", disp: "112 / 17", url: "https://www.service-public.fr" }
+        ],
+        crisis: [
+          { name: "3114 Prévention suicide (FR)", sub: "Numéro national gratuit et confidentiel 24/7", tel: "3114", disp: "3114", url: "https://3114.fr" },
+          { name: "SOS Amitié (FR)", sub: "Écoute bienveillante 24/7", tel: "+33972394050", disp: "09 72 39 40 50", url: "https://www.sos-amitie.com" }
+        ],
+        fraud: [
+          { name: "33700 & Opposition carte", sub: "SMS frauduleux et opposition carte bancaire", tel
