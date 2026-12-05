@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0b0f17" />
-  <title>Trust This?</title>
+  <title>Trust This? — Door Bjorn</title>
   <style>
     :root {
       --bg: #090c18;
@@ -33,7 +33,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding: 16px;
       position: relative;
       overflow-x: hidden;
     }
@@ -165,14 +165,14 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       position: relative;
       z-index: 3;
     }
 
-    .gate-card { padding: 24px 20px; }
+    .gate-card { padding: 22px 18px; }
     .gate-title { margin: 0 0 8px; font-size: 1.25rem; }
     .gate-copy { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 
@@ -195,7 +195,7 @@
       margin-bottom: 7px;
     }
 
-    select, input[type="text"] {
+    select {
       width: 100%;
       padding: 11px 12px;
       border-radius: 12px;
@@ -206,13 +206,31 @@
       font-weight: 600;
     }
 
-    input[type="text"]::placeholder {
-      color: #8b9bb8;
-      font-weight: 500;
+    .privacy-gate-box {
+      border-radius: 14px;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: rgba(9, 12, 24, 0.78);
+      padding: 13px 14px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--muted);
     }
 
-    .name-field-wrap {
-      margin-bottom: 18px;
+    .privacy-gate-title {
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .privacy-gate-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .privacy-gate-list li {
+      margin-bottom: 4px;
     }
 
     .session-bar {
@@ -226,15 +244,23 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .action-toolbar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .live-status {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      font-weight: 600;
     }
 
     .tabs { display: flex; gap: 8px; }
@@ -268,7 +294,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .mode-btn {
@@ -288,20 +314,20 @@
       color: #99f6e4;
     }
 
-    .mode-panel { margin-bottom: 12px; }
+    .mode-panel { margin-bottom: 10px; }
 
     textarea {
       width: 100%;
-      min-height: 110px;
-      padding: 13px;
+      min-height: 76px;
+      padding: 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.85);
+      background: rgba(9, 12, 24, 0.88);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       resize: vertical;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     textarea::placeholder { color: #8b9bb8; }
@@ -310,7 +336,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .chip-btn {
@@ -319,60 +345,87 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .chat-box-shell {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 10, 20, 0.78);
+      padding: 12px;
+      margin: 10px 0 12px;
     }
 
     .chat-thread {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin: 12px 0 14px;
-      max-height: 460px;
+      max-height: 430px;
       overflow-y: auto;
+      padding-right: 2px;
     }
 
     .chat-msg {
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 13px;
+      border-radius: 16px;
       line-height: 1.45;
       border: 1px solid var(--border);
+      animation: fadeInChat 0.16s ease-out;
+    }
+
+    @keyframes fadeInChat {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .chat-user {
-      background: rgba(255, 255, 255, 0.06);
-      margin-left: 16px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(129, 140, 248, 0.16));
+      border-color: rgba(45, 212, 191, 0.34);
+      margin-left: 24px;
+      border-bottom-right-radius: 5px;
     }
 
     .chat-ai {
-      background: rgba(9, 12, 24, 0.92);
-      border-color: rgba(45, 212, 191, 0.35);
-      margin-right: 10px;
+      background: rgba(18, 24, 43, 0.96);
+      border-color: rgba(255, 255, 255, 0.16);
+      margin-right: 14px;
+      border-bottom-left-radius: 5px;
     }
 
-    .chat-role {
-      font-size: 0.84rem;
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+    }
+
+    .chat-time {
+      font-size: 0.74rem;
+      opacity: 0.78;
     }
 
     .chat-verdict {
-      margin: 4px 0 8px;
-      font-size: 0.96rem;
+      margin: 2px 0 7px;
+      font-size: 0.95rem;
     }
 
     .chat-text {
       margin: 0 0 8px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       line-height: 1.48;
+      white-space: pre-line;
     }
 
     .chat-steps {
-      margin: 8px 0 10px 18px;
+      margin: 6px 0 10px 18px;
       padding: 0;
-      font-size: 0.9rem;
-      line-height: 1.48;
+      font-size: 0.89rem;
+      line-height: 1.46;
     }
 
     .chat-steps li {
@@ -382,49 +435,27 @@
     .chat-followup-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-top: 8px;
     }
 
     .followup-btn {
       padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 190, 59, 0.4);
-      background: rgba(255, 190, 59, 0.1);
+      border: 1px solid rgba(255, 190, 59, 0.42);
+      background: rgba(255, 190, 59, 0.11);
       color: #fde68a;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .inline-answer-box {
-      border-radius: 16px;
-      padding: 15px;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      background: rgba(9, 12, 24, 0.92);
-      margin-bottom: 14px;
+    .typing-row {
+      font-size: 0.82rem;
+      color: #99f6e4;
+      padding: 6px 4px 2px;
+      font-style: italic;
     }
-
-    .inline-answer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.84rem;
-    }
-
-    .badge.green { background: var(--green-bg); color: var(--green-text); }
-    .badge.amber { background: var(--amber-bg); color: var(--amber-text); }
-    .badge.red { background: var(--red-bg); color: var(--red-text); }
 
     .upload-box {
       border: 1px dashed rgba(255, 255, 255, 0.28);
@@ -476,12 +507,12 @@
 
     .primary-btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
       color: #090c18;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -500,32 +531,21 @@
     }
 
     .new-question-btn {
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 11px;
       border: 1px solid rgba(45, 212, 191, 0.5);
       background: rgba(45, 212, 191, 0.16);
       color: #99f6e4;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .followup-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 190, 59, 0.1);
-      border: 1px solid rgba(255, 190, 59, 0.3);
-      color: #fde68a;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
     .disclaimer {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       margin-top: 10px;
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     h2 { font-size: 1rem; margin: 12px 0 6px; }
@@ -552,7 +572,7 @@
     <div class="top-header">
       <div class="brand-block">
         <h1 id="mainTitle">Trust This?</h1>
-        <p id="mainSubtitle">Ga na of iets te vertrouwen is, stel je vraag in de chat of check berichten en links.</p>
+        <p id="mainSubtitle">Hulptool door Bjorn — chat en ga na of iets te vertrouwen is.</p>
       </div>
 
       <div class="top-help-wrap">
@@ -567,9 +587,9 @@
     </div>
 
     <section id="gateView" class="card gate-card">
-      <h2 class="gate-title" id="gateTitle">Vul je naam in en kies land &amp; taal</h2>
+      <h2 class="gate-title" id="gateTitle">Kies land &amp; taal</h2>
       <p class="gate-copy" id="gateCopy">
-        Puur een hulptool: er wordt niets opgeslagen. Kies hoe we je mogen aanspreken, plus je land en taal.
+        Hulptool door Bjorn. Er worden geen gegevens opgeslagen.
       </p>
 
       <div class="selectors-grid">
@@ -638,9 +658,13 @@
         </div>
       </div>
 
-      <div class="name-field-wrap">
-        <label for="userNameInput" class="section-label" id="nameLabel">Hoe wenst u aangesproken te worden?</label>
-        <input id="userNameInput" type="text" maxlength="40" autocomplete="off" placeholder="Bijv. Bjorn of Mevrouw/Meneer..." />
+      <div class="privacy-gate-box">
+        <div class="privacy-gate-title" id="gatePrivacyTitle">Privacy &amp; GDPR / AVG</div>
+        <ul class="privacy-gate-list" id="gatePrivacyList">
+          <li>Geen opslag: gesprekken en keuzes worden niet bewaard en verdwijnen bij een nieuw gesprek of bij het sluiten van het venster.</li>
+          <li>GDPR/AVG (dataminimalisatie): deel zo weinig mogelijk gegevens en vul nooit wachtwoorden, pincodes, kaartinfo of namen/gegevens van anderen in.</li>
+          <li>Hulptool: geen garantie of officiële instantie; bij spoed of fraude gebruik Hulplijnen rechtsboven.</li>
+        </ul>
       </div>
 
       <button type="button" class="primary-btn" id="enterAppBtn">Ga naar de app →</button>
@@ -650,34 +674,40 @@
       <div class="card" style="padding: 14px 16px; margin-bottom: 12px;">
         <div class="session-bar">
           <span id="activeSelectionLabel"></span>
-          <button type="button" class="mini-btn" id="changeLocaleBtn">Wijzig naam / land / taal</button>
+          <button type="button" class="mini-btn" id="changeLocaleBtn">Wijzig land / taal</button>
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab-btn active" id="tabCheck">Chat &amp; Check</button>
-          <button type="button" class="tab-btn" id="tabHelp">Rustige hulpstappen</button>
+          <button type="button" class="tab-btn active" id="tabCheck">Chat</button>
+          <button type="button" class="tab-btn" id="tabHelp">Privacy, GDPR &amp; hulp</button>
         </div>
       </div>
 
       <div id="viewCheck">
         <div class="card">
           <div class="action-toolbar">
+            <span class="live-status" id="liveChatStatus">● Live chat · Geen opslag</span>
             <button type="button" class="new-question-btn" id="topNewQuestionBtn">+ Nieuw gesprek</button>
           </div>
 
-          <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
+          <div class="chat-box-shell">
+            <div id="chatThread" class="chat-thread" aria-live="polite"></div>
+            <div id="typingIndicator" class="typing-row hidden">Trust This? is aan het antwoorden...</div>
+          </div>
+
+          <span class="section-label" id="shareLabel">Stuur een bericht in de chat:</span>
           <div class="input-modes" role="tablist">
-            <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst / Chat</button>
+            <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Chatbericht</button>
             <button type="button" class="mode-btn" data-mode="photo" id="modePhotoBtn">Foto</button>
             <button type="button" class="mode-btn" data-mode="doc" id="modeDocBtn">Document</button>
           </div>
 
           <div id="panelText" class="mode-panel">
-            <textarea id="inputText" autocomplete="off" placeholder="Vertel in je eigen woorden wat je ziet of hoort, reageer in het gesprek, of plak een bericht/link..."></textarea>
+            <textarea id="inputText" autocomplete="off" placeholder="Typ je bericht of vraag... (Enter = versturen)"></textarea>
             <div class="quick-row">
-              <button type="button" class="chip-btn" data-sample="Ik zag een vreemde link op Facebook, mag ik dit openen?">Vreemde link op Facebook</button>
-              <button type="button" class="chip-btn" data-sample="Ik kreeg een dringend betaalverzoek met een link omdat mijn rekening zou worden geblokkeerd.">Dringend betaalverzoek</button>
-              <button type="button" class="chip-btn" data-sample="Ik hoor een vreemde stem of AI-bericht dat snel om geld of een code vraagt. Wat moet ik doen?">Vreemde stem / AI-bericht</button>
+              <button type="button" class="chip-btn" data-sample="Ik hoor een vreemde stem of AI-bericht dat snel om geld of een code vraagt. Wat moet ik doen?" id="chipAi">AI / nepstem check</button>
+              <button type="button" class="chip-btn" data-sample="Welke hulpdiensten of meldpunten kan ik bellen bij spoed, fraude of twijfel?" id="chipHelplines">Hulpdiensten &amp; melden</button>
+              <button type="button" class="chip-btn" data-sample="Ik zag een vreemde link op Facebook, mag ik dit openen?" id="chipLink">Verdachte link</button>
             </div>
           </div>
 
@@ -688,10 +718,10 @@
               <div class="file-info" id="photoInfo">Nog geen foto gekozen.</div>
               <img id="photoPreview" class="preview-img hidden" alt="Voorbeeld" />
               <div class="helper-note" id="photoOcrNote">
-                Let op: tekst uit een foto wordt niet automatisch uitgelezen. Leg hieronder zelf uit wat je ziet of wat je wilt vragen.
+                Let op: tekst uit een foto wordt niet automatisch uitgelezen. Leg hieronder kort uit wat je ziet of vraagt.
               </div>
             </div>
-            <textarea id="photoNote" autocomplete="off" placeholder="Leg uit wat je op de foto ziet of stel je vraag..."></textarea>
+            <textarea id="photoNote" autocomplete="off" placeholder="Wat zie je op de foto of wat wil je vragen?"></textarea>
           </div>
 
           <div id="panelDoc" class="mode-panel hidden">
@@ -700,72 +730,44 @@
               <input id="docInput" type="file" accept=".txt,.csv,.md,.json,.html,.pdf,.doc,.docx" class="hidden" />
               <div class="file-info" id="docInfo">Nog geen document gekozen.</div>
             </div>
-            <textarea id="docText" autocomplete="off" placeholder="Documenttekst of jouw uitleg en vraag verschijnt hier..."></textarea>
+            <textarea id="docText" autocomplete="off" placeholder="Documenttekst of jouw vraag..."></textarea>
           </div>
 
-          <div id="chatThread" class="chat-thread" aria-live="polite"></div>
-
-          <div id="inlineAnswerSlot" class="inline-answer-box hidden">
-            <div class="inline-answer-top">
-              <span id="statusBadge" class="badge"></span>
-              <button type="button" class="new-question-btn" id="newCheckBtn">+ Nieuw gesprek</button>
-            </div>
-
-            <div id="writtenResult">
-              <h2 id="answerHeading" style="margin-top:4px;"></h2>
-              <p id="summaryText" style="margin: 8px 0 12px; line-height: 1.5;"></p>
-              <h2 id="signalsHeading">Waarom dit opvalt / Wat meeweegt</h2>
-              <ul id="signalsList"></ul>
-              <h2 id="actionsHeading">Rustige stappen om nu te doen</h2>
-              <ul id="actionsList"></ul>
-              <div class="followup-box" id="followupBox"></div>
-            </div>
-          </div>
-
-          <button type="button" class="primary-btn" id="checkBtn">Stuur in chat / Check dit nu</button>
+          <button type="button" class="primary-btn" id="checkBtn">Verstuur bericht</button>
           <p class="disclaimer" id="disclaimerText">
-            Puur een hulptool om na te gaan of iets te vertrouwen is — er worden geen gegevens opgeslagen. Deel nooit wachtwoorden, pincodes, kaartgegevens of gevoelige persoonsgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.
+            Privacy &amp; GDPR/AVG: puur een hulptool door Bjorn zonder gegevensopslag. Vul geen wachtwoorden, pincodes, bankgegevens of namen van derden in.
           </p>
         </div>
       </div>
 
       <div id="viewHelp" class="hidden">
         <div class="card">
-          <h2 id="helpTitle" style="font-size: 1.25rem; margin-top: 0;">Rustige hulpstappen</h2>
-          <p class="subtitle" id="helpSubtitle">Doe het stap voor stap of open Hulplijnen rechtsboven.</p>
+          <h2 id="helpTitle" style="font-size: 1.25rem; margin-top: 0;">Privacy, GDPR (AVG) &amp; hulp</h2>
+          <p class="subtitle" id="helpSubtitle">Duidelijk en beknopt over hoe deze hulptool met privacy en GDPR omgaat.</p>
 
           <details open>
-            <summary id="faqLinkTitle">Ik heb op een verdachte link geklikt of twijfel</summary>
-            <ol id="faqLinkSteps">
-              <li>Haal rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.</li>
-              <li>Heb je een wachtwoord ingevuld? Wijzig het direct via een eigen kanaal.</li>
-              <li>Leg de situatie uit of plak het bericht bij Chat &amp; Check om samen te kijken.</li>
-            </ol>
-          </details>
-
-          <details>
-            <summary id="faqPayTitle">Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld</summary>
-            <ol id="faqPaySteps">
-              <li>Bel meteen je bank of Hulplijnen rechtsboven om kaarten of toegang te blokkeren.</li>
-              <li>Bewaar screenshots van het bericht, de afzender en eventuele betalingen.</li>
-              <li>Doe melding via Hulplijnen rechtsboven.</li>
-            </ol>
-          </details>
-
-          <details>
-            <summary id="faqCallTitle">Ik voel me overweldigd, onveilig of wil met iemand praten</summary>
-            <ol id="faqCallSteps">
-              <li>Open Hulplijnen rechtsboven voor gratis, vertrouwelijke hulp in jouw land.</li>
-              <li>Bij direct gevaar: bel meteen het noodnummer van jouw land.</li>
-            </ol>
-          </details>
-
-          <details>
-            <summary id="faqPrivacyTitle">Geen opslag &amp; transparantie (hulptool)</summary>
+            <summary id="faqPrivacyTitle">Privacy &amp; GDPR / AVG (geen opslag)</summary>
             <ol id="faqPrivacySteps">
-              <li>Deze app is puur een hulptool en slaat geen gegevens, gesprekken of namen op. Alles verdwijnt zodra je een nieuw gesprek start of de pagina sluit.</li>
-              <li>Plak liever geen wachtwoorden, pincodes, bankgegevens of namen van anderen in je tekst.</li>
-              <li>Het bezoeken en normaal gebruiken van de app is niet strafbaar. Trust This? is een beschermend hulpmiddel en vervangt geen officiële instantie of bank.</li>
+              <li>Deze app is puur een hulptool door Bjorn en slaat geen chatberichten of persoonsgegevens op.</li>
+              <li>Conform GDPR/AVG (dataminimalisatie): deel zo weinig mogelijk gegevens en vul nooit wachtwoorden, pincodes, kaartgegevens of namen/gegevens van andere personen in.</li>
+              <li>Alles blijft alleen tijdelijk in het actieve scherm zolang je chat en verdwijnt bij "+ Nieuw gesprek" of bij het sluiten van het venster.</li>
+              <li>Deze hulptool geeft geen garantie en vervangt geen bank, hulpdienst of officiële instantie.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary id="faqLinkTitle">Verdachte link of bericht</summary>
+            <ol id="faqLinkSteps">
+              <li>Klik niet op onbekende links en vul geen inloggegevens of persoonlijke info in.</li>
+              <li>Heb je toch iets ingevuld? Wijzig je wachtwoord meteen via een zelf opgezochte, officiële weg.</li>
+            </ol>
+          </details>
+
+          <details>
+            <summary id="faqPayTitle">Geld, betaalverzoek of kaartgegevens gedeeld</summary>
+            <ol id="faqPaySteps">
+              <li>Neem meteen contact op met je bank of open Hulplijnen rechtsboven om je kaart/rekening te beschermen.</li>
+              <li>Bewaar eventuele betaalbewijzen of screenshots voor je melding.</li>
             </ol>
           </details>
         </div>
@@ -774,290 +776,286 @@
   </div>
 
   <script>
-    // Puur hulptool: geen localStorage, sessionStorage of persistente opslag van gegevens.
+    // Puur hulptool door Bjorn — geen opslag van gegevens (privacy & GDPR/AVG).
     const COPY = {
       nl: {
         htmlLang: "nl",
         mainTitle: "Trust This?",
-        mainSubtitle: "Ga na of iets te vertrouwen is, stel je vraag in de chat of check berichten en links.",
+        mainSubtitle: "Hulptool door Bjorn — chat en ga na of iets te vertrouwen is.",
         topHelpBtn: "Hulplijnen ▾",
         catEmergency: "Hulpdiensten & Spoed",
         catCrisis: "Zelfmoordpreventie & Luisterlijn",
         catFraud: "Fraude & Kaarten blokkeren",
         callLabel: "Bel",
         siteLabel: "Website",
-        gateTitle: "Vul je naam in en kies land & taal",
-        gateCopy: "Puur een hulptool: er wordt niets opgeslagen. Kies hoe we je mogen aanspreken, plus je land en taal.",
+        gateTitle: "Kies land & taal",
+        gateCopy: "Hulptool door Bjorn. Er worden geen gegevens opgeslagen.",
         countryLabel: "Land",
         langLabel: "Taal",
-        nameLabel: "Hoe wenst u aangesproken te worden?",
-        namePlaceholder: "Bijv. Bjorn of Mevrouw/Meneer...",
-        defaultUserName: "U",
-        botOpeningQuestion: "Hoe wenst u aangesproken te worden? Laat gerust weten hoe ik u mag aanspreken, en vertel daarna waar u over twijfelt (er wordt niets opgeslagen).",
+        gatePrivacyTitle: "Privacy & GDPR / AVG",
+        gatePrivacyItems: [
+          "Geen opslag: gesprekken en keuzes worden niet bewaard en verdwijnen bij een nieuw gesprek of bij het sluiten van het venster.",
+          "GDPR/AVG (dataminimalisatie): deel zo weinig mogelijk gegevens en vul nooit wachtwoorden, pincodes, kaartinfo of namen/gegevens van anderen in.",
+          "Hulptool: geen garantie of officiële instantie; bij spoed of fraude gebruik Hulplijnen rechtsboven."
+        ],
         enterAppBtn: "Ga naar de app →",
-        changeLocaleBtn: "Wijzig naam / land / taal",
-        activeSelection: (name, c, l) => `${name} · Land: ${c} · Taal: ${l} · Geen opslag`,
-        tabCheck: "Chat & Check",
-        tabHelp: "Rustige hulpstappen",
+        changeLocaleBtn: "Wijzig land / taal",
+        activeSelection: (c, l) => `${c} · ${l.toUpperCase()} · Geen opslag`,
+        liveChatStatus: "● Live chat · Geen opslag",
+        typingText: "Trust This? is aan het antwoorden...",
+        tabCheck: "Chat",
+        tabHelp: "Privacy, GDPR & hulp",
         newQuestionBtn: "+ Nieuw gesprek",
-        shareLabel: "Hoe wil je het delen?",
-        modeText: "Tekst / Chat",
+        shareLabel: "Stuur een bericht in de chat:",
+        modeText: "Chatbericht",
         modePhoto: "Foto",
         modeDoc: "Document",
-        inputPlaceholder: "Vertel in je eigen woorden wat je ziet of hoort, reageer in het gesprek, of plak een bericht/link...",
+        inputPlaceholder: "Typ je bericht of vraag... (Enter = versturen)",
+        chipAi: "AI / nepstem check",
+        chipHelplines: "Hulpdiensten & melden",
+        chipLink: "Verdachte link",
         photoChoose: "Kies foto of screenshot",
         photoNone: "Nog geen foto gekozen.",
-        photoSelected: (name, kb) => `Foto gekozen: ${name} (${kb} KB)`,
-        photoOcrNote: "Let op: tekst uit een foto wordt niet automatisch uitgelezen. Leg hieronder zelf uit wat je ziet of wat je wilt vragen.",
-        photoNotePlaceholder: "Leg uit wat je op de foto ziet of stel je vraag...",
+        photoSelected: (name, kb) => `Foto: ${name} (${kb} KB)`,
+        photoOcrNote: "Let op: tekst uit een foto wordt niet automatisch uitgelezen. Leg hieronder kort uit wat je ziet of vraagt.",
+        photoNotePlaceholder: "Wat zie je op de foto of wat wil je vragen?",
         docChoose: "Kies document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Nog geen document gekozen.",
         docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
-        docPlaceholder: "Documenttekst of jouw uitleg en vraag verschijnt hier...",
-        docAttachedFallback: (name) => `"${name}" toegevoegd. Leg hieronder kort uit wat erin staat of wat je wilt vragen.`,
-        checkBtn: "Stuur in chat / Check dit nu",
-        checkingBtn: "Rustig en scherp aan het beoordelen...",
-        disclaimer: "Puur een hulptool om na te gaan of iets te vertrouwen is — er worden geen gegevens opgeslagen. Deel nooit wachtwoorden, pincodes, kaartgegevens of gevoelige persoonsgegevens. Bij direct gevaar: bel meteen Hulplijnen rechtsboven.",
-        signalsHeading: "Waarom dit opvalt / Wat meeweegt",
-        actionsHeading: "Rustige stappen om nu te doen",
-        emptyInputAlert: "Vul eerst in wat je ziet of wilt vragen in de chat, of kies een bestand.",
-        helpTitle: "Rustige hulpstappen",
-        helpSubtitle: "Doe het stap voor stap of open Hulplijnen rechtsboven.",
-        faqLinkTitle: "Ik heb op een verdachte link geklikt of twijfel",
-        faqLinkSteps: [
-          "Haal rustig adem, sluit het venster als het niet klopt en vul geen gegevens in.",
-          "Heb je een wachtwoord ingevuld? Wijzig het direct via een eigen kanaal.",
-          "Leg de situatie uit of plak het bericht bij Chat & Check om samen te kijken."
-        ],
-        faqPayTitle: "Ik heb geld overgemaakt, een code gedeeld of kaartgegevens ingevuld",
-        faqPaySteps: [
-          "Bel meteen je bank of Hulplijnen rechtsboven om kaarten of toegang te blokkeren.",
-          "Bewaar screenshots van het bericht, de afzender en eventuele betalingen.",
-          "Doe melding via Hulplijnen rechtsboven."
-        ],
-        faqCallTitle: "Ik voel me overweldigd, onveilig of wil met iemand praten",
-        faqCallSteps: [
-          "Open Hulplijnen rechtsboven voor gratis, vertrouwelijke hulp in jouw land.",
-          "Bij direct gevaar: bel meteen het noodnummer van jouw land."
-        ],
-        faqPrivacyTitle: "Geen opslag & transparantie (hulptool)",
+        docPlaceholder: "Documenttekst of jouw vraag...",
+        docAttachedFallback: (name) => `"${name}" toegevoegd. Zet hieronder kort je vraag of uitleg.`,
+        checkBtn: "Verstuur bericht",
+        checkingBtn: "Bezig met antwoorden...",
+        disclaimer: "Privacy & GDPR/AVG: puur een hulptool door Bjorn zonder gegevensopslag. Vul geen wachtwoorden, pincodes, bankgegevens of namen van derden in.",
+        emptyInputAlert: "Typ eerst een bericht in de chat of kies een bestand.",
+        helpTitle: "Privacy, GDPR (AVG) & hulp",
+        helpSubtitle: "Duidelijk en beknopt over hoe deze hulptool met privacy en GDPR omgaat.",
+        faqPrivacyTitle: "Privacy & GDPR / AVG (geen opslag)",
         faqPrivacySteps: [
-          "Deze app is puur een hulptool en slaat geen gegevens, gesprekken of namen op. Alles verdwijnt zodra je een nieuw gesprek start of de pagina sluit.",
-          "Plak liever geen wachtwoorden, pincodes, bankgegevens of namen van anderen in je tekst.",
-          "Het bezoeken en normaal gebruiken van de app is niet strafbaar. Trust This? is een beschermend hulpmiddel en vervangt geen officiële instantie of bank."
+          "Deze app is puur een hulptool door Bjorn en slaat geen chatberichten of persoonsgegevens op.",
+          "Conform GDPR/AVG (dataminimalisatie): deel zo weinig mogelijk gegevens en vul nooit wachtwoorden, pincodes, kaartgegevens of namen/gegevens van andere personen in.",
+          "Alles blijft alleen tijdelijk in het actieve scherm zolang je chat en verdwijnt bij \"+ Nieuw gesprek\" of bij het sluiten van het venster.",
+          "Deze hulptool geeft geen garantie en vervangt geen bank, hulpdienst of officiële instantie."
+        ],
+        faqLinkTitle: "Verdachte link of bericht",
+        faqLinkSteps: [
+          "Klik niet op onbekende links en vul geen inloggegevens of persoonlijke info in.",
+          "Heb je toch iets ingevuld? Wijzig je wachtwoord meteen via een zelf opgezochte, officiële weg."
+        ],
+        faqPayTitle: "Geld, betaalverzoek of kaartgegevens gedeeld",
+        faqPaySteps: [
+          "Neem meteen contact op met je bank of open Hulplijnen rechtsboven om je kaart/rekening te beschermen.",
+          "Bewaar eventuele betaalbewijzen of screenshots voor je melding."
         ]
       },
       en: {
         htmlLang: "en",
         mainTitle: "Trust This?",
-        mainSubtitle: "Check whether something can be trusted, ask in the chat, or inspect messages and links.",
+        mainSubtitle: "Helper tool by Bjorn — chat and check whether something can be trusted.",
         topHelpBtn: "Helplines ▾",
         catEmergency: "Emergency Services",
         catCrisis: "Crisis & Listening Support",
         catFraud: "Fraud & Card Blocking",
         callLabel: "Call",
         siteLabel: "Website",
-        gateTitle: "Enter how you prefer to be addressed and choose country & language",
-        gateCopy: "Purely a helper tool: no data is stored. Choose how we may address you, plus your country and language.",
+        gateTitle: "Choose country & language",
+        gateCopy: "Helper tool by Bjorn. No data is stored.",
         countryLabel: "Country",
         langLabel: "Language",
-        nameLabel: "How would you like to be addressed?",
-        namePlaceholder: "E.g. Bjorn or Ms./Mr. ...",
-        defaultUserName: "You",
-        botOpeningQuestion: "How would you like to be addressed? Feel free to share how I may address you, and tell me what you're unsure about (no data is stored).",
+        gatePrivacyTitle: "Privacy & GDPR",
+        gatePrivacyItems: [
+          "No storage: chats and choices are not saved and clear on a new chat or when closing the window.",
+          "GDPR (data minimization): share minimal data and never enter passwords, PINs, card info, or other people's names/details.",
+          "Helper tool: no guarantee or official authority; for emergencies or fraud use Helplines top-right."
+        ],
         enterAppBtn: "Enter App →",
-        changeLocaleBtn: "Change name / country / language",
-        activeSelection: (name, c, l) => `${name} · Country: ${c} · Language: ${l} · No storage`,
-        tabCheck: "Chat & Check",
-        tabHelp: "Calm Help Steps",
+        changeLocaleBtn: "Change country / language",
+        activeSelection: (c, l) => `${c} · ${l.toUpperCase()} · No storage`,
+        liveChatStatus: "● Live chat · No storage",
+        typingText: "Trust This? is replying...",
+        tabCheck: "Chat",
+        tabHelp: "Privacy, GDPR & help",
         newQuestionBtn: "+ New chat",
-        shareLabel: "How do you want to share it?",
-        modeText: "Text / Chat",
+        shareLabel: "Send a message in the chat:",
+        modeText: "Chat message",
         modePhoto: "Photo",
         modeDoc: "Document",
-        inputPlaceholder: "Explain what you see or hear in your own words, reply in the chat, or paste a message/link...",
+        inputPlaceholder: "Type your message or question... (Enter = send)",
+        chipAi: "AI / fake voice check",
+        chipHelplines: "Helplines & reporting",
+        chipLink: "Suspicious link",
         photoChoose: "Choose photo or screenshot",
         photoNone: "No photo chosen yet.",
-        photoSelected: (name, kb) => `Photo selected: ${name} (${kb} KB)`,
-        photoOcrNote: "Note: photo text is not read automatically. Explain what you see or ask your question below.",
-        photoNotePlaceholder: "Explain what you see in the photo or ask your question...",
+        photoSelected: (name, kb) => `Photo: ${name} (${kb} KB)`,
+        photoOcrNote: "Note: photo text is not read automatically. Briefly explain what you see or ask below.",
+        photoNotePlaceholder: "What do you see in the photo or what do you want to ask?",
         docChoose: "Choose document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "No document chosen yet.",
         docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
-        docPlaceholder: "Document text or your explanation and question appear here...",
-        docAttachedFallback: (name) => `Attached "${name}". Explain key details or your question below.`,
-        checkBtn: "Send in Chat / Check Now",
-        checkingBtn: "Evaluating carefully...",
-        disclaimer: "Purely a helper tool to check trustworthiness — no data is stored. Never share passwords, PINs, card details, or sensitive personal data. In immediate danger, call Helplines top-right.",
-        signalsHeading: "Why this stands out / What matters",
-        actionsHeading: "Calm steps to take next",
-        emptyInputAlert: "Please enter what you see or want to ask in the chat, or choose a file first.",
-        helpTitle: "Calm Help Steps",
-        helpSubtitle: "Take it step by step or open Helplines top-right.",
-        faqLinkTitle: "I clicked a suspicious link or feel unsure",
-        faqLinkSteps: [
-          "Take a calm breath, close the page if it feels off, and do not enter personal details.",
-          "If you entered a password, change it right away through an official channel.",
-          "Explain the situation or paste the text in Chat & Check."
-        ],
-        faqPayTitle: "I sent money, shared a code, or entered card details",
-        faqPaySteps: [
-          "Contact your bank or Helplines top-right immediately to block cards.",
-          "Keep screenshots of the message, sender, and payment.",
-          "Report to local authorities via Helplines top-right."
-        ],
-        faqCallTitle: "I feel overwhelmed, unsafe, or need someone to talk to",
-        faqCallSteps: [
-          "Open Helplines top-right for free, confidential support in your country.",
-          "In immediate danger, call your country's emergency number right away."
-        ],
-        faqPrivacyTitle: "No data storage & transparency (helper tool)",
+        docPlaceholder: "Document text or your question...",
+        docAttachedFallback: (name) => `Attached "${name}". Add your question or notes below.`,
+        checkBtn: "Send message",
+        checkingBtn: "Replying...",
+        disclaimer: "Privacy & GDPR: purely a helper tool by Bjorn with no data storage. Never enter passwords, PINs, card details, or third-party names.",
+        emptyInputAlert: "Please type a message in the chat or choose a file first.",
+        helpTitle: "Privacy, GDPR & help",
+        helpSubtitle: "Clear details on how this helper tool handles privacy and GDPR.",
+        faqPrivacyTitle: "Privacy & GDPR (no storage)",
         faqPrivacySteps: [
-          "This app is purely a helper tool and does not store data, chats, or names. Everything clears when you start a new chat or close the page.",
-          "Avoid pasting passwords, PINs, payment details, or others' names into your text.",
-          "Visiting and normally using this page is not an offense. Trust This? is a protective helper tool, not an official authority or bank."
+          "This app is purely a helper tool by Bjorn and does not store chat messages or personal data.",
+          "In line with GDPR data minimization: share minimal data and never enter passwords, PINs, card details, or other people's names/details.",
+          "Everything stays only temporarily in the active view while chatting and clears on \"+ New chat\" or closing the window.",
+          "This helper tool offers no guarantee and does not replace a bank, emergency service, or official authority."
+        ],
+        faqLinkTitle: "Suspicious link or message",
+        faqLinkSteps: [
+          "Do not click unknown links and do not enter login or personal details.",
+          "If you already entered something, change your password right away via an official site."
+        ],
+        faqPayTitle: "Money, payment request, or card details shared",
+        faqPaySteps: [
+          "Contact your bank or open Helplines top-right immediately to protect your card/account.",
+          "Keep any payment records or screenshots for reporting."
         ]
       },
       fr: {
         htmlLang: "fr",
         mainTitle: "Trust This ?",
-        mainSubtitle: "Vérifiez si quelque chose est fiable, posez vos questions dans le chat ou contrôlez un lien.",
+        mainSubtitle: "Outil d'aide par Bjorn — discutez et vérifiez ce qui est fiable.",
         topHelpBtn: "Lignes d'aide ▾",
         catEmergency: "Urgences & Secours",
         catCrisis: "Prévention suicide & Écoute",
         catFraud: "Fraude & Blocage carte",
         callLabel: "Appeler",
         siteLabel: "Site web",
-        gateTitle: "Indiquez comment vous souhaitez être adressé(e) et choisissez pays & langue",
-        gateCopy: "Purement un outil d'aide : aucune donnée n'est enregistrée. Choisissez comment vous adresser, votre pays et votre langue.",
+        gateTitle: "Choisissez pays & langue",
+        gateCopy: "Outil d'aide par Bjorn. Aucune donnée n'est enregistrée.",
         countryLabel: "Pays",
         langLabel: "Langue",
-        nameLabel: "Comment souhaitez-vous être adressé(e) ?",
-        namePlaceholder: "Ex. Bjorn ou Mme/M. ...",
-        defaultUserName: "Vous",
-        botOpeningQuestion: "Comment souhaitez-vous être adressé(e) ? Dites-moi comment je peux vous appeler, puis ce qui vous fait douter (aucune donnée n'est enregistrée).",
+        gatePrivacyTitle: "Confidentialité & RGPD",
+        gatePrivacyItems: [
+          "Aucun stockage : les échanges et choix ne sont pas enregistrés et disparaissent à une nouvelle discussion ou à la fermeture.",
+          "RGPD (minimisation des données) : limitez les données partagées et n'entrez jamais mots de passe, PIN, cartes ou noms/données de tiers.",
+          "Outil d'aide : sans garantie ni statut officiel ; en urgence ou fraude, utilisez Lignes d'aide en haut à droite."
+        ],
         enterAppBtn: "Entrer dans l'app →",
-        changeLocaleBtn: "Changer nom / pays / langue",
-        activeSelection: (name, c, l) => `${name} · Pays : ${c} · Langue : ${l} · Sans stockage`,
-        tabCheck: "Chat & Vérifier",
-        tabHelp: "Étapes d'aide",
+        changeLocaleBtn: "Changer pays / langue",
+        activeSelection: (c, l) => `${c} · ${l.toUpperCase()} · Sans stockage`,
+        liveChatStatus: "● Chat en direct · Sans stockage",
+        typingText: "Trust This? répond...",
+        tabCheck: "Chat",
+        tabHelp: "Confidentialité, RGPD & aide",
         newQuestionBtn: "+ Nouvelle discussion",
-        shareLabel: "Comment partager ?",
-        modeText: "Texte / Chat",
+        shareLabel: "Envoyer un message dans le chat :",
+        modeText: "Message",
         modePhoto: "Photo",
         modeDoc: "Document",
-        inputPlaceholder: "Expliquez ce que vous voyez ou entendez, répondez dans le chat, ou collez un message/lien...",
+        inputPlaceholder: "Écrivez votre message ou question... (Entrée = envoyer)",
+        chipAi: "Check IA / fausse voix",
+        chipHelplines: "Secours & signalement",
+        chipLink: "Lien suspect",
         photoChoose: "Choisir photo ou capture",
         photoNone: "Aucune photo choisie.",
-        photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
-        photoOcrNote: "Remarque : le texte d'une photo n'est pas lu automatiquement. Expliquez ce que vous voyez ou posez votre question ci-dessous.",
-        photoNotePlaceholder: "Expliquez ce que vous voyez sur la photo ou posez votre question...",
+        photoSelected: (name, kb) => `Photo : ${name} (${kb} Ko)`,
+        photoOcrNote: "Remarque : le texte d'une photo n'est pas lu automatiquement. Expliquez brièvement ce que vous voyez ou demandez.",
+        photoNotePlaceholder: "Que voyez-vous sur la photo ou que voulez-vous demander ?",
         docChoose: "Choisir document (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Aucun document choisi.",
         docSelected: (name, kb) => `Document : ${name} (${kb} Ko)`,
-        docPlaceholder: "Le texte du document ou votre explication et question apparaît ici...",
-        docAttachedFallback: (name) => `"${name}" joint. Expliquez les points clés ou votre question ci-dessous.`,
-        checkBtn: "Envoyer dans le chat / Vérifier",
-        checkingBtn: "Analyse prudente en cours...",
-        disclaimer: "Outil d'aide pour évaluer la fiabilité — aucune donnée n'est enregistrée. Ne partagez jamais mots de passe, PIN, cartes ou données personnelles sensibles. En urgence, utilisez Lignes d'aide en haut à droite.",
-        signalsHeading: "Pourquoi cela attire l'attention / Éléments clés",
-        actionsHeading: "Étapes calmes à suivre maintenant",
-        emptyInputAlert: "Indiquez d'abord ce que vous voyez ou souhaitez demander dans le chat, ou choisissez un fichier.",
-        helpTitle: "Étapes d'aide",
-        helpSubtitle: "Avancez étape par étape ou ouvrez Lignes d'aide en haut à droite.",
-        faqLinkTitle: "J'ai cliqué sur un lien suspect ou j'ai un doute",
-        faqLinkSteps: [
-          "Respirez calmement, fermez la page en cas de doute et n'entrez aucune donnée.",
-          "Si un mot de passe a été saisi, changez-le immédiatement.",
-          "Expliquez la situation ou collez le texte dans Chat & Vérifier."
-        ],
-        faqPayTitle: "J'ai envoyé de l'argent, partagé un code ou des infos de carte",
-        faqPaySteps: [
-          "Contactez votre banque ou Lignes d'aide en haut à droite immédiatement.",
-          "Gardez des captures du message, de l'expéditeur et du paiement.",
-          "Signalez via Lignes d'aide en haut à droite."
-        ],
-        faqCallTitle: "Je me sens dépassé(e), en insécurité ou j'ai besoin de parler",
-        faqCallSteps: [
-          "Ouvrez Lignes d'aide en haut à droite pour un soutien confidentiel dans votre pays.",
-          "En cas de danger immédiat, appelez directement le numéro d'urgence."
-        ],
-        faqPrivacyTitle: "Aucun stockage & transparence (outil d'aide)",
+        docPlaceholder: "Texte du document ou votre question...",
+        docAttachedFallback: (name) => `"${name}" joint. Ajoutez votre question ci-dessous.`,
+        checkBtn: "Envoyer le message",
+        checkingBtn: "Envoi en cours...",
+        disclaimer: "Confidentialité & RGPD : outil d'aide par Bjorn sans enregistrement de données. N'entrez jamais mots de passe, PIN, cartes ou noms de tiers.",
+        emptyInputAlert: "Écrivez d'abord un message dans le chat ou choisissez un fichier.",
+        helpTitle: "Confidentialité, RGPD & aide",
+        helpSubtitle: "Informations claires sur la confidentialité et le RGPD dans cet outil.",
+        faqPrivacyTitle: "Confidentialité & RGPD (aucun stockage)",
         faqPrivacySteps: [
-          "Cette application est uniquement un outil d'aide et n'enregistre aucune donnée, discussion ou nom. Tout disparaît à la fermeture ou à une nouvelle discussion.",
-          "Évitez d'écrire des mots de passe, codes PIN, coordonnées bancaires ou noms de tiers.",
-          "Visiter et utiliser normalement cette page n'est pas une infraction. Trust This? est un outil d'aide, pas une autorité officielle ou une banque."
+          "Cette application est uniquement un outil d'aide par Bjorn et n'enregistre ni messages ni données personnelles.",
+          "Conformément au RGPD (minimisation des données) : limitez les données partagées et n'entrez jamais mots de passe, PIN, données bancaires ou noms/données de tiers.",
+          "Tout reste uniquement dans la vue active pendant le chat et disparaît via \"+ Nouvelle discussion\" ou à la fermeture.",
+          "Cet outil d'aide n'offre aucune garantie et ne remplace ni banque, ni secours, ni autorité officielle."
+        ],
+        faqLinkTitle: "Lien ou message suspect",
+        faqLinkSteps: [
+          "Ne cliquez pas sur des liens inconnus et n'entrez aucune donnée personnelle ou de connexion.",
+          "En cas de saisie, changez immédiatement votre mot de passe via un canal officiel."
+        ],
+        faqPayTitle: "Argent, demande de paiement ou carte partagée",
+        faqPaySteps: [
+          "Contactez immédiatement votre banque ou Lignes d'aide en haut à droite.",
+          "Conservez les justificatifs ou captures utiles pour votre signalement."
         ]
       },
       de: {
         htmlLang: "de",
         mainTitle: "Trust This?",
-        mainSubtitle: "Prüfe, ob etwas vertrauenswürdig ist, stelle Fragen im Chat oder checke Links und Nachrichten.",
+        mainSubtitle: "Hilfsmittel von Bjorn — chatte und prüfe, ob etwas vertrauenswürdig ist.",
         topHelpBtn: "Hilfenummern ▾",
         catEmergency: "Notruf & Rettungsdienste",
         catCrisis: "Krisenhilfe & TelefonSeelsorge",
         catFraud: "Betrug & Kartensperre",
         callLabel: "Anrufen",
         siteLabel: "Website",
-        gateTitle: "Anrede eingeben und Land & Sprache wählen",
-        gateCopy: "Reines Hilfsmittel: Es werden keine Daten gespeichert. Gib an, wie wir dich ansprechen dürfen, plus Land und Sprache.",
+        gateTitle: "Land & Sprache wählen",
+        gateCopy: "Hilfsmittel von Bjorn. Es werden keine Daten gespeichert.",
         countryLabel: "Land",
         langLabel: "Sprache",
-        nameLabel: "Wie möchten Sie angesprochen werden?",
-        namePlaceholder: "Z. B. Bjorn oder Frau/Herr ...",
-        defaultUserName: "Sie",
-        botOpeningQuestion: "Wie möchten Sie angesprochen werden? Sag gerne, wie ich Sie ansprechen darf, und erzähle dann, wobei Sie unsicher sind (es wird nichts gespeichert).",
+        gatePrivacyTitle: "Datenschutz & DSGVO",
+        gatePrivacyItems: [
+          "Keine Speicherung: Chats und Auswahl werden nicht gespeichert und bei einem neuen Chat oder beim Schließen gelöscht.",
+          "DSGVO (Datensparsamkeit): möglichst wenig Daten angeben und niemals Passwörter, PINs, Karteninfos oder Namen/Daten anderer eingeben.",
+          "Hilfsmittel: keine Garantie oder Behörde; bei Notfall oder Betrug oben rechts Hilfenummern nutzen."
+        ],
         enterAppBtn: "App öffnen →",
-        changeLocaleBtn: "Name / Land / Sprache ändern",
-        activeSelection: (name, c, l) => `${name} · Land: ${c} · Sprache: ${l} · Keine Speicherung`,
-        tabCheck: "Chat & Prüfen",
-        tabHelp: "Ruhige Hilfeschritte",
+        changeLocaleBtn: "Land / Sprache ändern",
+        activeSelection: (c, l) => `${c} · ${l.toUpperCase()} · Keine Speicherung`,
+        liveChatStatus: "● Live-Chat · Keine Speicherung",
+        typingText: "Trust This? antwortet...",
+        tabCheck: "Chat",
+        tabHelp: "Datenschutz, DSGVO & Hilfe",
         newQuestionBtn: "+ Neuer Chat",
-        shareLabel: "Wie möchtest du teilen?",
-        modeText: "Text / Chat",
+        shareLabel: "Nachricht im Chat senden:",
+        modeText: "Chatnachricht",
         modePhoto: "Foto",
         modeDoc: "Dokument",
-        inputPlaceholder: "Erkläre, was du siehst oder hörst, antworte im Chat oder füge Link/Text ein...",
+        inputPlaceholder: "Schreibe deine Nachricht oder Frage... (Eingabe = senden)",
+        chipAi: "KI / Fake-Stimme prüfen",
+        chipHelplines: "Notdienste & Meldung",
+        chipLink: "Verdächtiger Link",
         photoChoose: "Foto oder Screenshot wählen",
         photoNone: "Noch kein Foto gewählt.",
-        photoSelected: (name, kb) => `Foto gewählt: ${name} (${kb} KB)`,
-        photoOcrNote: "Hinweis: Text aus Fotos wird nicht automatisch ausgelesen. Erkläre unten, was du siehst, oder stelle deine Frage.",
-        photoNotePlaceholder: "Erkläre, was du auf dem Foto siehst, oder stelle deine Frage...",
+        photoSelected: (name, kb) => `Foto: ${name} (${kb} KB)`,
+        photoOcrNote: "Hinweis: Text aus Fotos wird nicht automatisch ausgelesen. Beschreibe kurz, was du siehst oder fragst.",
+        photoNotePlaceholder: "Was siehst du auf dem Foto oder was möchtest du fragen?",
         docChoose: "Dokument wählen (.txt, .csv, .md, .json, .pdf, .docx)",
         docNone: "Noch kein Dokument gewählt.",
         docSelected: (name, kb) => `Dokument: ${name} (${kb} KB)`,
-        docPlaceholder: "Dokumenttext oder deine Erklärung und Frage erscheint hier...",
-        docAttachedFallback: (name) => `„${name}“ angehängt. Erkläre wichtige Punkte oder deine Frage unten.`,
-        checkBtn: "Im Chat senden / Jetzt prüfen",
-        checkingBtn: "Wird sorgfältig geprüft...",
-        disclaimer: "Reines Hilfsmittel zur Vertrauensprüfung — es werden keine Daten gespeichert. Niemals Passwörter, PINs, Kartendaten oder sensible personenbezogene Daten teilen. Bei akuter Gefahr oben rechts Hilfenummern nutzen.",
-        signalsHeading: "Warum das auffällt / Was wichtig ist",
-        actionsHeading: "Ruhige Schritte für jetzt",
-        emptyInputAlert: "Bitte gib zuerst im Chat ein, was du siehst oder fragen möchtest, oder wähle eine Datei.",
-        helpTitle: "Ruhige Hilfeschritte",
-        helpSubtitle: "Schritt für Schritt vorgehen oder oben rechts Hilfenummern öffnen.",
-        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt oder bin unsicher",
-        faqLinkSteps: [
-          "Kurz durchatmen, Seite schließen und keine Daten eingeben.",
-          "Falls ein Passwort eingegeben wurde, sofort ändern.",
-          "Situation erklären oder Text unter Chat & Prüfen einfügen."
-        ],
-        faqPayTitle: "Ich habe Geld gesendet, einen Code geteilt oder Kartendaten eingegeben",
-        faqPaySteps: [
-          "Sofort Bank oder Hilfenummern oben rechts kontaktieren.",
-          "Screenshots von Nachricht, Absender und Zahlung sichern.",
-          "Über Hilfenummern oben rechts melden."
-        ],
-        faqCallTitle: "Ich fühle mich überfordert, unsicher oder brauche ein Gespräch",
-        faqCallSteps: [
-          "Oben rechts Hilfenummern für vertrauliche Unterstützung in deinem Land öffnen.",
-          "Bei akuter Gefahr sofort den Notruf anrufen."
-        ],
-        faqPrivacyTitle: "Keine Speicherung & Transparenz (Hilfsmittel)",
+        docPlaceholder: "Dokumenttext oder deine Frage...",
+        docAttachedFallback: (name) => `„${name}“ angehängt. Ergänze unten deine Frage oder Hinweise.`,
+        checkBtn: "Nachricht senden",
+        checkingBtn: "Wird gesendet...",
+        disclaimer: "Datenschutz & DSGVO: reines Hilfsmittel von Bjorn ohne Datenspeicherung. Niemals Passwörter, PINs, Kartendaten oder Namen Dritter eingeben.",
+        emptyInputAlert: "Bitte schreibe zuerst eine Nachricht im Chat oder wähle eine Datei.",
+        helpTitle: "Datenschutz, DSGVO & Hilfe",
+        helpSubtitle: "Klare Hinweise zu Datenschutz und DSGVO in diesem Hilfsmittel.",
+        faqPrivacyTitle: "Datenschutz & DSGVO (keine Speicherung)",
         faqPrivacySteps: [
-          "Diese App ist ein reines Hilfsmittel und speichert keine Daten, Chats oder Namen. Alles wird beim Schließen oder bei einem neuen Chat gelöscht.",
-          "Füge möglichst keine Passwörter, PINs, Zahlungsdaten oder Namen Dritter ein.",
-          "Das Aufrufen und normale Nutzen der Seite ist nicht strafbaar. Trust This? ist ein Hilfsmittel und ersetzt keine Behörde oder Bank."
+          "Diese App ist ein reines Hilfsmittel von Bjorn und speichert keine Chatverläufe oder personenbezogenen Daten.",
+          "Im Sinne der DSGVO (Datensparsamkeit): möglichst wenig Daten angeben und niemals Passwörter, PINs, Bankdaten oder Namen/Daten anderer eingeben.",
+          "Alles bleibt nur temporär in der aktiven Ansicht während des Chats und wird bei „+ Neuer Chat“ oder beim Schließen gelöscht.",
+          "Dieses Hilfsmittel bietet keine Garantie und ersetzt keine Bank, keinen Notdienst und keine Behörde."
+        ],
+        faqLinkTitle: "Verdächtiger Link oder Nachricht",
+        faqLinkSteps: [
+          "Klicke nicht auf unbekannte Links und gib keine Zugangs- oder persönlichen Daten ein.",
+          "Falls schon etwas eingegeben wurde, ändere dein Passwort sofort über eine offizielle Seite."
+        ],
+        faqPayTitle: "Geld, Zahlungsanfrage oder Kartendaten geteilt",
+        faqPaySteps: [
+          "Kontaktiere sofort deine Bank oder öffne oben rechts Hilfenummern.",
+          "Sichere Zahlungsbelege oder Screenshots für eine Meldung."
         ]
       }
     };
@@ -1105,18 +1103,15 @@
     const mainAppContainer = document.getElementById("mainAppContainer");
     const countrySelect = document.getElementById("countrySelect");
     const langSelect = document.getElementById("langSelect");
-    const userNameInput = document.getElementById("userNameInput");
     const enterAppBtn = document.getElementById("enterAppBtn");
     const changeLocaleBtn = document.getElementById("changeLocaleBtn");
     const topHelpToggle = document.getElementById("topHelpToggle");
     const topHelpMenu = document.getElementById("topHelpMenu");
     const topNewQuestionBtn = document.getElementById("topNewQuestionBtn");
-    const newCheckBtn = document.getElementById("newCheckBtn");
+    const typingIndicator = document.getElementById("typingIndicator");
 
     let currentCountry = countrySelect.value;
     let currentLang = langSelect.value;
-    let currentUserName = "";
-    let hasUserRepliedInChat = false;
     window.currentLang = currentLang;
 
     let currentMode = "text";
@@ -1125,13 +1120,11 @@
     let isChecking = false;
 
     let trustChatHistory = [];
-    let lastRiskContext = null;
+    let lastTopicContext = null;
 
     function clearVolatileSessionData() {
-      currentUserName = "";
-      hasUserRepliedInChat = false;
       trustChatHistory = [];
-      lastRiskContext = null;
+      lastTopicContext = null;
       selectedPhoto = null;
       selectedDoc = null;
     }
@@ -1143,9 +1136,12 @@
       return COPY[currentLang] || COPY.nl;
     }
 
-    function getDisplayUserName() {
-      const cleaned = String(currentUserName || userNameInput?.value || "").trim();
-      return cleaned || getCopy().defaultUserName;
+    function getNowTimeString() {
+      try {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      } catch (_) {
+        return "";
+      }
     }
 
     function escapeHtml(str) {
@@ -1172,25 +1168,13 @@
       const thread = document.getElementById("chatThread");
       if (!thread) return;
       thread.innerHTML = "";
-      hasUserRepliedInChat = false;
       renderChatBubble(
         "ai",
         `
-          <div class="chat-role">Trust This?</div>
-          <p class="chat-text" style="margin-bottom:0;"><strong>${escapeHtml(copy.botOpeningQuestion)}</strong></p>
+          <div class="chat-meta"><span>Trust This?</span><span class="chat-time">${escapeHtml(getNowTimeString())}</span></div>
+          <p class="chat-text" style="margin-bottom:0;">${escapeHtml(copy.botOpeningQuestion)}</p>
         `
       );
-    }
-
-    function extractPreferredNameFromReply(msg) {
-      const trimmed = String(msg || "").trim();
-      if (!trimmed || trimmed.length > 45) return null;
-      const match = trimmed.match(/(?:noem me|spreek me aan als|ik heet|het is|call me|je mag me|spreek me aan met)\s+([a-zA-ZÀ-ÿ0-9 ./_-]{2,30})/i);
-      if (match && match[1]) return match[1].trim();
-      if (!trimmed.includes("?") && trimmed.split(/\s+/).length <= 3 && !/https?:\/\//i.test(trimmed)) {
-        return trimmed.replace(/[.!]+$/, "");
-      }
-      return null;
     }
 
     function renderHelpMenu() {
@@ -1228,26 +1212,30 @@
       document.getElementById("gateCopy").textContent = copy.gateCopy;
       document.getElementById("countryLabel").textContent = copy.countryLabel;
       document.getElementById("langLabel").textContent = copy.langLabel;
-      document.getElementById("nameLabel").textContent = copy.nameLabel;
-      userNameInput.placeholder = copy.namePlaceholder;
+      document.getElementById("gatePrivacyTitle").textContent = copy.gatePrivacyTitle;
+      document.getElementById("gatePrivacyList").innerHTML = copy.gatePrivacyItems.map(i => `<li>${escapeHtml(i)}</li>`).join("");
       enterAppBtn.textContent = copy.enterAppBtn;
       changeLocaleBtn.textContent = copy.changeLocaleBtn;
       document.getElementById("activeSelectionLabel").textContent = copy.activeSelection(
-        getDisplayUserName(),
         currentCountry,
         currentLang
       );
 
+      document.getElementById("liveChatStatus").textContent = copy.liveChatStatus;
+      typingIndicator.textContent = copy.typingText;
       document.getElementById("tabCheck").textContent = copy.tabCheck;
       document.getElementById("tabHelp").textContent = copy.tabHelp;
       topNewQuestionBtn.textContent = copy.newQuestionBtn;
-      newCheckBtn.textContent = copy.newQuestionBtn;
       document.getElementById("shareLabel").textContent = copy.shareLabel;
       document.getElementById("modeTextBtn").textContent = copy.modeText;
       document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
       document.getElementById("modeDocBtn").textContent = copy.modeDoc;
 
       document.getElementById("inputText").placeholder = copy.inputPlaceholder;
+      document.getElementById("chipAi").textContent = copy.chipAi;
+      document.getElementById("chipHelplines").textContent = copy.chipHelplines;
+      document.getElementById("chipLink").textContent = copy.chipLink;
+
       document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
       document.getElementById("photoOcrNote").textContent = copy.photoOcrNote;
       document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
@@ -1256,8 +1244,6 @@
 
       document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
       document.getElementById("disclaimerText").textContent = copy.disclaimer;
-      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
-      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
 
       document.getElementById("photoInfo").textContent = selectedPhoto
         ? copy.photoSelected(selectedPhoto.name, Math.max(1, Math.round(selectedPhoto.size / 1024)))
@@ -1269,19 +1255,18 @@
 
       document.getElementById("helpTitle").textContent = copy.helpTitle;
       document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
+      document.getElementById("faqPrivacyTitle").textContent = copy.faqPrivacyTitle;
+      document.getElementById("faqPrivacySteps").innerHTML = copy.faqPrivacySteps.map(s => `<li>${s}</li>`).join("");
       document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
       document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
       document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
       document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
-      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("faqPrivacyTitle").textContent = copy.faqPrivacyTitle;
-      document.getElementById("faqPrivacySteps").innerHTML = copy.faqPrivacySteps.map(s => `<li>${s}</li>`).join("");
     }
 
     function resetTrustChat() {
       trustChatHistory = [];
-      lastRiskContext = null;
+      lastTopicContext = null;
+      typingIndicator.classList.add("hidden");
       renderBotOpeningQuestion();
     }
 
@@ -1292,22 +1277,16 @@
       viewHelp.classList.add("hidden");
 
       resetTrustChat();
-      document.getElementById("inlineAnswerSlot").classList.add("hidden");
 
       const inp = document.getElementById("inputText");
       inp.value = "";
       inp.classList.remove("hidden");
-
       document.getElementById("photoNote").value = "";
       document.getElementById("docText").value = "";
 
-      if (currentMode === "text") {
-        inp.focus();
-      } else if (currentMode === "photo") {
-        document.getElementById("photoNote").focus();
-      } else if (currentMode === "doc") {
-        document.getElementById("docText").focus();
-      }
+      if (currentMode === "text") inp.focus();
+      else if (currentMode === "photo") document.getElementById("photoNote").focus();
+      else if (currentMode === "doc") document.getElementById("docText").focus();
     }
 
     countrySelect.addEventListener("change", () => {
@@ -1318,20 +1297,14 @@
     langSelect.addEventListener("change", () => {
       currentLang = langSelect.value;
       applyTranslations();
-      if (!hasUserRepliedInChat && trustChatHistory.length === 0) {
+      if (trustChatHistory.length === 0) {
         renderBotOpeningQuestion();
       }
-    });
-
-    userNameInput.addEventListener("input", () => {
-      currentUserName = userNameInput.value.trim();
-      applyTranslations();
     });
 
     enterAppBtn.addEventListener("click", () => {
       currentCountry = countrySelect.value;
       currentLang = langSelect.value;
-      currentUserName = userNameInput.value.trim();
       applyTranslations();
       if (trustChatHistory.length === 0) {
         renderBotOpeningQuestion();
@@ -1343,7 +1316,6 @@
     changeLocaleBtn.addEventListener("click", () => {
       mainAppContainer.classList.add("hidden");
       gateView.classList.remove("hidden");
-      userNameInput.focus();
     });
 
     topHelpToggle.addEventListener("click", (e) => {
@@ -1404,7 +1376,13 @@
     });
 
     topNewQuestionBtn.addEventListener("click", startNewQuestion);
-    newCheckBtn.addEventListener("click", startNewQuestion);
+
+    document.getElementById("inputText").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleTrustChatSubmit();
+      }
+    });
 
     document.getElementById("photoInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -1439,7 +1417,7 @@
       if (currentMode === "text") return document.getElementById("inputText").value.trim();
       if (currentMode === "photo") {
         const n = document.getElementById("photoNote").value.trim();
-        if (n) return selectedPhoto ? `Foto: ${selectedPhoto.name}\nUitleg/vraag: ${n}` : n;
+        if (n) return selectedPhoto ? `Foto: ${selectedPhoto.name}\nVraag/uitleg: ${n}` : n;
         return selectedPhoto ? `Foto: ${selectedPhoto.name}` : "";
       }
       if (currentMode === "doc") {
@@ -1449,173 +1427,156 @@
       return "";
     }
 
-    function calculateStrictDanger(inputText, history = []) {
+    function detectSituationType(text) {
+      const t = String(text || "").toLowerCase();
+
+      if (/\b(hulpdiensten|meldpunten|noodnummer|spoed|melden|politie|card stop|fraudehelpdesk|helplines|emergency)\b/i.test(t) && !/\b(link|url|facebook|ai|stem)\b/i.test(t)) {
+        return "helplines_and_reporting";
+      }
+
+      const hasDebtOrOwe =
+        /\b(moet me nog|schuldig|schuld|nog terugkrijgen|niet terugbetaald|staat nog open|nog niet betaald|owed|owes me|still owes)\b/i.test(t);
+
+      const asksMoneyOrLoan =
+        /\b(euro|eur|€|\$|geld|lenen|uitlenen|voorschieten|terugbetalen|terugkrijgen|morgen terug|betaalverzoek|tikkie|borrow|loan|money)\b/i.test(t);
+
+      if (hasDebtOrOwe && asksMoneyOrLoan) {
+        return "personal_loan_with_existing_debt";
+      }
+
+      if (asksMoneyOrLoan && /\b(morgen|vandaag|snel|dringend|zo meteen|belooft|terug)\b/i.test(t) && !/\b(link|url|sms|whatsapp|bank|account geblokkeerd|pincode|wachtwoord)\b/i.test(t)) {
+        return "personal_loan_quick_repay";
+      }
+
+      if (/\b(ai|deepfake|stem|nepfoto|video-oproep|voice clone)\b/i.test(t)) {
+        return "ai_or_voice";
+      }
+
+      if (/\b(link|url|facebook|fb|phishing|inloggen|login|wachtwoord|pincode|otp|code|pakket|douane|boete|account geblokkeerd)\b/i.test(t)) {
+        return "link_or_phishing";
+      }
+
+      return "general_question";
+    }
+
+    function calculateSmartDanger(situationType, inputText, history = []) {
       const combined = `${history.map(m => m.text).join(" ")} ${inputText}`.toLowerCase();
 
-      const highRiskPatterns = [
-        "vreemde link", "onbekende link", "verdachte link", "link", "url",
-        "facebook", "fb", "whatsapp", "sms", "phishing", "oplichting", "scam",
-        "betaalverzoek", "tikkie", "betalen", "geld", "crypto", "cryptocurrency",
-        "wachtwoord", "inloggen", "login", "pincode", "otp", "code", "bank",
-        "pakket", "douane", "boete", "account geblokkeerd", "meteen", "spoed",
-        "ai", "deepfake", "stem", "nepfoto", "video-oproep", "familie", "vriend"
-      ];
-
-      let score = 20;
-
-      for (const word of highRiskPatterns) {
-        if (combined.includes(word)) {
-          score += 14;
-        }
+      if (situationType === "personal_loan_with_existing_debt") return 76;
+      if (situationType === "personal_loan_quick_repay") return 58;
+      if (situationType === "ai_or_voice") return 86;
+      if (situationType === "link_or_phishing") {
+        return /\b(wachtwoord|pincode|otp|code|bank|betaalverzoek|phishing|oplichting)\b/i.test(combined) ? 88 : 75;
       }
-
-      if (
-        combined.includes("mag ik") ||
-        combined.includes("kan ik") ||
-        combined.includes("vertrouwen") ||
-        combined.includes("openen") ||
-        combined.includes("klikken")
-      ) {
-        score = Math.max(score, 72);
-      }
-
-      if (
-        combined.includes("phishing") ||
-        combined.includes("oplichting") ||
-        combined.includes("wachtwoord") ||
-        combined.includes("betaalverzoek") ||
-        combined.includes("ai") ||
-        combined.includes("stem")
-      ) {
-        score = Math.max(score, 85);
-      }
-
-      return Math.min(98, Math.max(5, score));
+      if (situationType === "helplines_and_reporting") return 20;
+      return 30;
     }
 
     function getDangerLabel(percent, lang = "nl") {
-      if (percent >= 70) return lang === "en" ? "High risk" : "Hoog gevaar";
-      if (percent >= 40) return lang === "en" ? "Elevated risk" : "Verhoogd gevaar";
-      return lang === "en" ? "Low risk (stay cautious)" : "Laag gevaar (blijf alert)";
+      if (percent >= 70) return lang === "en" ? "High risk" : "Hoog risico";
+      if (percent >= 40) return lang === "en" ? "Elevated risk" : "Verhoogd risico";
+      return lang === "en" ? "Low risk (stay cautious)" : "Laag risico (blijf alert)";
     }
 
-    function buildProtectiveReply(userMessage, dangerPercent, lang = "nl") {
+    function buildSmartReply(userMessage, lang = "nl") {
       const lower = userMessage.toLowerCase();
-      const displayName = getDisplayUserName();
-      const prevSummary = lastRiskContext?.summary || "de situatie die u net beschreef";
+      const detectedType = detectSituationType(userMessage);
+      const situationType =
+        detectedType === "general_question" &&
+        lastTopicContext?.type &&
+        /\b(wat als|waarom|hoe zeg ik|hoe reageer ik|en als|dan)\b/i.test(lower)
+          ? lastTopicContext.type
+          : detectedType;
 
-      const asksWhy =
-        lower.includes("waarom") ||
-        lower.includes("hoezo") ||
-        lower.includes("welke signalen") ||
-        lower.includes("why");
+      const dangerPercent = calculateSmartDanger(situationType, userMessage, trustChatHistory);
 
-      const asksAfterAction =
-        lower.includes("gereageerd") ||
-        lower.includes("geklikt") ||
-        lower.includes("betaald") ||
-        lower.includes("ingevuld") ||
-        lower.includes("gedeeld") ||
-        lower.includes("wat als") ||
-        lower.includes("already clicked") ||
-        lower.includes("already paid");
-
-      const asksAiOrVoice =
-        lower.includes("ai") ||
-        lower.includes("deepfake") ||
-        lower.includes("stem") ||
-        lower.includes("nepfoto") ||
-        lower.includes("video-oproep");
-
-      const asksWhereToGo =
-        lower.includes("waar") ||
-        lower.includes("hulp") ||
-        lower.includes("melding") ||
-        lower.includes("bank") ||
-        lower.includes("politie");
-
-      if (asksAfterAction) {
+      if (situationType === "personal_loan_with_existing_debt") {
         return {
-          dangerPercent: Math.max(dangerPercent, 75),
-          dangerLabel: getDangerLabel(Math.max(dangerPercent, 75), lang),
-          verdict: `${displayName}, pak dit nu stap voor stap aan om schade te beperken.`,
-          explanation: `Als u bij "${prevSummary}" al hebt geklikt, geantwoord of iets hebt ingevuld, hoeft er niets in paniek te gebeuren — maar we moeten wel meteen het juiste doen.`,
-          steps: [
-            "Hebt u een wachtwoord of inlogcode ingevuld? Wijzig dat wachtwoord meteen via de officiële site of app (niet via een link uit het bericht) en zet tweestapsverificatie (2FA) aan.",
-            "Hebt u betaald, een betaalverzoek geopend of bank-/kaartgegevens gedeeld? Bel direct uw bank of Hulplijnen rechtsboven om uw kaart of rekening te laten controleren/blokkeren.",
-            "Hebt u geantwoord of een beveiligingscode/AI-stem/nepbericht vertrouwd? Deel geen verdere gegevens meer, bewaar screenshots en meld het via Hulplijnen rechtsboven."
-          ]
-        };
-      }
-
-      if (asksWhy) {
-        return {
-          dangerPercent: Math.max(dangerPercent, 70),
-          dangerLabel: getDangerLabel(Math.max(dangerPercent, 70), lang),
-          verdict: `Hierom is dit specifiek riskant, ${displayName}.`,
-          explanation: `Bij situaties zoals "${prevSummary}" ligt het gevaar erin dat oplichters, neplinks of AI-trucs inspelen op vertrouwen, nieuwsgierigheid of haast. U ziet aan de buitenkant vaak niet meteen waar een link naartoe leidt of wie er echt achter een bericht, profiel of stem zit.`,
-          steps: [
-            "Onbekende links (zeker via sociale media of berichten) kunnen leiden naar nep-inlogpagina's of schadelijke sites die gegevens of accounts stelen.",
-            "Dringende verzoeken, betaallinks of onverwachte vragen om geld/codes zijn bedoeld om u te laten haasten zodat u minder goed oplet.",
-            "Met AI kunnen berichten, foto's of stemmen overtuigend echt lijken terwijl de afzender niet is wie hij zegt te zijn."
-          ]
-        };
-      }
-
-      if (asksAiOrVoice) {
-        return {
-          dangerPercent: Math.max(dangerPercent, 85),
-          dangerLabel: getDangerLabel(Math.max(dangerPercent, 85), lang),
-          verdict: `Extra alert bij AI, stemmen of beelden, ${displayName}.`,
-          explanation:
-            "AI kan een bekende stem, foto of bericht heel overtuigend nabootsen, zeker als er haast of een geld-/codeverzoek bij komt kijken. Controleer de persoon altijd via een eigen, aparte lijn.",
-          steps: [
-            "Hang op of stop het gesprek als iemand met haast om geld, een overboeking, een code of stiekeme actie vraagt.",
-            "Bel de persoon zelf terug via een nummer dat u al kent (niet via een nieuw nummer of link uit het bericht).",
-            "Gebruik rechtsboven 'Hulplijnen' voor fraudemeldingen of directe ondersteuning als u twijfelt."
-          ]
-        };
-      }
-
-      if (asksWhereToGo) {
-        return {
-          dangerPercent: Math.max(dangerPercent, 70),
-          dangerLabel: getDangerLabel(Math.max(dangerPercent, 70), lang),
-          verdict: `Zo kiest u nu de juiste weg, ${displayName}.`,
-          explanation:
-            "Welke stap het meest logisch is hangt af van wat er is gebeurd. Hieronder ziet u waar u het beste terechtkunt zonder risico te lopen.",
-          steps: [
-            "Geld, kaart of betaalverzoek geraakt? Neem direct contact op met uw bank en open 'Hulplijnen' rechtsboven voor fraude- en kaartblokkering.",
-            "Wachtwoord of account gedeeld? Verander uw wachtwoord via een zelf opgezochte officiële site en activeer tweestapsverificatie.",
-            "Wilt u rustige stappen nalezen? Tik op het tabblad 'Rustige hulpstappen' bovenaan de app."
-          ]
-        };
-      }
-
-      if (dangerPercent >= 70) {
-        return {
+          type: situationType,
           dangerPercent,
           dangerLabel: getDangerLabel(dangerPercent, lang),
-          verdict: `Niet zomaar vertrouwen of openen, ${displayName}.`,
+          verdict: "Ik zou nu geen nieuw geld uitlenen zolang deze persoon nog een schuld bij je heeft openstaan.",
           explanation:
-            "Wat u beschrijft vertoont kenmerken die bij oplichting, phishing, neplinks of AI-manipulatie voorkomen. Zeker bij onbekende links, verzoeken om snel te handelen, inloggen, geld of vreemde stemmen/beelden geven we geen groen licht.",
+            "Als iemand je al geld verschuldigd is en nu vraagt om nog een bedrag met de belofte dat het morgen terugkomt, is de kans groot dat die belofte opnieuw niet wordt waargemaakt.",
           steps: [
-            "Klik niet op de link en ga niet in op het verzoek zolang de herkomst niet 100% zeker is.",
-            "Ga bij twijfel via een zelf gekozen, officiële app of website — niet via een toegestuurde link.",
-            "Reageer hieronder in de chat of kies een snelle knop om verder te kijken."
+            "Geef rustig aan dat je eerst het openstaande bedrag wilt zien geregeld voordat je opnieuw geld geeft of uitleent.",
+            "Wil je toch iets doen, spreek dan duidelijk af wat er al openstaat en leen alleen een bedrag dat je desnoods kunt missen.",
+            "Laat je niet onder druk zetten door haast of een snelle 'morgen'-belofte."
           ]
         };
       }
 
+      if (situationType === "personal_loan_quick_repay") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Kijk nuchter naar een 'morgen terug'-belofte bij geld uitlenen.",
+          explanation:
+            "Bij geld uitlenen in de privésfeer loopt een snelle terugbetaling regelmatig vertraging op. Het is verstandig om alleen iets uit te lenen dat je kunt missen en duidelijke afspraken te maken.",
+          steps: [
+            "Bedenk of het voor jou goed voelt als het morgen toch niet terugkomt.",
+            "Spreek vooraf duidelijk af wanneer en hoe er wordt terugbetaald, zonder je te laten haasten."
+          ]
+        };
+      }
+
+      if (situationType === "ai_or_voice") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Wees extra alert bij onbekende stemmen, AI-berichten of beelden.",
+          explanation:
+            "Stemmen, berichten en beelden kunnen nagemaakt zijn — zeker als er haast bij zit of om geld of een code wordt gevraagd.",
+          steps: [
+            "Ga niet in op verzoeken om geld, een code of snelle actie alleen op basis van een stem of bericht.",
+            "Controleer de persoon via een eigen, vertrouwd nummer of kanaal dat je al kent."
+          ]
+        };
+      }
+
+      if (situationType === "link_or_phishing") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Open de link niet en vul geen gegevens in zolang de bron niet zeker is.",
+          explanation:
+            "Onverwachte links of berichten over betalingen, pakketten of geblokkeerde accounts worden vaak gebruikt om gegevens of accounts te stelen.",
+          steps: [
+            "Ga bij twijfel via een zelf gekozen, officiële site of app in plaats van via de link.",
+            "Deel nooit wachtwoorden, pincodes, bankgegevens of beveiligingscodes."
+          ]
+        };
+      }
+
+      if (situationType === "helplines_and_reporting") {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Gebruik rechtsboven 'Hulplijnen' voor nummers en meldpunten in jouw land.",
+          explanation:
+            "Bij spoed, fraude, kaartblokkering of behoefte aan een luisterend oor vind je via 'Hulplijnen' rechtsboven de passende nummers en websites voor jouw gekozen land.",
+          steps: [
+            "Open rechtsboven 'Hulplijnen' voor spoednummers, crisis-/luisterhulp en fraudemeldingen/kaartblokkering.",
+            "Bij direct gevaar: bel meteen het noodnummer van jouw land."
+          ]
+        };
+      }
+
+      const shortTopic = userMessage.length > 95 ? `${userMessage.slice(0, 95)}...` : userMessage;
       return {
+        type: "general_question",
         dangerPercent,
         dangerLabel: getDangerLabel(dangerPercent, lang),
-        verdict: `Blijf scherp en kijk rustig verder, ${displayName}.`,
+        verdict: "Laten we dit gericht bekijken.",
         explanation:
-          "Op basis van uw uitleg is er geen direct bewijs van een aanval, maar bij digitale berichten, links en AI-inhoud blijft voorzichtigheid altijd de veiligste keuze.",
+          `Je bericht gaat over: "${shortTopic}". Vertel gerust wat er precies speelt of wat je wilt afwegen, dan denk ik gericht met je mee.`,
         steps: [
-          "Deel nooit wachtwoorden, pincodes, beveiligingscodes of gevoelige gegevens op basis van een verzoek.",
-          "Vertel gerust nog meer in de chat over wat u ziet, hoort of merkt als iets niet klopt."
+          "Let op of er haast, druk of een onduidelijke afspraak bij komt kijken.",
+          "Vul geen gevoelige gegevens (zoals wachtwoorden, pincodes of bankinfo) in."
         ]
       };
     }
@@ -1631,18 +1592,6 @@
         return;
       }
 
-      if (customQuestion === null && !hasUserRepliedInChat && !currentUserName) {
-        const pickedName = extractPreferredNameFromReply(message);
-        if (pickedName) {
-          currentUserName = pickedName;
-          userNameInput.value = pickedName;
-          applyTranslations();
-        }
-      }
-
-      hasUserRepliedInChat = true;
-      const displayName = getDisplayUserName();
-
       const btn = document.getElementById("checkBtn");
       isChecking = true;
       btn.disabled = true;
@@ -1650,7 +1599,7 @@
 
       renderChatBubble(
         "user",
-        `<div class="chat-role">${escapeHtml(displayName)}</div><div class="chat-text">${escapeHtml(message)}</div>`
+        `<div class="chat-meta"><span>Jij</span><span class="chat-time">${escapeHtml(getNowTimeString())}</span></div><p class="chat-text" style="margin-bottom:0;">${escapeHtml(message)}</p>`
       );
 
       if (customQuestion === null && currentMode === "text" && inputEl) {
@@ -1658,17 +1607,10 @@
       }
 
       trustChatHistory.push({ role: "user", text: message });
+      typingIndicator.classList.remove("hidden");
+      document.getElementById("chatThread").scrollTop = document.getElementById("chatThread").scrollHeight;
 
-      const dangerPercent = calculateStrictDanger(message, trustChatHistory);
-
-      let reply = buildProtectiveReply(message, dangerPercent, currentLang);
-
-      const lowerMsg = message.toLowerCase();
-      const isFollowUpPrompt =
-        lowerMsg.includes("waarom") ||
-        lowerMsg.includes("gereageerd") ||
-        lowerMsg.includes("geklikt") ||
-        lowerMsg.includes("wat als");
+      let reply = buildSmartReply(message, currentLang);
 
       try {
         const res = await fetch("/api/check", {
@@ -1678,59 +1620,70 @@
             text: message.slice(0, 2000),
             message: message.slice(0, 2000),
             history: trustChatHistory.slice(-8),
-            userName: displayName,
+            topicType: reply.type,
+            creatorName: "Bjorn",
             storeData: false,
             mode: currentMode,
             language: currentLang,
             lang: currentLang,
-            country: currentCountry,
-            minDangerPercent: dangerPercent
+            country: currentCountry
           })
         });
 
-        if (res.ok && !isFollowUpPrompt) {
+        if (res.ok) {
           const data = await res.json();
-          const finalPercent = Math.max(dangerPercent, Number(data.dangerPercent || 0));
-          reply = {
-            dangerPercent: Math.min(98, finalPercent),
-            dangerLabel: getDangerLabel(Math.min(98, finalPercent), currentLang),
-            verdict: data.verdict || data.title || reply.verdict,
-            explanation: data.explanation || data.summary || reply.explanation,
-            steps: Array.isArray(data.steps) && data.steps.length
-              ? data.steps
-              : (Array.isArray(data.actions) && data.actions.length ? data.actions : reply.steps)
-          };
+          const backendType = data.topicType || data.type;
+          const matchesOurType = !backendType || backendType === reply.type;
+          if (matchesOurType && (data.verdict || data.explanation || data.steps)) {
+            const pct = Math.min(98, Math.max(5, Number(data.dangerPercent ?? reply.dangerPercent)));
+            reply = {
+              type: reply.type,
+              dangerPercent: pct,
+              dangerLabel: getDangerLabel(pct, currentLang),
+              verdict: data.verdict || reply.verdict,
+              explanation: data.explanation || reply.explanation,
+              steps: Array.isArray(data.steps) && data.steps.length ? data.steps : reply.steps
+            };
+          }
         }
       } catch (_) {}
 
-      if (!lastRiskContext || !isFollowUpPrompt) {
-        lastRiskContext = {
-          summary: message.slice(0, 140),
-          dangerPercent: reply.dangerPercent
-        };
-      }
+      lastTopicContext = {
+        type: reply.type,
+        summary: message.slice(0, 140),
+        dangerPercent: reply.dangerPercent
+      };
 
       trustChatHistory.push({
         role: "assistant",
-        text: `${reply.dangerPercent}% gevaar - ${reply.verdict} ${reply.explanation}`
+        text: `${reply.dangerPercent}% — ${reply.verdict} ${reply.explanation}`
       });
 
       const stepsHtml = reply.steps
         .map(step => `<li>${escapeHtml(step)}</li>`)
         .join("");
 
+      const followupButtons = reply.type === "personal_loan_with_existing_debt" || reply.type === "personal_loan_quick_repay"
+        ? `
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Hoe kan ik rustig nee zeggen of eerst om mijn openstaande geld vragen?')">Hoe zeg ik dit rustig?</button>
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat als ik het bedrag toch wil geven of al heb overgemaakt?')">Wat als ik toch geef / betaalde?</button>
+          `
+        : `
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Waarom is dit precies riskant of opvallend?')">Waarom valt dit op?</button>
+            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat moet ik doen als ik hier al op heb gereageerd of geklikt?')">Wat als ik al heb gereageerd?</button>
+          `;
+
+      typingIndicator.classList.add("hidden");
+
       renderChatBubble(
         "ai",
         `
-          <div class="chat-role">Trust This? · <strong>${reply.dangerPercent}% gevaar</strong> (${escapeHtml(reply.dangerLabel)})</div>
+          <div class="chat-meta"><span>Trust This? · <strong>${reply.dangerPercent}%</strong> (${escapeHtml(reply.dangerLabel)})</span><span class="chat-time">${escapeHtml(getNowTimeString())}</span></div>
           <div class="chat-verdict"><strong>${escapeHtml(reply.verdict)}</strong></div>
           <p class="chat-text">${escapeHtml(reply.explanation)}</p>
           <ul class="chat-steps">${stepsHtml}</ul>
           <div class="chat-followup-actions">
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Waarom is dit precies riskant?')">Waarom is dit riskant?</button>
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Wat moet ik doen als ik hier al op heb gereageerd of geklikt?')">Wat als ik al heb gereageerd?</button>
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Kan dit met AI of een nepstem te maken hebben?')">AI / nepstem check</button>
-            <button type="button" class="followup-btn" onclick="handleTrustChatSubmit('Waar kan ik dit melden of hulp krijgen?')">Waar melden / hulp?</button>
+            ${followupButtons}
           </div>
         `
       );
