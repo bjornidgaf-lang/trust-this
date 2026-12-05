@@ -812,7 +812,7 @@
         docNone: "Nog geen document gekozen.",
         docSelected: (name, kb) => `Document: ${name} (${kb} KB)`,
         docPlaceholder: "Documenttekst verschijnt hier...",
-        docAttachedFallback: (name) => `"${name}" toegevoegd. Plak belangrijke regels hieronder indien nodig.`,
+        docAttachedFallback: (name) => `"${name}" toegevoegd. Plak belangrijke regels hieronder indien nodig.",
         voiceStart: "Start inspreken",
         voiceStop: "Stop inspreken",
         voiceReady: "Tik om in te spreken, of typ/plak de tekst hieronder.",
@@ -1027,6 +1027,96 @@
       }
     };
 
+    const LANG_PROFILES = {
+      en: { speechLang: "en-US" },
+      nl: { speechLang: "nl-BE" },
+      fr: { speechLang: "fr-FR" },
+      de: { speechLang: "de-DE" },
+      es: {
+        speechLang: "es-ES",
+        mainSubtitle: "Revisa con calma mensajes, enlaces, solicitudes y posible IA.",
+        topHelpBtn: "Ayuda ▾",
+        gateTitle: "Elige tu país y tu idioma",
+        gateCopy: "Selecciona primero tu país y tu idioma para abrir la app en tu idioma.",
+        countryLabel: "País",
+        langLabel: "Idioma",
+        enterAppBtn: "Entrar en la app →",
+        changeLocaleBtn: "Cambiar país / idioma",
+        tabCheck: "Revisar mensaje",
+        tabHelp: "Pasos de ayuda",
+        shareLabel: "¿Cómo quieres compartirlo?",
+        modeText: "Texto",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voz",
+        checkBtn: "Revisar ahora",
+        checkingBtn: "Revisando con calma...",
+        speakBtn: "Escuchar con voz amable",
+        stopSpeakBtn: "Detener voz"
+      },
+      it: {
+        speechLang: "it-IT",
+        mainSubtitle: "Controlla con calma messaggi, link, richieste e possibile IA.",
+        topHelpBtn: "Aiuto ▾",
+        gateTitle: "Scegli prima Paese e lingua",
+        gateCopy: "Seleziona prima Paese e lingua per aprire l'app nella tua lingua.",
+        countryLabel: "Paese",
+        langLabel: "Lingua",
+        enterAppBtn: "Apri l'app →",
+        changeLocaleBtn: "Cambia Paese / lingua",
+        tabCheck: "Controlla messaggio",
+        tabHelp: "Passi di aiuto",
+        shareLabel: "Come vuoi condividerlo?",
+        modeText: "Testo",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voce",
+        checkBtn: "Controlla ora",
+        checkingBtn: "Controllo in corso...",
+        speakBtn: "Ascolta con voce amichevole",
+        stopSpeakBtn: "Ferma voce"
+      },
+      pt: {
+        speechLang: "pt-PT",
+        mainSubtitle: "Verifique com calma mensagens, links, pedidos e possível IA.",
+        topHelpBtn: "Ajuda ▾",
+        gateTitle: "Escolha primeiro o país e o idioma",
+        gateCopy: "Selecione primeiro o país e o idioma para abrir a app no seu idioma.",
+        countryLabel: "País",
+        langLabel: "Idioma",
+        enterAppBtn: "Entrar na app →",
+        changeLocaleBtn: "Mudar país / idioma",
+        tabCheck: "Verificar mensagem",
+        tabHelp: "Passos de ajuda",
+        shareLabel: "Como quer partilhar?",
+        modeText: "Texto",
+        modePhoto: "Foto",
+        modeDoc: "Documento",
+        modeVoice: "Voz",
+        checkBtn: "Verificar agora",
+        checkingBtn: "A verificar com calma...",
+        speakBtn: "Ouvir com voz amigável",
+        stopSpeakBtn: "Parar voz"
+      },
+      sv: { speechLang: "sv-SE", tabCheck: "Kontrollera meddelande", modeText: "Text", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Röst", checkBtn: "Kontrollera nu" },
+      nb: { speechLang: "nb-NO", tabCheck: "Sjekk melding", modeText: "Tekst", modePhoto: "Bilde", modeDoc: "Dokument", modeVoice: "Stemme", checkBtn: "Sjekk nå" },
+      da: { speechLang: "da-DK", tabCheck: "Tjek besked", modeText: "Tekst", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Stemme", checkBtn: "Tjek nu" },
+      fi: { speechLang: "fi-FI", tabCheck: "Tarkista viesti", modeText: "Teksti", modePhoto: "Kuva", modeDoc: "Asiakirja", modeVoice: "Ääni", checkBtn: "Tarkista nyt" },
+      pl: { speechLang: "pl-PL", tabCheck: "Sprawdź wiadomość", modeText: "Tekst", modePhoto: "Zdjęcie", modeDoc: "Dokument", modeVoice: "Głos", checkBtn: "Sprawdź teraz" },
+      uk: { speechLang: "uk-UA", tabCheck: "Перевірити повідомлення", modeText: "Текст", modePhoto: "Фото", modeDoc: "Документ", modeVoice: "Голос", checkBtn: "Перевірити зараз" },
+      tr: { speechLang: "tr-TR", tabCheck: "Mesajı kontrol et", modeText: "Metin", modePhoto: "Fotoğraf", modeDoc: "Belge", modeVoice: "Ses", checkBtn: "Şimdi kontrol et" },
+      ar: { speechLang: "ar-SA", tabCheck: "فحص الرسالة", modeText: "نص", modePhoto: "صورة", modeDoc: "مستند", modeVoice: "صوت", checkBtn: "افحص الآن" },
+      he: { speechLang: "he-IL", tabCheck: "בדיקת הודעה", modeText: "טקסט", modePhoto: "תמונה", modeDoc: "מסמך", modeVoice: "קול", checkBtn: "בדוק עכשיו" },
+      hi: { speechLang: "hi-IN", tabCheck: "संदेश जांचें", modeText: "टेक्स्ट", modePhoto: "फ़ोटो", modeDoc: "दस्तावेज़", modeVoice: "आवाज़", checkBtn: "अभी जांचें" },
+      zh: { speechLang: "zh-CN", tabCheck: "检查消息", modeText: "文本", modePhoto: "图片", modeDoc: "文档", modeVoice: "语音", checkBtn: "立即检查" },
+      ja: { speechLang: "ja-JP", tabCheck: "メッセージを確認", modeText: "テキスト", modePhoto: "写真", modeDoc: "書類", modeVoice: "音声", checkBtn: "今すぐ確認" },
+      ko: { speechLang: "ko-KR", tabCheck: "메시지 확인", modeText: "텍스트", modePhoto: "사진", modeDoc: "문서", modeVoice: "음성", checkBtn: "지금 확인" },
+      id: { speechLang: "id-ID", tabCheck: "Periksa pesan", modeText: "Teks", modePhoto: "Foto", modeDoc: "Dokumen", modeVoice: "Suara", checkBtn: "Periksa sekarang" },
+      th: { speechLang: "th-TH", tabCheck: "ตรวจสอบข้อความ", modeText: "ข้อความ", modePhoto: "รูปภาพ", modeDoc: "เอกสาร", modeVoice: "เสียง", checkBtn: "ตรวจสอบเลย" },
+      vi: { speechLang: "vi-VN", tabCheck: "Kiểm tra tin nhắn", modeText: "Văn bản", modePhoto: "Ảnh", modeDoc: "Tài liệu", modeVoice: "Giọng nói", checkBtn: "Kiểm tra ngay" },
+      tl: { speechLang: "fil-PH", tabCheck: "Suriin ang mensahe", modeText: "Teksto", modePhoto: "Larawan", modeDoc: "Dokumento", modeVoice: "Boses", checkBtn: "Suriin ngayon" }
+    };
+
     const LANG_LABELS = {
       en: "English", nl: "Nederlands", fr: "Français", de: "Deutsch", es: "Español",
       it: "Italiano", pt: "Português", sv: "Svenska", nb: "Norsk", da: "Dansk",
@@ -1038,11 +1128,14 @@
     function getCopy(lang) {
       if (FULL_COPY[lang]) return FULL_COPY[lang];
       const base = FULL_COPY.en;
+      const profile = LANG_PROFILES[lang] || {};
       const label = LANG_LABELS[lang] || lang.toUpperCase();
       return {
         ...base,
+        ...profile,
         htmlLang: lang,
-        mainSubtitle: `${base.mainSubtitle} (${label})`,
+        speechLang: profile.speechLang || lang,
+        mainSubtitle: profile.mainSubtitle || `${base.mainSubtitle} (${label})`,
         activeSelection: (c, l) => `Country: ${c} · Language: ${LANG_LABELS[l] || l}`
       };
     }
@@ -1302,6 +1395,33 @@
       document.getElementById("speechFeedback").textContent = msg || "";
     }
 
+    function pickVoiceForLang(langCode, speechLang) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const targetFull = (speechLang || "").toLowerCase();
+      const targetShort = (langCode || targetFull.split("-")[0] || "").toLowerCase();
+
+      let match = voices.find(v => (v.lang || "").toLowerCase() === targetFull);
+      if (match) return match;
+
+      if (targetShort === "nl") {
+        match =
+          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl-be")) ||
+          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl-nl")) ||
+          voices.find(v => (v.lang || "").toLowerCase().startsWith("nl"));
+        if (match) return match;
+      }
+
+      if (targetShort) {
+        match = voices.find(v => (v.lang || "").toLowerCase().startsWith(targetShort));
+        if (match) return match;
+      }
+
+      return null;
+    }
+
     function speakText(text) {
       const copy = getCopy(currentLang);
       if (!("speechSynthesis" in window) || !text) {
@@ -1311,7 +1431,13 @@
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = copy.speechLang;
+        const chosenVoice = pickVoiceForLang(currentLang, copy.speechLang);
+        if (chosenVoice) {
+          u.voice = chosenVoice;
+          u.lang = chosenVoice.lang;
+        } else {
+          u.lang = copy.speechLang || currentLang;
+        }
         u.rate = 0.96;
         u.onstart = () => setSpeechFeedback(copy.speechStarted);
         u.onend = () => setSpeechFeedback("");
@@ -1320,6 +1446,12 @@
       } catch (_) {
         setSpeechFeedback(copy.speechFailed);
       }
+    }
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        window.speechSynthesis.getVoices();
+      });
     }
 
     document.getElementById("speakBtn").addEventListener("click", () => speakText(lastSpokenText));
