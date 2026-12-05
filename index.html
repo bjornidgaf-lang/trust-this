@@ -215,6 +215,47 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
+    .safety-banner {
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .safety-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fecdd3;
+      margin: 0 0 6px;
+    }
+
+    .safety-banner-copy {
+      font-size: 0.88rem;
+      color: #f8fafc;
+      margin: 0 0 10px;
+      line-height: 1.42;
+    }
+
+    .safety-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .location-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 12, 24, 0.78);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
     .welcome-title {
       font-size: 1.15rem;
       margin: 0 0 6px;
@@ -623,6 +664,19 @@
 
     <div id="viewCheck">
       <div class="card">
+        <div id="safetyDangerBanner" class="safety-banner hidden" role="alert">
+          <div class="safety-banner-title" id="safetyBannerTitle">Directe hulp &amp; veiligheid</div>
+          <p class="safety-banner-copy" id="safetyBannerCopy">
+            Deze app kan hulpdiensten niet automatisch bellen of sturen. Als jij of iemand anders nu in gevaar is, bel meteen het noodnummer of kies hieronder een directe optie.
+          </p>
+          <div class="safety-actions" id="safetyBannerActions">
+            <a id="safetyCallBtn" class="pill-call" href="tel:112">Bel noodnummer</a>
+            <button type="button" class="mini-btn" id="safetyOpenMenuBtn">Open hulplijnen</button>
+            <button type="button" class="mini-btn" id="shareLocationBtn">Deel mijn locatie (vrijwillig)</button>
+          </div>
+          <div id="locationResultBox" class="location-box hidden"></div>
+        </div>
+
         <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
         <div class="input-modes" role="tablist">
           <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst</button>
@@ -745,6 +799,16 @@
         tabHelp: "Rustige hulpstappen",
         mainTitle: "Trust This?",
         mainSubtitle: "Even rustig ademen en checken — op berichten, links, situaties en mogelijke AI.",
+        safetyBannerTitle: "Directe hulp & veiligheid",
+        safetyBannerCopy: "Deze app kan hulpdiensten niet automatisch bellen of sturen. Als jij of iemand anders nu in gevaar is, bel meteen het noodnummer of gebruik de knoppen hieronder.",
+        safetyOpenMenuBtn: "Open hulplijnen",
+        shareLocationBtn: "Deel mijn locatie (vrijwillig)",
+        locationFetching: "Locatie ophalen (alleen met jouw toestemming)...",
+        locationUnsupported: "Locatie wordt in deze browser niet ondersteund.",
+        locationDenied: "Locatie niet gedeeld of geweigerd. Je kunt rechtsboven Hulplijnen openen om direct te bellen.",
+        locationCopyBtn: "Kopieer locatie & link",
+        locationCopied: "Gekopieerd! Je kunt dit plakken naar een vertrouwenspersoon.",
+        locationText: (lat, lon, acc, url) => `Mijn huidige locatie (ongeveer ${acc} m): ${lat}, ${lon}\nKaartlink: ${url}`,
         shareLabel: "Hoe wil je het delen?",
         modeText: "Tekst",
         modePhoto: "Foto",
@@ -824,6 +888,16 @@
         tabHelp: "Calm Help Steps",
         mainTitle: "Trust This?",
         mainSubtitle: "Take a calm breath and check — messages, links, situations, and possible AI.",
+        safetyBannerTitle: "Immediate Help & Safety",
+        safetyBannerCopy: "This app cannot automatically call or dispatch emergency services. If you or someone else is in danger right now, call your emergency number immediately or use the options below.",
+        safetyOpenMenuBtn: "Open helplines",
+        shareLocationBtn: "Share my location (voluntary)",
+        locationFetching: "Getting location (only with your permission)...",
+        locationUnsupported: "Location is not supported in this browser.",
+        locationDenied: "Location not shared or denied. Open Helplines top-right to call directly.",
+        locationCopyBtn: "Copy location & link",
+        locationCopied: "Copied! You can paste this to someone you trust.",
+        locationText: (lat, lon, acc, url) => `My current location (~${acc} m): ${lat}, ${lon}\nMap link: ${url}`,
         shareLabel: "How do you want to share it?",
         modeText: "Text",
         modePhoto: "Photo",
@@ -903,6 +977,16 @@
         tabHelp: "Étapes d'aide",
         mainTitle: "Trust This ?",
         mainSubtitle: "Soufflez calmement et vérifiez — messages, liens, situations et piste IA.",
+        safetyBannerTitle: "Aide directe & sécurité",
+        safetyBannerCopy: "Cette app ne peut pas appeler ni envoyer automatiquement les secours. En cas de danger immédiat, appelez le numéro d'urgence ou utilisez les boutons ci-dessous.",
+        safetyOpenMenuBtn: "Ouvrir lignes d'aide",
+        shareLocationBtn: "Partager ma position (volontaire)",
+        locationFetching: "Récupération de la position (avec votre accord)...",
+        locationUnsupported: "La géolocalisation n'est pas prise en charge ici.",
+        locationDenied: "Position non partagée ou refusée. Ouvrez Lignes d'aide en haut à droite.",
+        locationCopyBtn: "Copier position & lien",
+        locationCopied: "Copié ! Vous pouvez coller cela à un proche de confiance.",
+        locationText: (lat, lon, acc, url) => `Ma position actuelle (~${acc} m) : ${lat}, ${lon}\nLien carte : ${url}`,
         shareLabel: "Comment souhaitez-vous partager ?",
         modeText: "Texte",
         modePhoto: "Photo",
@@ -982,6 +1066,16 @@
         tabHelp: "Ruhige Hilfeschritte",
         mainTitle: "Trust This?",
         mainSubtitle: "Kurz durchatmen und prüfen — Nachrichten, Links, Lagen und mögliche KI.",
+        safetyBannerTitle: "Direkte Hilfe & Sicherheit",
+        safetyBannerCopy: "Diese App kann Notrufe nicht automatisch auslösen. Bei akuter Gefahr sofort den Notruf wählen oder die Optionen unten nutzen.",
+        safetyOpenMenuBtn: "Hilfenummern öffnen",
+        shareLocationBtn: "Standort teilen (freiwillig)",
+        locationFetching: "Standort wird abgerufen (nur mit Erlaubnis)...",
+        locationUnsupported: "Standort wird in diesem Browser nicht unterstützt.",
+        locationDenied: "Standort nicht geteilt oder abgelehnt. Oben rechts Hilfenummern öffnen.",
+        locationCopyBtn: "Standort & Link kopieren",
+        locationCopied: "Kopiert! Du kannst das an eine Vertrauensperson senden.",
+        locationText: (lat, lon, acc, url) => `Mein Standort (~${acc} m): ${lat}, ${lon}\nKartenlink: ${url}`,
         shareLabel: "Wie möchtest du teilen?",
         modeText: "Text",
         modePhoto: "Foto",
@@ -1061,6 +1155,16 @@
         tabHelp: "Pasos de ayuda",
         mainTitle: "Trust This?",
         mainSubtitle: "Respira con calma y revisa — mensajes, enlaces, situaciones y posible IA.",
+        safetyBannerTitle: "Ayuda directa y seguridad",
+        safetyBannerCopy: "Esta app no puede llamar ni avisar automáticamente a emergencias. Si hay peligro inmediato, llama al número de emergencias o usa las opciones de abajo.",
+        safetyOpenMenuBtn: "Abrir ayuda",
+        shareLocationBtn: "Compartir ubicación (voluntario)",
+        locationFetching: "Obteniendo ubicación (con tu permiso)...",
+        locationUnsupported: "La ubicación no es compatible en este navegador.",
+        locationDenied: "Ubicación no compartida o denegada. Abre Ayuda arriba a la derecha.",
+        locationCopyBtn: "Copiar ubicación y enlace",
+        locationCopied: "¡Copiado! Puedes pegarlo a alguien de confianza.",
+        locationText: (lat, lon, acc, url) => `Mi ubicación actual (~${acc} m): ${lat}, ${lon}\nEnlace mapa: ${url}`,
         shareLabel: "¿Cómo quieres compartirlo?",
         modeText: "Texto",
         modePhoto: "Foto",
@@ -1140,6 +1244,16 @@
         tabHelp: "Passi di aiuto",
         mainTitle: "Trust This?",
         mainSubtitle: "Fai un respiro calmo e controlla — messaggi, link, situazioni e possibile IA.",
+        safetyBannerTitle: "Aiuto diretto e sicurezza",
+        safetyBannerCopy: "Questa app non può chiamare o inviare automaticamente i soccorsi. In pericolo immediato chiama il numero di emergenza o usa i pulsanti qui sotto.",
+        safetyOpenMenuBtn: "Apri aiuto",
+        shareLocationBtn: "Condividi posizione (volontario)",
+        locationFetching: "Recupero posizione (con il tuo consenso)...",
+        locationUnsupported: "Posizione non supportata in questo browser.",
+        locationDenied: "Posizione non condivisa o negata. Apri Aiuto in alto a destra.",
+        locationCopyBtn: "Copia posizione e link",
+        locationCopied: "Copiato! Puoi inviarlo a una persona di fiducia.",
+        locationText: (lat, lon, acc, url) => `La mia posizione (~${acc} m): ${lat}, ${lon}\nLink mappa: ${url}`,
         shareLabel: "Come vuoi condividerlo?",
         modeText: "Testo",
         modePhoto: "Foto",
@@ -1219,6 +1333,16 @@
         tabHelp: "Passos de ajuda",
         mainTitle: "Trust This?",
         mainSubtitle: "Respira com calma e verifica — mensagens, ligações, situações e possível IA.",
+        safetyBannerTitle: "Ajuda direta e segurança",
+        safetyBannerCopy: "Esta app não pode ligar ou acionar emergências automaticamente. Em perigo imediato, liga para o número de emergência ou usa os botões abaixo.",
+        safetyOpenMenuBtn: "Abrir ajuda",
+        shareLocationBtn: "Partilhar localização (voluntário)",
+        locationFetching: "A obter localização (com a tua permissão)...",
+        locationUnsupported: "Localização não suportada neste navegador.",
+        locationDenied: "Localização não partilhada ou recusada. Abre Ajuda em cima à direita.",
+        locationCopyBtn: "Copiar localização e link",
+        locationCopied: "Copiado! Podes colar isto a alguém de confiança.",
+        locationText: (lat, lon, acc, url) => `A minha localização (~${acc} m): ${lat}, ${lon}\nLink mapa: ${url}`,
         shareLabel: "Como queres partilhar?",
         modeText: "Texto",
         modePhoto: "Foto",
@@ -1833,6 +1957,9 @@
     const countrySelect = document.getElementById("countrySelect");
     const inputText = document.getElementById("inputText");
     const inlineAnswerSlot = document.getElementById("inlineAnswerSlot");
+    const safetyDangerBanner = document.getElementById("safetyDangerBanner");
+    const safetyCallBtn = document.getElementById("safetyCallBtn");
+    const locationResultBox = document.getElementById("locationResultBox");
 
     const browserLang = (navigator.language || "nl").toLowerCase();
     const regionPart = browserLang.includes("-") ? browserLang.split("-")[1].toUpperCase() : "";
@@ -1863,6 +1990,11 @@
     const topHelpToggle = document.getElementById("topHelpToggle");
     const topHelpMenu = document.getElementById("topHelpMenu");
 
+    function openTopHelpMenu() {
+      topHelpMenu.classList.remove("hidden");
+      topHelpToggle.setAttribute("aria-expanded", "true");
+    }
+
     topHelpToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = topHelpMenu.classList.contains("hidden");
@@ -1870,11 +2002,84 @@
       topHelpToggle.setAttribute("aria-expanded", String(willOpen));
     });
 
+    document.getElementById("safetyOpenMenuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openTopHelpMenu();
+    });
+
     document.addEventListener("click", (e) => {
       if (!topHelpMenu.contains(e.target) && !topHelpToggle.contains(e.target)) {
         topHelpMenu.classList.add("hidden");
         topHelpToggle.setAttribute("aria-expanded", "false");
       }
+    });
+
+    function getPrimaryEmergency(copy) {
+      const pack = HELPLINES_BY_COUNTRY[currentCountry] || HELPLINES_BY_COUNTRY.INT;
+      const first = (pack.emergency && pack.emergency[0]) || { tel: "112", disp: "112" };
+      return first;
+    }
+
+    function updateSafetyEmergencyButton(copy) {
+      const em = getPrimaryEmergency(copy);
+      safetyCallBtn.href = `tel:${em.tel}`;
+      safetyCallBtn.textContent = `${copy.callLabel}: ${em.disp}`;
+    }
+
+    function hasDangerSignals(text) {
+      const lower = (text || "").toLowerCase();
+      return /in gevaar|gevaar|bedreigd|bedreiging|geweld|aangevallen|ontvoerd|zelfmoord|suïcide|suicidal|don't want to be here|want to die|kill myself|in danger|help me|help mij|au secours|danger|menace|en danger|lebensgefahr|gefahr|en peligro|peligro|in pericolo|pericolo|em perigo|perigo/.test(lower);
+    }
+
+    function refreshDangerBanner(text) {
+      if (hasDangerSignals(text)) {
+        safetyDangerBanner.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("shareLocationBtn").addEventListener("click", () => {
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      locationResultBox.classList.remove("hidden");
+      if (!("geolocation" in navigator)) {
+        locationResultBox.textContent = copy.locationUnsupported;
+        return;
+      }
+      locationResultBox.textContent = copy.locationFetching;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lon = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy || 0);
+          const mapUrl = `https://maps.google.com/?q=${lat},${lon}`;
+          const formatted = copy.locationText(lat, lon, acc, mapUrl);
+
+          locationResultBox.innerHTML = "";
+          const pre = document.createElement("div");
+          pre.style.whiteSpace = "pre-line";
+          pre.style.marginBottom = "8px";
+          pre.textContent = formatted;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "mini-btn";
+          copyBtn.textContent = copy.locationCopyBtn;
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(formatted);
+              copyBtn.textContent = copy.locationCopied;
+            } catch (_) {
+              copyBtn.textContent = mapUrl;
+            }
+          });
+
+          locationResultBox.appendChild(pre);
+          locationResultBox.appendChild(copyBtn);
+        },
+        () => {
+          locationResultBox.textContent = copy.locationDenied;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     });
 
     function renderTopHelpMenu(copy) {
@@ -1908,6 +2113,12 @@
 
       topHelpToggle.textContent = copy.topHelpBtn;
       renderTopHelpMenu(copy);
+      updateSafetyEmergencyButton(copy);
+
+      document.getElementById("safetyBannerTitle").textContent = copy.safetyBannerTitle;
+      document.getElementById("safetyBannerCopy").textContent = copy.safetyBannerCopy;
+      document.getElementById("safetyOpenMenuBtn").textContent = copy.safetyOpenMenuBtn;
+      document.getElementById("shareLocationBtn").textContent = copy.shareLocationBtn;
 
       document.getElementById("welcomeTitle").textContent = copy.welcomeTitle;
       document.getElementById("welcomeCopy").textContent = copy.welcomeCopy;
@@ -1977,6 +2188,10 @@
       document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
       document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
     }
+
+    inputText.addEventListener("input", () => {
+      refreshDangerBanner(inputText.value);
+    });
 
     countrySelect.addEventListener("change", () => {
       currentCountry = countrySelect.value;
@@ -2156,6 +2371,7 @@
           transcript += event.results[i][0].transcript;
         }
         voiceText.value = transcript;
+        refreshDangerBanner(transcript);
       };
 
       recognition.onend = () => {
@@ -2164,6 +2380,7 @@
         voiceBtn.textContent = copy.voiceStart;
         voiceBtn.classList.remove("recording");
         voiceStatus.textContent = copy.voiceDone;
+        refreshDangerBanner(voiceText.value);
       };
 
       recognition.onerror = () => {
@@ -2265,6 +2482,8 @@
         alert(copy.emptyInputAlert);
         return;
       }
+
+      refreshDangerBanner(text);
 
       const btn = document.getElementById("checkBtn");
       isChecking = true;
