@@ -56,9 +56,32 @@ Rules:
     }
 
     const aiData = await response.json();
-    const rawContent = aiData.choices?.[0]?.message?.content || "{}";
-    const parsed = JSON.parse(rawContent);
-    return res.status(200).json(parsed);
+    const msg = aiData.choices?.[0]?.message || {};
+    let rawContent = typeof msg.content === "string" ? msg.content.trim() : "";
+
+    if (!rawContent && typeof msg.reasoning === "string") {
+      rawContent = msg.reasoning.trim();
+    }
+
+    const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
+    const jsonString = jsonMatch ? jsonMatch[0] : "{}";
+
+    let parsed = {};
+    try {
+      parsed = JSON.parse(jsonString);
+    } catch {
+      parsed = {};
+    }
+
+    const safeResult = {
+      level: ["green", "amber", "red"].includes(parsed.level) ? parsed.level : "amber",
+      label: parsed.label || "Check result",
+      summary: parsed.summary || rawContent.slice(0, 240) || "Analysis completed.",
+      signals: Array.isArray(parsed.signals) && parsed.signals.length ? parsed.signals.slice(0, 3) : ["Review sender and links carefully."],
+      actions: Array.isArray(parsed.actions) && parsed.actions.length ? parsed.actions.slice(0, 3) : ["Do not share sensitive codes or pay via unverified links."]
+    };
+
+    return res.status(200).json(safeResult);
   } catch (error) {
     return res.status(500).json({
       error: "Internal server error during check.",
