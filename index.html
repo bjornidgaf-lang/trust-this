@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Vrolijke lichtshow in het donker */
     .lightshow {
       position: fixed;
       inset: -25%;
@@ -83,14 +82,32 @@
     .app {
       position: relative;
       z-index: 1;
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto;
+    }
+
+    .selectors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 12, 24, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 0;
     }
 
     .tab-btn {
@@ -103,11 +120,6 @@
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .tab-btn.active {
@@ -157,13 +169,8 @@
       margin-bottom: 14px;
     }
 
-    .input-modes {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .reply-modes {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    .input-modes { grid-template-columns: repeat(4, 1fr); }
+    .reply-modes { grid-template-columns: repeat(3, 1fr); }
 
     .mode-btn, .reply-btn {
       padding: 9px 8px;
@@ -174,7 +181,6 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .mode-btn.active, .reply-btn.active {
@@ -184,9 +190,7 @@
       box-shadow: 0 0 16px rgba(45, 212, 191, 0.2);
     }
 
-    .mode-panel {
-      margin-bottom: 12px;
-    }
+    .mode-panel { margin-bottom: 12px; }
 
     textarea {
       width: 100%;
@@ -202,11 +206,9 @@
       margin-bottom: 10px;
     }
 
-    textarea::placeholder {
-      color: #8b9bb8;
-    }
+    textarea::placeholder { color: #8b9bb8; }
 
-    .upload-box {
+    .upload-box, .voice-box {
       border: 1px dashed rgba(255, 255, 255, 0.28);
       border-radius: 14px;
       padding: 14px;
@@ -242,15 +244,6 @@
       border: 1px solid var(--border);
     }
 
-    .voice-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
     .voice-btn {
       padding: 10px 16px;
       border-radius: 999px;
@@ -281,12 +274,6 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 24px rgba(45, 212, 191, 0.22);
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .primary-btn:hover:not(:disabled) {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
     }
 
     .primary-btn:disabled {
@@ -342,6 +329,61 @@
       margin-bottom: 12px;
     }
 
+    /* Directe contactkaarten */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .contact-card {
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+
+    .contact-card-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 0 4px;
+      color: #f8fafc;
+    }
+
+    .contact-card-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .call-chip, .web-chip {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .call-chip {
+      background: linear-gradient(135deg, #2dd4bf, #6ee7b7);
+      color: #090c18;
+    }
+
+    .web-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fde68a;
+    }
+
     h2 {
       font-size: 1.05rem;
       margin: 16px 0 8px;
@@ -366,9 +408,7 @@
       cursor: pointer;
     }
 
-    details ol {
-      margin-top: 10px;
-    }
+    details ol { margin-top: 10px; }
 
     .hidden { display: none; }
   </style>
@@ -377,89 +417,111 @@
   <div class="lightshow" aria-hidden="true"></div>
 
   <div class="app">
-    <div class="tabs">
-      <button class="tab-btn active" id="tabCheck">Check Message</button>
-      <button class="tab-btn" id="tabHelp">Quick Help</button>
+    <div class="card" style="padding: 14px 18px; margin-bottom: 12px;">
+      <div class="selectors-grid">
+        <div>
+          <label for="langSelect" class="section-label" id="langLabel">Welke taal wil je?</label>
+          <select id="langSelect">
+            <option value="nl">Nederlands</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+        <div>
+          <label for="countrySelect" class="section-label" id="countryLabel">Welk land / hulpdiensten?</label>
+          <select id="countrySelect">
+            <option value="BE">België (BE)</option>
+            <option value="NL">Nederland (NL)</option>
+            <option value="GB">United Kingdom (UK)</option>
+            <option value="US">United States (US)</option>
+            <option value="FR">France (FR)</option>
+            <option value="DE">Deutschland (DE)</option>
+            <option value="EU">Europa / Internationaal (112)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabCheck">Bericht checken</button>
+        <button class="tab-btn" id="tabHelp">Snelle hulp</button>
+      </div>
     </div>
 
     <div id="viewCheck">
       <div class="card">
-        <h1>Trust This?</h1>
-        <p class="subtitle">
-          Share a message, link, photo, document, or voice note in any language for a friendly, clear risk check.
+        <h1 id="mainTitle">Trust This?</h1>
+        <p class="subtitle" id="mainSubtitle">
+          Deel een bericht, link, foto, document of spraaknotitie in jouw taal voor een rustige, duidelijke check.
         </p>
 
-        <span class="section-label">How do you want to share it?</span>
-        <div class="input-modes" role="tablist" aria-label="Input type">
-          <button type="button" class="mode-btn active" data-mode="text">Text</button>
-          <button type="button" class="mode-btn" data-mode="photo">Photo</button>
-          <button type="button" class="mode-btn" data-mode="doc">Document</button>
-          <button type="button" class="mode-btn" data-mode="voice">Voice</button>
+        <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
+        <div class="input-modes" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst</button>
+          <button type="button" class="mode-btn" data-mode="photo" id="modePhotoBtn">Foto</button>
+          <button type="button" class="mode-btn" data-mode="doc" id="modeDocBtn">Document</button>
+          <button type="button" class="mode-btn" data-mode="voice" id="modeVoiceBtn">Spraak</button>
         </div>
 
         <div id="panelText" class="mode-panel">
-          <textarea id="inputText" placeholder="Paste a message, link, or request here..."></textarea>
+          <textarea id="inputText" placeholder="Plak hier een verdacht bericht, link of betaalverzoek..."></textarea>
         </div>
 
         <div id="panelPhoto" class="mode-panel hidden">
           <div class="upload-box">
-            <label for="photoInput" class="upload-label">Choose a photo or screenshot</label>
+            <label for="photoInput" class="upload-label" id="photoChooseLabel">Kies een foto of screenshot</label>
             <input id="photoInput" type="file" accept="image/*" class="hidden" />
-            <div class="file-info" id="photoInfo">No photo selected yet.</div>
-            <img id="photoPreview" class="preview-img hidden" alt="Selected photo preview" />
+            <div class="file-info" id="photoInfo">Nog geen foto gekozen.</div>
+            <img id="photoPreview" class="preview-img hidden" alt="Voorbeeld van gekozen foto" />
           </div>
-          <textarea id="photoNote" placeholder="Optional: add context or typed text from the photo..."></textarea>
+          <textarea id="photoNote" placeholder="Optioneel: voeg context of tekst uit de foto toe..."></textarea>
         </div>
 
         <div id="panelDoc" class="mode-panel hidden">
           <div class="upload-box">
-            <label for="docInput" class="upload-label">Choose a document (.txt, .csv, .md, .json, .pdf, .docx)</label>
+            <label for="docInput" class="upload-label" id="docChooseLabel">Kies een document (.txt, .csv, .md, .json, .pdf, .docx)</label>
             <input id="docInput" type="file" accept=".txt,.csv,.md,.json,.html,.pdf,.doc,.docx" class="hidden" />
-            <div class="file-info" id="docInfo">No document selected yet.</div>
+            <div class="file-info" id="docInfo">Nog geen document gekozen.</div>
           </div>
-          <textarea id="docText" placeholder="Document text will appear here (or paste text from your document)..."></textarea>
+          <textarea id="docText" placeholder="Documenttekst verschijnt hier (of plak tekst uit je document)..."></textarea>
         </div>
 
         <div id="panelVoice" class="mode-panel hidden">
           <div class="voice-box">
-            <button type="button" class="voice-btn" id="voiceBtn">Start Speaking</button>
-            <div class="file-info" id="voiceStatus">Tap to speak what someone said or read a message aloud.</div>
+            <button type="button" class="voice-btn" id="voiceBtn">Start inspreken</button>
+            <div class="file-info" id="voiceStatus">Tik om in te spreken wat iemand zei of voor te lezen.</div>
           </div>
-          <textarea id="voiceText" placeholder="Spoken text will appear here (you can also edit or type it)..."></textarea>
+          <textarea id="voiceText" placeholder="Ingesproken tekst verschijnt hier..."></textarea>
         </div>
 
-        <span class="section-label">How should the app answer? (In your language)</span>
-        <div class="reply-modes" role="group" aria-label="Answer format">
-          <button type="button" class="reply-btn active" data-reply="both">Message + Voice</button>
-          <button type="button" class="reply-btn" data-reply="text">Message Only</button>
-          <button type="button" class="reply-btn" data-reply="voice">Friendly Voice</button>
+        <span class="section-label" id="replyLabel">Hoe moet de app antwoorden? (In jouw taal)</span>
+        <div class="reply-modes" role="group">
+          <button type="button" class="reply-btn active" data-reply="both" id="replyBothBtn">Bericht + Stem</button>
+          <button type="button" class="reply-btn" data-reply="text" id="replyTextBtn">Alleen bericht</button>
+          <button type="button" class="reply-btn" data-reply="voice" id="replyVoiceBtn">Vriendelijke stem</button>
         </div>
 
-        <button class="primary-btn" id="checkBtn">Check This Now</button>
+        <button class="primary-btn" id="checkBtn">Check dit nu</button>
 
-        <p class="disclaimer">
-          Decision helper, not a guarantee. Never share passwords, PIN codes, or card details.
+        <p class="disclaimer" id="disclaimerText">
+          Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens.
         </p>
       </div>
 
       <div class="card hidden" id="resultCard">
         <div id="statusBadge" class="badge"></div>
-        <div id="voiceOnlyNotice" class="voice-only-note hidden">
-          Friendly Voice mode is active — listening/reading aloud in your language.
-        </div>
+        <div id="voiceOnlyNotice" class="voice-only-note hidden"></div>
 
         <div class="speech-controls">
-          <button type="button" class="mini-btn" id="speakBtn">Listen with Friendly Voice</button>
-          <button type="button" class="mini-btn" id="stopSpeakBtn">Stop Voice</button>
+          <button type="button" class="mini-btn" id="speakBtn">Luister met vriendelijke stem</button>
+          <button type="button" class="mini-btn" id="stopSpeakBtn">Stop stem</button>
         </div>
 
         <div id="writtenResult">
           <p id="summaryText"></p>
-
-          <h2>Why This Stands Out</h2>
+          <h2 id="signalsHeading">Waarom dit opvalt</h2>
           <ul id="signalsList"></ul>
-
-          <h2>What To Do Next</h2>
+          <h2 id="actionsHeading">Wat je nu kunt doen</h2>
           <ul id="actionsList"></ul>
         </div>
       </div>
@@ -467,39 +529,547 @@
 
     <div id="viewHelp" class="hidden">
       <div class="card">
-        <h1>Quick Help</h1>
-        <p class="subtitle">Choose what applies right now.</p>
+        <h1 id="helpTitle">Snelle hulp</h1>
+        <p class="subtitle" id="helpSubtitle">Kies wat er nu speelt en tik op een directe contactkaart voor jouw land.</p>
+
+        <span class="section-label" id="hotlinesHeading">Directe contactkaarten</span>
+        <div class="contact-cards" id="contactCardsContainer"></div>
 
         <details open>
-          <summary>I clicked a suspicious link</summary>
-          <ol>
-            <li>Close the page immediately and do not enter any information.</li>
-            <li>If you entered a password, change it right away (and anywhere else you reuse it).</li>
-            <li>If you entered bank or payment details, contact your bank immediately to block your card or account.</li>
-          </ol>
+          <summary id="faqLinkTitle">Ik heb op een verdachte link geklikt</summary>
+          <ol id="faqLinkSteps"></ol>
         </details>
 
         <details>
-          <summary>I sent money or shared a verification code</summary>
-          <ol>
-            <li>Contact your bank immediately to report fraud and try to stop or recover the transfer.</li>
-            <li>Take screenshots of the message, sender details, and payment confirmation.</li>
-            <li>Report the scam to your local authorities or official cybercrime reporting service.</li>
-          </ol>
+          <summary id="faqPayTitle">Ik heb geld overgemaakt of een code gedeeld</summary>
+          <ol id="faqPaySteps"></ol>
         </details>
 
         <details>
-          <summary>Someone called with urgency asking for money or help</summary>
-          <ol>
-            <li>Stay calm and never share codes, passwords, or financial details over the phone.</li>
-            <li>Hang up and call back using an official phone number you look up yourself.</li>
-          </ol>
+          <summary id="faqCallTitle">Iemand belde met spoed om geld of hulp</summary>
+          <ol id="faqCallSteps"></ol>
         </details>
       </div>
     </div>
   </div>
 
   <script>
+    const UI_COPY = {
+      nl: {
+        htmlLang: "nl",
+        speechLang: "nl-BE",
+        langLabel: "Welke taal wil je?",
+        countryLabel: "Welk land / hulpdiensten?",
+        tabCheck: "Bericht checken",
+        tabHelp: "Snelle hulp",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Deel een bericht, link, foto, document of spraaknotitie in jouw taal voor een rustige, duidelijke check.",
+        shareLabel: "Hoe wil je het delen?",
+        modeText: "Tekst",
+        modePhoto: "Foto",
+        modeDoc: "Document",
+        modeVoice: "Spraak",
+        inputPlaceholder: "Plak hier een verdacht bericht, link of betaalverzoek...",
+        photoChoose: "Kies een foto of screenshot",
+        photoNone: "Nog geen foto gekozen.",
+        photoSelected: (name, kb) => `Gekozen foto: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Optioneel: voeg context of tekst uit de foto toe...",
+        docChoose: "Kies een document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Nog geen document gekozen.",
+        docSelected: (name, kb) => `Gekozen document: ${name} (${kb} KB)`,
+        docPlaceholder: "Documenttekst verschijnt hier (of plak tekst uit je document)...",
+        docAttachedFallback: (name) => `Document "${name}" toegevoegd. Plak hieronder belangrijke regels uit het document indien gewenst.`,
+        voiceStart: "Start inspreken",
+        voiceStop: "Stop inspreken",
+        voiceReady: "Tik om in te spreken wat iemand zei of voor te lezen.",
+        voiceListening: "Ik luister... spreek rustig en duidelijk.",
+        voiceDone: "Spraak vastgelegd. Je kunt de tekst nog aanpassen of op Check dit nu tikken.",
+        voiceError: "Kon spraak niet automatisch opnemen. Typ hieronder wat er gezegd is.",
+        voiceUnsupported: "Live spraakherkenning wordt in deze browser niet ondersteund. Typ of plak de tekst hieronder.",
+        voicePlaceholder: "Ingesproken tekst verschijnt hier...",
+        replyLabel: "Hoe moet de app antwoorden? (In jouw taal)",
+        replyBoth: "Bericht + Stem",
+        replyText: "Alleen bericht",
+        replyVoice: "Vriendelijke stem",
+        checkBtn: "Check dit nu",
+        checkingBtn: "Bezig met checken...",
+        disclaimer: "Hulpmiddel, geen garantie. Deel nooit wachtwoorden, pincodes of kaartgegevens.",
+        voiceOnlyNotice: "Vriendelijke stem staat aan — de app leest het antwoord voor in jouw taal.",
+        speakBtn: "Luister met vriendelijke stem",
+        stopSpeakBtn: "Stop stem",
+        signalsHeading: "Waarom dit opvalt",
+        actionsHeading: "Wat je nu kunt doen",
+        emptyInputAlert: "Vul eerst tekst in, kies een foto/document of spreek iets in.",
+        errorPrefix: "Er ging iets mis tijdens het checken.",
+        helpTitle: "Snelle hulp",
+        helpSubtitle: "Kies wat er nu speelt en tik op een directe contactkaart voor jouw land.",
+        hotlinesHeading: "Directe contactkaarten",
+        callLabel: "Bel",
+        siteLabel: "Officiële site",
+        faqLinkTitle: "Ik heb op een verdachte link geklikt",
+        faqLinkSteps: [
+          "Sluit de pagina meteen en vul geen gegevens in.",
+          "Heb je een wachtwoord ingevuld? Wijzig het direct (en op andere accounts waar je het hergebruikt).",
+          "Heb je bank- of kaartgegevens ingevuld? Bel meteen je bank en blokkeer je kaart via de contactkaart hierboven."
+        ],
+        faqPayTitle: "Ik heb geld overgemaakt of een code gedeeld",
+        faqPaySteps: [
+          "Bel meteen je bank om fraude te melden en te proberen de betaling tegen te houden.",
+          "Maak screenshots van het bericht, de afzender en de betaalbevestiging.",
+          "Doe melding bij de politie of het officiële meldpunt voor fraude in jouw land."
+        ],
+        faqCallTitle: "Iemand belde met spoed om geld of hulp",
+        faqCallSteps: [
+          "Blijf rustig en geef nooit codes, wachtwoorden of bankgegevens door aan de telefoon.",
+          "Hang op en bel terug via een officieel nummer dat je zelf hebt opgezocht."
+        ]
+      },
+      en: {
+        htmlLang: "en",
+        speechLang: "en-US",
+        langLabel: "Which language do you want?",
+        countryLabel: "Which country / emergency numbers?",
+        tabCheck: "Check Message",
+        tabHelp: "Quick Help",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Share a message, link, photo, document, or voice note in your language for a calm, clear risk check.",
+        shareLabel: "How do you want to share it?",
+        modeText: "Text",
+        modePhoto: "Photo",
+        modeDoc: "Document",
+        modeVoice: "Voice",
+        inputPlaceholder: "Paste a suspicious message, link, or payment request here...",
+        photoChoose: "Choose a photo or screenshot",
+        photoNone: "No photo selected yet.",
+        photoSelected: (name, kb) => `Selected photo: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Optional: add context or typed text from the photo...",
+        docChoose: "Choose a document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "No document selected yet.",
+        docSelected: (name, kb) => `Selected document: ${name} (${kb} KB)`,
+        docPlaceholder: "Document text will appear here (or paste text from your document)...",
+        docAttachedFallback: (name) => `Attached document "${name}". Paste key lines here if needed.`,
+        voiceStart: "Start Speaking",
+        voiceStop: "Stop Speaking",
+        voiceReady: "Tap to speak what someone said or read a message aloud.",
+        voiceListening: "Listening... speak clearly.",
+        voiceDone: "Voice capture finished. You can edit the text or tap Check This Now.",
+        voiceError: "Could not capture voice automatically. Type what was said below.",
+        voiceUnsupported: "Live speech recognition is not supported in this browser. Type or paste below.",
+        voicePlaceholder: "Spoken text will appear here...",
+        replyLabel: "How should the app answer? (In your language)",
+        replyBoth: "Message + Voice",
+        replyText: "Message Only",
+        replyVoice: "Friendly Voice",
+        checkBtn: "Check This Now",
+        checkingBtn: "Checking...",
+        disclaimer: "Decision helper, not a guarantee. Never share passwords, PIN codes, or card details.",
+        voiceOnlyNotice: "Friendly Voice mode is active — reading the answer aloud in your language.",
+        speakBtn: "Listen with Friendly Voice",
+        stopSpeakBtn: "Stop Voice",
+        signalsHeading: "Why This Stands Out",
+        actionsHeading: "What To Do Next",
+        emptyInputAlert: "Please enter text, choose a photo/document, or speak first.",
+        errorPrefix: "Something went wrong while checking.",
+        helpTitle: "Quick Help",
+        helpSubtitle: "Choose what applies right now and tap a direct contact card for your country.",
+        hotlinesHeading: "Direct Contact Cards",
+        callLabel: "Call",
+        siteLabel: "Official site",
+        faqLinkTitle: "I clicked a suspicious link",
+        faqLinkSteps: [
+          "Close the page immediately and do not enter any information.",
+          "If you entered a password, change it right away (and anywhere else you reuse it).",
+          "If you entered bank or payment details, contact your bank immediately using the contact cards above."
+        ],
+        faqPayTitle: "I sent money or shared a verification code",
+        faqPaySteps: [
+          "Contact your bank immediately to report fraud and try to stop or recover the transfer.",
+          "Take screenshots of the message, sender details, and payment confirmation.",
+          "Report the scam to the police or official fraud reporting service in your country."
+        ],
+        faqCallTitle: "Someone called with urgency asking for money or help",
+        faqCallSteps: [
+          "Stay calm and never share codes, passwords, or financial details over the phone.",
+          "Hang up and call back using an official phone number you look up yourself."
+        ]
+      },
+      fr: {
+        htmlLang: "fr",
+        speechLang: "fr-FR",
+        langLabel: "Quelle langue souhaitez-vous ?",
+        countryLabel: "Quel pays / numéros d'urgence ?",
+        tabCheck: "Vérifier",
+        tabHelp: "Aide rapide",
+        mainTitle: "Trust This ?",
+        mainSubtitle: "Partagez un message, un lien, une photo, un document ou une note vocale dans votre langue.",
+        shareLabel: "Comment souhaitez-vous partager ?",
+        modeText: "Texte",
+        modePhoto: "Photo",
+        modeDoc: "Document",
+        modeVoice: "Voix",
+        inputPlaceholder: "Collez ici un message suspect, un lien ou une demande de paiement...",
+        photoChoose: "Choisir une photo ou capture d'écran",
+        photoNone: "Aucune photo sélectionnée.",
+        photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
+        photoNotePlaceholder: "Facultatif : ajoutez du contexte ou le texte de la photo...",
+        docChoose: "Choisir un document (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Aucun document sélectionné.",
+        docSelected: (name, kb) => `Document sélectionné : ${name} (${kb} Ko)`,
+        docPlaceholder: "Le texte du document apparaîtra ici...",
+        docAttachedFallback: (name) => `Document « ${name} » joint. Collez les lignes clés ci-dessous si besoin.`,
+        voiceStart: "Commencer à parler",
+        voiceStop: "Arrêter l'écoute",
+        voiceReady: "Appuyez pour dicter ce qui a été dit ou lire un message.",
+        voiceListening: "Écoute en cours... parlez clairement.",
+        voiceDone: "Capture vocale terminée. Vous pouvez modifier le texte ou cliquer sur Vérifier.",
+        voiceError: "Impossible d'enregistrer la voix automatiquement. Écrivez ci-dessous.",
+        voiceUnsupported: "La reconnaissance vocale en direct n'est pas prise en charge ici. Écrivez ci-dessous.",
+        voicePlaceholder: "Le texte dicté apparaîtra ici...",
+        replyLabel: "Comment l'application doit-elle répondre ? (Dans votre langue)",
+        replyBoth: "Message + Voix",
+        replyText: "Message seul",
+        replyVoice: "Voix amicale",
+        checkBtn: "Vérifier maintenant",
+        checkingBtn: "Vérification...",
+        disclaimer: "Outil d'aide, sans garantie. Ne partagez jamais mots de passe, codes PIN ou cartes.",
+        voiceOnlyNotice: "Le mode Voix amicale est actif — lecture à voix haute dans votre langue.",
+        speakBtn: "Écouter avec une voix amicale",
+        stopSpeakBtn: "Arrêter la voix",
+        signalsHeading: "Pourquoi cela attire l'attention",
+        actionsHeading: "Que faire maintenant",
+        emptyInputAlert: "Saisissez du texte, choisissez un fichier ou dictez un message d'abord.",
+        errorPrefix: "Un problème est survenu lors de la vérification.",
+        helpTitle: "Aide rapide",
+        helpSubtitle: "Choisissez votre situation et utilisez les cartes de contact directes de votre pays.",
+        hotlinesHeading: "Cartes de contact directes",
+        callLabel: "Appeler",
+        siteLabel: "Site officiel",
+        faqLinkTitle: "J'ai cliqué sur un lien suspect",
+        faqLinkSteps: [
+          "Fermez immédiatement la page sans saisir d'informations.",
+          "Changez votre mot de passe tout de suite s'il a été saisi.",
+          "Contactez immédiatement votre banque via les cartes ci-dessus pour bloquer votre carte."
+        ],
+        faqPayTitle: "J'ai envoyé de l'argent ou partagé un code",
+        faqPaySteps: [
+          "Contactez immédiatement votre banque pour signaler la fraude.",
+          "Faites des captures d'écran du message, de l'expéditeur et de la preuve de paiement.",
+          "Signalez l'arnaque à la police ou au guichet officiel de votre pays."
+        ],
+        faqCallTitle: "Quelqu'un a appelé dans l'urgence pour de l'argent",
+        faqCallSteps: [
+          "Restez calme et ne donnez jamais de codes, mots de passe ou infos bancaires par téléphone.",
+          "Raccrochez et rappelez via un numéro officiel vérifié par vous-même."
+        ]
+      },
+      de: {
+        htmlLang: "de",
+        speechLang: "de-DE",
+        langLabel: "Welche Sprache möchtest du?",
+        countryLabel: "Welches Land / Notrufnummern?",
+        tabCheck: "Nachricht prüfen",
+        tabHelp: "Schnelle Hilfe",
+        mainTitle: "Trust This?",
+        mainSubtitle: "Teile Nachricht, Link, Foto, Dokument oder Sprachnotiz in deiner Sprache für eine ruhige Prüfung.",
+        shareLabel: "Wie möchtest du teilen?",
+        modeText: "Text",
+        modePhoto: "Foto",
+        modeDoc: "Dokument",
+        modeVoice: "Sprache",
+        inputPlaceholder: "Füge hier eine verdächtige Nachricht, einen Link oder eine Zahlungsbitte ein...",
+        photoChoose: "Foto oder Screenshot wählen",
+        photoNone: "Noch kein Foto gewählt.",
+        photoSelected: (name, kb) => `Gewähltes Foto: ${name} (${kb} KB)`,
+        photoNotePlaceholder: "Optional: Kontext oder Text aus dem Foto ergänzen...",
+        docChoose: "Dokument wählen (.txt, .csv, .md, .json, .pdf, .docx)",
+        docNone: "Noch kein Dokument gewählt.",
+        docSelected: (name, kb) => `Gewähltes Dokument: ${name} (${kb} KB)`,
+        docPlaceholder: "Dokumenttext erscheint hier...",
+        docAttachedFallback: (name) => `Dokument „${name}“ angehängt. Wichtige Zeilen bei Bedarf unten einfügen.`,
+        voiceStart: "Sprechen starten",
+        voiceStop: "Aufnahme stoppen",
+        voiceReady: "Tippe zum Einsprechen oder Vorlesen.",
+        voiceListening: "Ich höre zu... sprich deutlich.",
+        voiceDone: "Sprachaufnahme beendet. Du kannst den Text anpassen oder jetzt prüfen.",
+        voiceError: "Sprache konnte nicht automatisch erkannt werden. Bitte unten eintippen.",
+        voiceUnsupported: "Live-Spracherkennung wird hier nicht unterstützt. Bitte unten eingeben.",
+        voicePlaceholder: "Eingesprochener Text erscheint hier...",
+        replyLabel: "Wie soll die App antworten? (In deiner Sprache)",
+        replyBoth: "Nachricht + Stimme",
+        replyText: "Nur Nachricht",
+        replyVoice: "Freundliche Stimme",
+        checkBtn: "Jetzt prüfen",
+        checkingBtn: "Wird geprüft...",
+        disclaimer: "Entscheidungshilfe, keine Garantie. Niemals Passwörter, PINs oder Kartendaten teilen.",
+        voiceOnlyNotice: "Freundliche Stimme ist aktiv — Antwort wird in deiner Sprache vorgelesen.",
+        speakBtn: "Mit freundlicher Stimme anhören",
+        stopSpeakBtn: "Stimme stoppen",
+        signalsHeading: "Warum das auffällt",
+        actionsHeading: "Was du jetzt tun kannst",
+        emptyInputAlert: "Bitte zuerst Text eingeben, Datei wählen oder sprechen.",
+        errorPrefix: "Bei der Prüfung ist ein Fehler aufgetreten.",
+        helpTitle: "Schnelle Hilfe",
+        helpSubtitle: "Wähle deine Situation und nutze die direkten Kontaktkarten für dein Land.",
+        hotlinesHeading: "Direkte Kontaktkarten",
+        callLabel: "Anrufen",
+        siteLabel: "Offizielle Seite",
+        faqLinkTitle: "Ich habe auf einen verdächtigen Link geklickt",
+        faqLinkSteps: [
+          "Schließe die Seite sofort und gib keine Daten ein.",
+          "Ändere dein Passwort umgehend, falls du es eingegeben hast.",
+          "Kontaktiere sofort deine Bank über die Kontaktkarten oben, um Karten sperren zu lassen."
+        ],
+        faqPayTitle: "Ich habe Geld gesendet oder einen Code geteilt",
+        faqPaySteps: [
+          "Melde den Betrug sofort deiner Bank, um Zahlungen möglichst zu stoppen.",
+          "Mache Screenshots von Nachricht, Absender und Zahlungsbeleg.",
+          "Erstatte Anzeige bei der Polizei oder der zuständigen Meldestelle."
+        ],
+        faqCallTitle: "Jemand rief dringend wegen Geld oder Hilfe an",
+        faqCallSteps: [
+          "Bleib ruhig und gib am Telefon niemals Codes, Passwörter oder Kontodaten weiter.",
+          "Leg auf und rufe über eine selbst recherchierte offizielle Nummer zurück."
+        ]
+      }
+    };
+
+    const CONTACT_CARDS_BY_COUNTRY = {
+      BE: [
+        {
+          title: "Card Stop & Fraudstop (BE)",
+          desc: "Bank- en kredietkaarten blokkeren bij verlies, diefstal of fraude (24/7). Vanuit het buitenland: +32 78 170 170.",
+          phoneDisplay: "078 170 170",
+          phoneTel: "+3278170170",
+          url: "https://www.cardstop.be"
+        },
+        {
+          title: "Politie dringend / Noodnummer (BE)",
+          desc: "Dringende politiehulp op 101 of algemene nooddiensten (brandweer / ambulance / politie) op 112.",
+          phoneDisplay: "101 / 112",
+          phoneTel: "101",
+          url: "https://www.police.be"
+        },
+        {
+          title: "Safeonweb & Doc Stop (BE)",
+          desc: "Online fraude melden via Safeonweb; identiteitskaart blokkeren via Doc Stop (00800 2123 2123).",
+          phoneDisplay: "00800 2123 2123",
+          phoneTel: "0080021232123",
+          url: "https://safeonweb.be"
+        }
+      ],
+      NL: [
+        {
+          title: "Politie geen spoed & aangifte (NL)",
+          desc: "Aangifte van oplichting of vragen zonder spoed (24/7). Vanuit het buitenland: +31 34 357 8844.",
+          phoneDisplay: "0900-8844",
+          phoneTel: "+319008844",
+          url: "https://www.politie.nl/contact"
+        },
+        {
+          title: "Fraudehelpdesk (NL)",
+          desc: "Advies en melding van online oplichting en verdachte berichten.",
+          phoneDisplay: "088-7867372",
+          phoneTel: "+31887867372",
+          url: "https://www.fraudehelpdesk.nl"
+        },
+        {
+          title: "Spoed / Noodnummer (NL)",
+          desc: "Direct gevaar of spoedeisende noodhulp.",
+          phoneDisplay: "112",
+          phoneTel: "112",
+          url: "https://www.politie.nl"
+        }
+      ],
+      GB: [
+        {
+          title: "Report Fraud / Action Fraud (UK)",
+          desc: "Report fraud and cyber crime in England, Wales & Northern Ireland.",
+          phoneDisplay: "0300 123 2040",
+          phoneTel: "+443001232040",
+          url: "https://www.reportfraud.police.uk"
+        },
+        {
+          title: "Police Non-Emergency / Emergency (UK)",
+          desc: "Call 101 for non-emergency police enquiries, or 999 in an immediate emergency.",
+          phoneDisplay: "101 / 999",
+          phoneTel: "101",
+          url: "https://www.police.uk/pu/contact-us/"
+        }
+      ],
+      US: [
+        {
+          title: "FTC Consumer Response & Fraud (US)",
+          desc: "Report scams, identity theft, and fraud to the Federal Trade Commission.",
+          phoneDisplay: "1-877-382-4357",
+          phoneTel: "+18773824357",
+          url: "https://reportfraud.ftc.gov"
+        },
+        {
+          title: "IC3 & Emergency (US)",
+          desc: "Internet Crime Complaint Center for cyber-enabled fraud; call 911 in immediate danger.",
+          phoneDisplay: "911",
+          phoneTel: "911",
+          url: "https://www.ic3.gov"
+        }
+      ],
+      FR: [
+        {
+          title: "Police secours / Urgences (FR)",
+          desc: "Urgences européennes 112 ou police secours 17 en France.",
+          phoneDisplay: "112 / 17",
+          phoneTel: "112",
+          url: "https://www.service-public.fr"
+        },
+        {
+          title: "Opposition carte bancaire (FR)",
+          desc: "Bloquer rapidement une carte bancaire en cas de perte, vol ou fraude.",
+          phoneDisplay: "+33 892 705 705",
+          phoneTel: "+33892705705",
+          url: "https://www.33700.fr"
+        }
+      ],
+      DE: [
+        {
+          title: "Sperr-Notruf Karten & Zugänge (DE)",
+          desc: "Zentrale Sperrhotline in Deutschland für Karten und Konten.",
+          phoneDisplay: "116 116",
+          phoneTel: "116116",
+          url: "https://www.sperr-notruf.de"
+        },
+        {
+          title: "Notruf & Polizei (DE)",
+          desc: "Notruf 112 oder Polizei-Notruf 110.",
+          phoneDisplay: "112 / 110",
+          phoneTel: "112",
+          url: "https://www.polizei.de"
+        }
+      ],
+      EU: [
+        {
+          title: "Europees Noodnummer (EU / Internationaal)",
+          desc: "Gratis noodnummer in de hele Europese Unie voor politie, ambulance en brandweer.",
+          phoneDisplay: "112",
+          phoneTel: "112",
+          url: "https://europa.eu/youreurope/citizens/health/emergency-assistance/index_nl.htm"
+        }
+      ]
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const countrySelect = document.getElementById("countrySelect");
+
+    const browserLang = (navigator.language || "nl").toLowerCase();
+    if (browserLang.startsWith("en")) langSelect.value = "en";
+    else if (browserLang.startsWith("fr")) langSelect.value = "fr";
+    else if (browserLang.startsWith("de")) langSelect.value = "de";
+    else langSelect.value = "nl";
+
+    if (browserLang.endsWith("-nl")) countrySelect.value = "NL";
+    else if (browserLang.endsWith("-gb")) countrySelect.value = "GB";
+    else if (browserLang.endsWith("-us")) countrySelect.value = "US";
+    else if (browserLang.endsWith("-fr")) countrySelect.value = "FR";
+    else if (browserLang.endsWith("-de")) countrySelect.value = "DE";
+    else countrySelect.value = "BE";
+
+    let currentLang = langSelect.value;
+    let currentCountry = countrySelect.value;
+    let currentMode = "text";
+    let selectedPhoto = null;
+    let selectedDoc = null;
+    let replyMode = "both";
+    let lastSpokenText = "";
+    let isChecking = false;
+    let isListening = false;
+
+    function renderContactCards(copy) {
+      const cards = CONTACT_CARDS_BY_COUNTRY[currentCountry] || CONTACT_CARDS_BY_COUNTRY.BE;
+      const container = document.getElementById("contactCardsContainer");
+      container.innerHTML = cards.map(c => `
+        <div class="contact-card">
+          <div class="contact-card-title">${c.title}</div>
+          <div class="contact-card-meta">${c.desc}</div>
+          <div class="contact-actions">
+            <a class="call-chip" href="tel:${c.phoneTel}">${copy.callLabel}: ${c.phoneDisplay}</a>
+            <a class="web-chip" href="${c.url}" target="_blank" rel="noopener noreferrer">${copy.siteLabel}</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyLanguageAndCountry() {
+      currentLang = langSelect.value;
+      currentCountry = countrySelect.value;
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      document.documentElement.lang = copy.htmlLang;
+
+      document.getElementById("langLabel").textContent = copy.langLabel;
+      document.getElementById("countryLabel").textContent = copy.countryLabel;
+      document.getElementById("tabCheck").textContent = copy.tabCheck;
+      document.getElementById("tabHelp").textContent = copy.tabHelp;
+      document.getElementById("mainTitle").textContent = copy.mainTitle;
+      document.getElementById("mainSubtitle").textContent = copy.mainSubtitle;
+      document.getElementById("shareLabel").textContent = copy.shareLabel;
+      document.getElementById("modeTextBtn").textContent = copy.modeText;
+      document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
+      document.getElementById("modeDocBtn").textContent = copy.modeDoc;
+      document.getElementById("modeVoiceBtn").textContent = copy.modeVoice;
+      document.getElementById("inputText").placeholder = copy.inputPlaceholder;
+      document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
+      document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
+      document.getElementById("docChooseLabel").textContent = copy.docChoose;
+      document.getElementById("docText").placeholder = copy.docPlaceholder;
+      document.getElementById("voiceText").placeholder = copy.voicePlaceholder;
+      document.getElementById("replyLabel").textContent = copy.replyLabel;
+      document.getElementById("replyBothBtn").textContent = copy.replyBoth;
+      document.getElementById("replyTextBtn").textContent = copy.replyText;
+      document.getElementById("replyVoiceBtn").textContent = copy.replyVoice;
+      document.getElementById("checkBtn").textContent = isChecking ? copy.checkingBtn : copy.checkBtn;
+      document.getElementById("disclaimerText").textContent = copy.disclaimer;
+      document.getElementById("voiceOnlyNotice").textContent = copy.voiceOnlyNotice;
+      document.getElementById("speakBtn").textContent = copy.speakBtn;
+      document.getElementById("stopSpeakBtn").textContent = copy.stopSpeakBtn;
+      document.getElementById("signalsHeading").textContent = copy.signalsHeading;
+      document.getElementById("actionsHeading").textContent = copy.actionsHeading;
+
+      if (!selectedPhoto) {
+        document.getElementById("photoInfo").textContent = copy.photoNone;
+      } else {
+        document.getElementById("photoInfo").textContent = copy.photoSelected(
+          selectedPhoto.name,
+          Math.max(1, Math.round(selectedPhoto.size / 1024))
+        );
+      }
+
+      if (!selectedDoc) {
+        document.getElementById("docInfo").textContent = copy.docNone;
+      } else {
+        document.getElementById("docInfo").textContent = copy.docSelected(
+          selectedDoc.name,
+          Math.max(1, Math.round(selectedDoc.size / 1024))
+        );
+      }
+
+      if (!isListening) {
+        document.getElementById("voiceBtn").textContent = copy.voiceStart;
+        document.getElementById("voiceStatus").textContent = SpeechRecognition ? copy.voiceReady : copy.voiceUnsupported;
+      }
+
+      document.getElementById("helpTitle").textContent = copy.helpTitle;
+      document.getElementById("helpSubtitle").textContent = copy.helpSubtitle;
+      document.getElementById("hotlinesHeading").textContent = copy.hotlinesHeading;
+      renderContactCards(copy);
+
+      document.getElementById("faqLinkTitle").textContent = copy.faqLinkTitle;
+      document.getElementById("faqLinkSteps").innerHTML = copy.faqLinkSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqPayTitle").textContent = copy.faqPayTitle;
+      document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
+      document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
+    }
+
+    langSelect.addEventListener("change", applyLanguageAndCountry);
+    countrySelect.addEventListener("change", applyLanguageAndCountry);
+
     const tabCheck = document.getElementById("tabCheck");
     const tabHelp = document.getElementById("tabHelp");
     const viewCheck = document.getElementById("viewCheck");
@@ -519,13 +1089,6 @@
       viewCheck.classList.add("hidden");
     });
 
-    // Invoermodi
-    let currentMode = "text";
-    let selectedPhoto = null;
-    let selectedDoc = null;
-    let replyMode = "both"; // "both" | "text" | "voice"
-    let lastSpokenText = "";
-
     const modeButtons = document.querySelectorAll(".mode-btn");
     const panels = {
       text: document.getElementById("panelText"),
@@ -544,7 +1107,6 @@
       });
     });
 
-    // Antwoordvorm kiezen: bericht, vriendelijke stem, of beide
     const replyButtons = document.querySelectorAll(".reply-btn");
     replyButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -569,48 +1131,23 @@
       }
     }
 
-    // Vriendelijke spraakvoorlezing in de taal van de tekst
-    function detectSpeechLang(sample) {
-      const lower = (sample || "").toLowerCase();
-      if (/\b(de|het|een|je|jij|niet|met|voor|betaal|pakket|spoed|vandaag|link)\b/.test(lower)) {
-        return navigator.language && navigator.language.toLowerCase().startsWith("nl") ? navigator.language : "nl-NL";
-      }
-      if (/\b(le|la|les|un|une|vous|pas|payer|colis|urgent|aujourd)\b/.test(lower)) {
-        return "fr-FR";
-      }
-      if (/\b(der|die|das|ein|eine|nicht|bitte|zahlen|paket|dringend)\b/.test(lower)) {
-        return "de-DE";
-      }
-      return navigator.language || "en-US";
-    }
-
     function pickFriendlyVoice(langCode) {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
-      const prefix = (langCode || "en").slice(0, 2).toLowerCase();
+      const prefix = (langCode || "nl").slice(0, 2).toLowerCase();
       const matching = voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
       const pool = matching.length ? matching : voices;
       return pool.find(v => /natural|online|google|samantha|claire|lotte|flemish|friendly|neural/i.test(v.name)) || pool[0];
     }
 
-    function speakFriendly(data) {
-      if (!("speechSynthesis" in window)) return;
-      const combined = [
-        data.label || "",
-        data.summary || "",
-        Array.isArray(data.signals) ? data.signals.join(". ") : "",
-        Array.isArray(data.actions) ? data.actions.join(". ") : ""
-      ].filter(Boolean).join(". ");
-
-      if (!combined) return;
-      lastSpokenText = combined;
-
+    function speakTextInSelectedLang(textToSpeak) {
+      if (!("speechSynthesis" in window) || !textToSpeak) return;
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(combined);
-      const lang = detectSpeechLang(combined);
-      utterance.lang = lang;
-      const chosenVoice = pickFriendlyVoice(lang);
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang = copy.speechLang;
+      const chosenVoice = pickFriendlyVoice(copy.speechLang);
       if (chosenVoice) utterance.voice = chosenVoice;
       utterance.pitch = 1.08;
       utterance.rate = 0.98;
@@ -618,26 +1155,21 @@
     }
 
     document.getElementById("speakBtn").addEventListener("click", () => {
-      if (!lastSpokenText) return;
-      speakFriendly({ summary: lastSpokenText });
+      speakTextInSelectedLang(lastSpokenText);
     });
 
     document.getElementById("stopSpeakBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     });
 
-    // Foto kiezen
     const photoInput = document.getElementById("photoInput");
-    const photoInfo = document.getElementById("photoInfo");
     const photoPreview = document.getElementById("photoPreview");
 
     photoInput.addEventListener("change", () => {
       const file = photoInput.files?.[0];
       if (!file) return;
       selectedPhoto = file;
-      photoInfo.textContent = `Selected photo: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      applyLanguageAndCountry();
       const reader = new FileReader();
       reader.onload = () => {
         photoPreview.src = reader.result;
@@ -646,27 +1178,24 @@
       reader.readAsDataURL(file);
     });
 
-    // Document kiezen
     const docInput = document.getElementById("docInput");
-    const docInfo = document.getElementById("docInfo");
     const docText = document.getElementById("docText");
 
     docInput.addEventListener("change", async () => {
       const file = docInput.files?.[0];
       if (!file) return;
       selectedDoc = file;
-      docInfo.textContent = `Selected document: ${file.name} (${Math.round(file.size / 1024)} KB)`;
-
-      const lowerName = file.name.toLowerCase();
-      if (lowerName.endsWith(".txt") || lowerName.endsWith(".csv") || lowerName.endsWith(".md") || lowerName.endsWith(".json") || lowerName.endsWith(".html")) {
+      applyLanguageAndCountry();
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".html")) {
         const content = await file.text();
         docText.value = content.slice(0, 2000);
       } else {
-        docText.value = `Uploaded document "${file.name}". Paste key lines from this document here if needed.`;
+        docText.value = copy.docAttachedFallback(file.name);
       }
     });
 
-    // Spraakherkenning via browser
     const voiceBtn = document.getElementById("voiceBtn");
     const voiceStatus = document.getElementById("voiceStatus");
     const voiceText = document.getElementById("voiceText");
@@ -675,16 +1204,16 @@
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.interimResults = true;
-      let isListening = false;
 
       voiceBtn.addEventListener("click", () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
         if (!isListening) {
-          recognition.lang = navigator.language || "nl-BE";
+          recognition.lang = copy.speechLang;
           recognition.start();
           isListening = true;
-          voiceBtn.textContent = "Stop Speaking";
+          voiceBtn.textContent = copy.voiceStop;
           voiceBtn.classList.add("recording");
-          voiceStatus.textContent = "Listening... speak clearly.";
+          voiceStatus.textContent = copy.voiceListening;
         } else {
           recognition.stop();
         }
@@ -699,50 +1228,47 @@
       };
 
       recognition.onend = () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
         isListening = false;
-        voiceBtn.textContent = "Start Speaking";
+        voiceBtn.textContent = copy.voiceStart;
         voiceBtn.classList.remove("recording");
-        voiceStatus.textContent = "Voice capture finished. You can edit the text or tap Check This Now.";
+        voiceStatus.textContent = copy.voiceDone;
       };
 
       recognition.onerror = () => {
+        const copy = UI_COPY[currentLang] || UI_COPY.nl;
         isListening = false;
-        voiceBtn.textContent = "Start Speaking";
+        voiceBtn.textContent = copy.voiceStart;
         voiceBtn.classList.remove("recording");
-        voiceStatus.textContent = "Could not capture voice automatically. You can type what was said below.";
+        voiceStatus.textContent = copy.voiceError;
       };
     } else {
       voiceBtn.disabled = true;
-      voiceStatus.textContent = "Live speech recognition is not supported in this browser. Type or paste what was said below.";
     }
 
     function getPromptTextForCheck() {
-      if (currentMode === "text") {
-        return document.getElementById("inputText").value.trim();
-      }
+      if (currentMode === "text") return document.getElementById("inputText").value.trim();
       if (currentMode === "photo") {
         const note = document.getElementById("photoNote").value.trim();
         if (note) return note;
-        if (selectedPhoto) return `User attached a photo named "${selectedPhoto.name}" for scam check.`;
+        if (selectedPhoto) return `Photo attached: ${selectedPhoto.name}`;
         return "";
       }
       if (currentMode === "doc") {
         const extracted = docText.value.trim();
         if (extracted) return extracted;
-        if (selectedDoc) return `User attached a document named "${selectedDoc.name}" for scam check.`;
+        if (selectedDoc) return `Document attached: ${selectedDoc.name}`;
         return "";
       }
-      if (currentMode === "voice") {
-        return voiceText.value.trim();
-      }
+      if (currentMode === "voice") return voiceText.value.trim();
       return "";
     }
 
     function analyzeFallback(text) {
       const lower = text.toLowerCase();
-      const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd/.test(lower);
-      const hasPayment = /pay|payment|pin|code|card|iban|invoice|parcel|betaal|betaling|factuur|pakket/.test(lower);
-      const hasLink = /http:\/\/|https:\/\/|www\.|click here|link|klik hier/.test(lower);
+      const hasUrgency = /within \d+ hours|today|urgent|immediately|last chance|blocked|binnen \d+ uur|vandaag|spoed|geblokkeerd|dringend|aujourd/.test(lower);
+      const hasPayment = /pay|payment|pin|code|card|iban|invoice|parcel|betaal|betaling|factuur|pakket|payer|colis/.test(lower);
+      const hasLink = /http:\/\/|https:\/\/|www\.|click here|link|klik hier|lien/.test(lower);
       const score = (hasUrgency ? 1 : 0) + (hasPayment ? 1 : 0) + (hasLink ? 1 : 0);
 
       if (score >= 2) {
@@ -775,10 +1301,10 @@
     function renderResult(data) {
       const resultCard = document.getElementById("resultCard");
       const badge = document.getElementById("statusBadge");
-      badge.className = "badge " + data.level;
-      badge.textContent = data.label;
+      badge.className = "badge " + (data.level || "amber");
+      badge.textContent = data.label || "";
 
-      document.getElementById("summaryText").textContent = data.summary;
+      document.getElementById("summaryText").textContent = data.summary || "";
       document.getElementById("signalsList").innerHTML = (data.signals || []).map(s => `<li>${s}</li>`).join("");
       document.getElementById("actionsList").innerHTML = (data.actions || []).map(a => `<li>${a}</li>`).join("");
 
@@ -793,42 +1319,53 @@
       resultCard.classList.remove("hidden");
 
       if (replyMode === "voice" || replyMode === "both") {
-        speakFriendly(data);
+        speakTextInSelectedLang(lastSpokenText);
       }
     }
 
     document.getElementById("checkBtn").addEventListener("click", async () => {
+      const copy = UI_COPY[currentLang] || UI_COPY.nl;
       const text = getPromptTextForCheck();
       if (!text) {
-        alert("Please enter text, choose a photo/document, or speak first.");
+        alert(copy.emptyInputAlert);
         return;
       }
 
       const btn = document.getElementById("checkBtn");
+      isChecking = true;
       btn.disabled = true;
-      btn.textContent = "Checking...";
+      btn.textContent = copy.checkingBtn;
 
       try {
         const res = await fetch("/api/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: text.slice(0, 2000), mode: currentMode, replyMode })
+          body: JSON.stringify({
+            text: text.slice(0, 2000),
+            mode: currentMode,
+            replyMode,
+            language: currentLang,
+            country: currentCountry
+          })
         });
 
         const data = await res.json();
         if (!res.ok) {
           const extra = data.groqStatus ? ` (Groq ${data.groqStatus})` : "";
-          alert((data.error || "Something went wrong while checking.") + extra);
+          alert((data.error || copy.errorPrefix) + extra);
         } else {
           renderResult(data);
         }
       } catch (err) {
         renderResult(analyzeFallback(text));
       } finally {
+        isChecking = false;
         btn.disabled = false;
-        btn.textContent = "Check This Now";
+        btn.textContent = copy.checkBtn;
       }
     });
+
+    applyLanguageAndCountry();
   </script>
 </body>
 </html>
