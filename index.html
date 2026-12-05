@@ -221,6 +221,13 @@
       color: var(--muted);
     }
 
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .tabs { display: flex; gap: 8px; }
 
     .tab-btn {
@@ -410,6 +417,17 @@
       cursor: pointer;
     }
 
+    .new-question-btn {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      background: rgba(45, 212, 191, 0.16);
+      color: #99f6e4;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .followup-box {
       margin-top: 12px;
       padding: 10px 12px;
@@ -556,6 +574,10 @@
 
       <div id="viewCheck">
         <div class="card">
+          <div class="action-toolbar">
+            <button type="button" class="new-question-btn" id="topNewQuestionBtn">+ Nieuwe vraag</button>
+          </div>
+
           <span class="section-label" id="shareLabel">Hoe wil je het delen?</span>
           <div class="input-modes" role="tablist">
             <button type="button" class="mode-btn active" data-mode="text" id="modeTextBtn">Tekst / Vraag</button>
@@ -597,7 +619,7 @@
           <div id="inlineAnswerSlot" class="inline-answer-box hidden">
             <div class="inline-answer-top">
               <span id="statusBadge" class="badge"></span>
-              <button type="button" class="mini-btn" id="newCheckBtn">Nieuwe check / vraag</button>
+              <button type="button" class="new-question-btn" id="newCheckBtn">+ Nieuwe vraag</button>
             </div>
 
             <div id="writtenResult">
@@ -674,12 +696,12 @@
         activeSelection: (c, l) => `Land: ${c} · Taal: ${l}`,
         tabCheck: "Check & Vraag",
         tabHelp: "Rustige hulpstappen",
+        newQuestionBtn: "+ Nieuwe vraag",
         shareLabel: "Hoe wil je het delen?",
         modeText: "Tekst / Vraag",
         modePhoto: "Foto",
         modeDoc: "Document",
         inputPlaceholder: "Plak een bericht, link of betaalverzoek, of stel je vraag...",
-        newCheckBtn: "Nieuwe check / vraag",
         photoChoose: "Kies foto of screenshot",
         photoNone: "Nog geen foto gekozen.",
         photoSelected: (name, kb) => `Foto gekozen: ${name} (${kb} KB)`,
@@ -735,12 +757,12 @@
         activeSelection: (c, l) => `Country: ${c} · Language: ${l}`,
         tabCheck: "Check & Ask",
         tabHelp: "Calm Help Steps",
+        newQuestionBtn: "+ New question",
         shareLabel: "How do you want to share it?",
         modeText: "Text / Question",
         modePhoto: "Photo",
         modeDoc: "Document",
         inputPlaceholder: "Paste a message, link, or payment request, or ask a question...",
-        newCheckBtn: "New check / question",
         photoChoose: "Choose photo or screenshot",
         photoNone: "No photo chosen yet.",
         photoSelected: (name, kb) => `Photo selected: ${name} (${kb} KB)`,
@@ -796,12 +818,12 @@
         activeSelection: (c, l) => `Pays : ${c} · Langue : ${l}`,
         tabCheck: "Vérifier & Demander",
         tabHelp: "Étapes d'aide",
+        newQuestionBtn: "+ Nouvelle question",
         shareLabel: "Comment partager ?",
         modeText: "Texte / Question",
         modePhoto: "Photo",
         modeDoc: "Document",
         inputPlaceholder: "Collez un message, lien ou paiement, ou posez votre question...",
-        newCheckBtn: "Nouvelle vérification / question",
         photoChoose: "Choisir photo ou capture",
         photoNone: "Aucune photo choisie.",
         photoSelected: (name, kb) => `Photo sélectionnée : ${name} (${kb} Ko)`,
@@ -857,12 +879,12 @@
         activeSelection: (c, l) => `Land: ${c} · Sprache: ${l}`,
         tabCheck: "Prüfen & Fragen",
         tabHelp: "Ruhige Hilfeschritte",
+        newQuestionBtn: "+ Neue Frage",
         shareLabel: "Wie möchtest du teilen?",
         modeText: "Text / Frage",
         modePhoto: "Foto",
         modeDoc: "Dokument",
         inputPlaceholder: "Nachricht, Link oder Zahlungsbitte einfügen oder Frage stellen...",
-        newCheckBtn: "Neue Prüfung / Frage",
         photoChoose: "Foto oder Screenshot wählen",
         photoNone: "Noch kein Foto gewählt.",
         photoSelected: (name, kb) => `Foto gewählt: ${name} (${kb} KB)`,
@@ -948,6 +970,8 @@
     const changeLocaleBtn = document.getElementById("changeLocaleBtn");
     const topHelpToggle = document.getElementById("topHelpToggle");
     const topHelpMenu = document.getElementById("topHelpMenu");
+    const topNewQuestionBtn = document.getElementById("topNewQuestionBtn");
+    const newCheckBtn = document.getElementById("newCheckBtn");
 
     let currentCountry = countrySelect.value;
     let currentLang = langSelect.value;
@@ -1000,13 +1024,14 @@
 
       document.getElementById("tabCheck").textContent = copy.tabCheck;
       document.getElementById("tabHelp").textContent = copy.tabHelp;
+      topNewQuestionBtn.textContent = copy.newQuestionBtn;
+      newCheckBtn.textContent = copy.newQuestionBtn;
       document.getElementById("shareLabel").textContent = copy.shareLabel;
       document.getElementById("modeTextBtn").textContent = copy.modeText;
       document.getElementById("modePhotoBtn").textContent = copy.modePhoto;
       document.getElementById("modeDocBtn").textContent = copy.modeDoc;
 
       document.getElementById("inputText").placeholder = copy.inputPlaceholder;
-      document.getElementById("newCheckBtn").textContent = copy.newCheckBtn;
       document.getElementById("photoChooseLabel").textContent = copy.photoChoose;
       document.getElementById("photoOcrNote").textContent = copy.photoOcrNote;
       document.getElementById("photoNote").placeholder = copy.photoNotePlaceholder;
@@ -1034,6 +1059,30 @@
       document.getElementById("faqPaySteps").innerHTML = copy.faqPaySteps.map(s => `<li>${s}</li>`).join("");
       document.getElementById("faqCallTitle").textContent = copy.faqCallTitle;
       document.getElementById("faqCallSteps").innerHTML = copy.faqCallSteps.map(s => `<li>${s}</li>`).join("");
+    }
+
+    function startNewQuestion() {
+      tabCheck.classList.add("active");
+      tabHelp.classList.remove("active");
+      viewCheck.classList.remove("hidden");
+      viewHelp.classList.add("hidden");
+
+      document.getElementById("inlineAnswerSlot").classList.add("hidden");
+
+      const inp = document.getElementById("inputText");
+      inp.value = "";
+      inp.classList.remove("hidden");
+
+      document.getElementById("photoNote").value = "";
+      document.getElementById("docText").value = "";
+
+      if (currentMode === "text") {
+        inp.focus();
+      } else if (currentMode === "photo") {
+        document.getElementById("photoNote").focus();
+      } else if (currentMode === "doc") {
+        document.getElementById("docText").focus();
+      }
     }
 
     countrySelect.addEventListener("change", () => {
@@ -1109,26 +1158,15 @@
 
     document.querySelectorAll(".chip-btn").forEach(chip => {
       chip.addEventListener("click", () => {
-        document.getElementById("inputText").value = chip.getAttribute("data-sample") || "";
-        document.getElementById("inputText").focus();
+        const inp = document.getElementById("inputText");
+        inp.classList.remove("hidden");
+        inp.value = chip.getAttribute("data-sample") || "";
+        inp.focus();
       });
     });
 
-    document.getElementById("newCheckBtn").addEventListener("click", () => {
-      document.getElementById("inlineAnswerSlot").classList.add("hidden");
-      if (currentMode === "text") {
-        const inp = document.getElementById("inputText");
-        inp.value = "";
-        inp.classList.remove("hidden");
-        inp.focus();
-      } else if (currentMode === "photo") {
-        document.getElementById("photoNote").value = "";
-        document.getElementById("photoNote").focus();
-      } else if (currentMode === "doc") {
-        document.getElementById("docText").value = "";
-        document.getElementById("docText").focus();
-      }
-    });
+    topNewQuestionBtn.addEventListener("click", startNewQuestion);
+    newCheckBtn.addEventListener("click", startNewQuestion);
 
     document.getElementById("photoInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
