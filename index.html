@@ -1358,61 +1358,77 @@
 
     function buildProtectiveReply(userMessage, dangerPercent, lang = "nl") {
       const lower = userMessage.toLowerCase();
+      const prevSummary = lastRiskContext?.summary || "de situatie die je net beschreef";
 
-      const isFollowUp =
-        lower.includes("wat als") ||
-        lower.includes("al geklikt") ||
-        lower.includes("al betaald") ||
+      const asksWhy =
         lower.includes("waarom") ||
-        lower.includes("hoe herken") ||
-        lower.includes("verder") ||
-        lower.includes("gereageerd");
+        lower.includes("hoezo") ||
+        lower.includes("welke signalen") ||
+        lower.includes("why");
 
-      let verdict = "";
-      let explanation = "";
-      let steps = [];
+      const asksAfterAction =
+        lower.includes("gereageerd") ||
+        lower.includes("geklikt") ||
+        lower.includes("betaald") ||
+        lower.includes("ingevuld") ||
+        lower.includes("gedeeld") ||
+        lower.includes("wat als") ||
+        lower.includes("already clicked") ||
+        lower.includes("already paid");
 
-      if (isFollowUp && lastRiskContext) {
-        verdict =
-          dangerPercent >= 70
-            ? "Blijf voorzichtig: het risico blijft hoog — onderneem niets overhaast."
-            : "Laten we dit stap voor stap en veilig bekijken.";
+      if (asksAfterAction) {
+        return {
+          dangerPercent: Math.max(dangerPercent, 75),
+          dangerLabel: getDangerLabel(Math.max(dangerPercent, 75), lang),
+          verdict: "Directe actie bij al gereageerd, geklikt of gedeeld.",
+          explanation: `Als je bij "${prevSummary}" al hebt geklikt, geantwoord of iets hebt ingevuld, draait het nu om schade beperken. Blijf rustig, handel niet onder druk en pak eerst de belangrijkste punten hieronder aan.`,
+          steps: [
+            "Heb je een wachtwoord of inlogcode ingevuld? Wijzig dat wachtwoord meteen via de officiële site of app (niet via een link uit het bericht) en zet tweestapsverificatie (2FA) aan.",
+            "Heb je betaald, een betaalverzoek geopend of bank-/kaartgegevens gedeeld? Bel direct je bank of Hulplijnen rechtsboven om je kaart of rekening te laten controleren/blokkeren.",
+            "Heb je geantwoord of een beveiligingscode/AI-stem/nepbericht vertrouwd? Deel geen verdere gegevens meer, bewaar screenshots en meld het via Hulplijnen rechtsboven."
+          ]
+        };
+      }
 
-        explanation =
-          "Op basis van wat je nu uitlegt over de situatie (" +
-          lastRiskContext.summary +
-          ") is het belangrijk om geen overhaaste stappen te zetten, geen codes of wachtwoorden te delen en informatie altijd via een zelf opgezocht, officieel kanaal te controleren.";
+      if (asksWhy) {
+        return {
+          dangerPercent: Math.max(dangerPercent, 70),
+          dangerLabel: getDangerLabel(Math.max(dangerPercent, 70), lang),
+          verdict: "Hierom is dit specifiek riskant.",
+          explanation: `Bij situaties zoals "${prevSummary}" ligt het gevaar erin dat oplichters, neplinks of AI-trucs inspelen op vertrouwen, nieuwsgierigheid of haast. Je ziet aan de buitenkant vaak niet meteen waar een link naartoe leidt of wie er echt achter een bericht, profiel of stem zit.`,
+          steps: [
+            "Onbekende links (zeker via sociale media of berichten) kunnen leiden naar nep-inlogpagina's of schadelijke sites die gegevens of accounts stelen.",
+            "Dringende verzoeken, betaallinks of onverwachte vragen om geld/codes zijn bedoeld om je te laten haasten zodat je minder goed oplet.",
+            "Met AI kunnen berichten, foto's of stemmen overtuigend echt lijken terwijl de afzender niet is wie hij zegt te zijn."
+          ]
+        };
+      }
 
-        steps = [
-          "Heb je al op een link geklikt of gegevens ingevuld? Wijzig direct je wachtwoord via de officiële site/app en schakel tweestapsverificatie in.",
-          "Heb je geld overgemaakt of een betaalverzoek ingevuld? Neem meteen contact op met je bank via het officiële nummer op je kaart of bank-app.",
-          "Twijfel je nog over een specifiek detail? Stel gerust je vervolgvraag hieronder."
-        ];
-      } else if (dangerPercent >= 70) {
-        verdict = "Niet doen / niet zomaar openen of goedkeuren.";
-        explanation =
-          "Wat je beschrijft vertoont kenmerken die bij oplichting, phishing, neplinks of AI-manipulatie voorkomen. Zeker bij onbekende links (bijv. via sociale media of berichten), verzoeken om snel te handelen, inloggen, geld of vreemde stemmen/beelden mag je nooit zomaar groen licht geven.";
-        steps = [
-          "Klik niet op de link en ga niet in op het verzoek zolang de herkomst niet 100% zeker is.",
-          "Ga bij twijfel via een zelf gekozen, officiële app of website — niet via een toegestuurde link.",
-          "Vraag gerust verder: bijv. wat de signalen zijn of wat je moet doen als je al actie hebt ondernomen."
-        ];
-      } else {
-        verdict = "Blijf alert en keur niets onbekends blindelings goed.";
-        explanation =
-          "Op basis van je uitleg is er geen direct bewijs van een aanval, maar bij digitale berichten, links en AI-inhoud blijft voorzichtigheid altijd de veiligste keuze.";
-        steps = [
-          "Deel nooit wachtwoorden, pincodes, beveiligingscodes of gevoelige gegevens op basis van een verzoek.",
-          "Leg gerust nog meer uit over wat je ziet, hoort of merkt als iets niet klopt."
-        ];
+      if (dangerPercent >= 70) {
+        return {
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Niet doen / niet zomaar openen of goedkeuren.",
+          explanation:
+            "Wat je beschrijft vertoont kenmerken die bij oplichting, phishing, neplinks of AI-manipulatie voorkomen. Zeker bij onbekende links, verzoeken om snel te handelen, inloggen, geld of vreemde stemmen/beelden mag je nooit zomaar groen licht geven.",
+          steps: [
+            "Klik niet op de link en ga niet in op het verzoek zolang de herkomst niet 100% zeker is.",
+            "Ga bij twijfel via een zelf gekozen, officiële app of website — niet via een toegestuurde link.",
+            "Vraag gerust verder: tik op 'Waarom is dit riskant?' of 'Wat als ik al heb gereageerd?' voor gerichte uitleg."
+          ]
+        };
       }
 
       return {
         dangerPercent,
         dangerLabel: getDangerLabel(dangerPercent, lang),
-        verdict,
-        explanation,
-        steps
+        verdict: "Blijf alert en keur niets onbekends blindelings goed.",
+        explanation:
+          "Op basis van je uitleg is er geen direct bewijs van een aanval, maar bij digitale berichten, links en AI-inhoud blijft voorzichtigheid altijd de veiligste keuze.",
+        steps: [
+          "Deel nooit wachtwoorden, pincodes, beveiligingscodes of gevoelige gegevens op basis van een verzoek.",
+          "Leg gerust nog meer uit over wat je ziet, hoort of merkt als iets niet klopt."
+        ]
       };
     }
 
@@ -1455,10 +1471,6 @@
       trustChatHistory.push({ role: "user", text: message });
 
       const dangerPercent = calculateStrictDanger(message, trustChatHistory);
-      lastRiskContext = {
-        summary: message.slice(0, 140),
-        dangerPercent
-      };
 
       let reply = buildProtectiveReply(message, dangerPercent, currentLang);
 
@@ -1492,6 +1504,20 @@
           };
         }
       } catch (_) {}
+
+      const lowerMsg = message.toLowerCase();
+      const isFollowUpPrompt =
+        lowerMsg.includes("waarom") ||
+        lowerMsg.includes("gereageerd") ||
+        lowerMsg.includes("geklikt") ||
+        lowerMsg.includes("wat als");
+
+      if (!lastRiskContext || !isFollowUpPrompt) {
+        lastRiskContext = {
+          summary: message.slice(0, 140),
+          dangerPercent: reply.dangerPercent
+        };
+      }
 
       trustChatHistory.push({
         role: "assistant",
