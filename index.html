@@ -1648,6 +1648,13 @@
       return "";
     }
 
+    function isFollowupQuery(text) {
+      const t = String(text || "").trim().toLowerCase();
+      if (!t) return false;
+      return /\b(wat als|waarom|hoe zeg ik|hoe reageer ik|en als|dan|volgende check|wat moet ik hierna|wat als ik het bedrag toch|wat als ik hier al op heb|waarom is dit precies riskant)\b/i.test(t) ||
+        (t.length <= 55 && /\b(nee zeggen|openstaande|riskant|opvallend|gereageerd|geklikt|betaalde|overgemaakt)\b/i.test(t));
+    }
+
     function detectSituationType(text) {
       const t = String(text || "").toLowerCase();
 
@@ -1736,7 +1743,7 @@
       return "general_question";
     }
 
-    function calculateSmartDanger(situationType, inputText, history = []) {
+    function calculateSmartDanger(situationType, inputText, history = [], inheritedDanger = null) {
       const t = String(inputText || "").toLowerCase();
       const combined = `${history.map(m => m.text).join(" ")} ${t}`;
 
@@ -1745,6 +1752,11 @@
       if (situationType === "emergency_car_crash") return 88;
       if (situationType === "emergency_theft") return 82;
       if (situationType === "crisis_support") return 90;
+
+      if (typeof inheritedDanger === "number" && situationType !== "general_question" && isFollowupQuery(inputText)) {
+        const extra = /\b(toch geef|al heb overgemaakt|betaalde|ook gegeven|ingevuld)\b/i.test(t) ? 6 : 0;
+        return Math.min(97, Math.max(8, inheritedDanger + extra));
+      }
 
       let score = 22;
 
@@ -1793,17 +1805,115 @@
       return lang === "en" ? "Low risk (stay cautious)" : "Laag risico (blijf alert)";
     }
 
+    function buildContextualFollowupReply(situationType, userMessage, dangerPercent, lang = "nl") {
+      const lower = String(userMessage || "").toLowerCase();
+
+      if (situationType === "personal_loan_with_existing_debt" || situationType === "personal_loan_quick_repay") {
+        if (/\b(nee zeggen|openstaande geld|rustig)\b/i.test(lower)) {
+          return {
+            type: situationType,
+            dangerPercent,
+            dangerLabel: getDangerLabel(dangerPercent, lang),
+            verdict: "Houd het rustig, feitelijk en duidelijk rond het openstaande bedrag.",
+            explanation:
+              "Je hoeft geen grote ruzie te maken om grenzen te trekken. Door rustig te benoemen dat er nog geld openstaat, leg je de focus op de feitelijke afspraak en niet op haast of een nieuwe 'morgen'-belofte.",
+            steps: [
+              "Bijv. rustige grens: \"Ik kan nu geen nieuw bedrag lenen zolang het vorige bedrag nog openstaat.\"",
+              "Vraag gericht naar de eerdere afspraak: \"Wanneer kan ik het openstaande bedrag van je terugkrijgen?\"",
+              "Blijf bij je standpunt als er druk of haast op wordt gezet: \"Zodra het openstaande bedrag is geregeld, kijken we verder.\""
+            ]
+          };
+        }
+
+        if (/\b(toch wil geven|al heb overgemaakt|betaalde|overgemaakt)\b/i.test(lower)) {
+          return {
+            type: situationType,
+            dangerPercent,
+            dangerLabel: getDangerLabel(dangerPercent, lang),
+            verdict: "Spreek vooraf heel strak af wat er gebeurt als het morgen toch niet lukt.",
+            explanation:
+              "Als je toch besluit een bedrag te geven of uit te lenen (of al hebt betaald), zie het dan als een bedrag dat je desnoods kunt missen en zet gemaakte afspraken duidelijk op papier of in een bericht.",
+            steps: [
+              "Leen alleen een bedrag dat je zonder grote problemen kunt missen als de terugbetaling uitblijft.",
+              "Spreek exact af welk totaalbedrag nu openstaat en op welke datum er wordt betaald.",
+              "Bewaar het betaalbewijs of de gemaakte afspraak in je berichten."
+            ]
+          };
+        }
+
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Het risico zit in herhaalde beloftes zonder dekking en oplopende schuld.",
+          explanation:
+            "Als iemand al een openstaande schuld heeft en opnieuw om geld vraagt met de belofte dat het snel terugkomt, stapelt het risico zich op: je eerdere geld staat nog uit én je legt er een nieuw bedrag bovenop.",
+          steps: [
+            "Kijk naar het trackrecord in plaats van de 'morgen'-belofte.",
+            "Laat een openstaande schuld eerst volledig regelen voor je een nieuwe lening overweegt."
+          ]
+        };
+      }
+
+      if (["emergency_fire", "emergency_car_crash", "emergency_theft", "emergency_medical", "crisis_support"].includes(situationType)) {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Blijf bij de kernstappen en bel bij spoed of gevaar meteen de hulpdiensten.",
+          explanation:
+            "In een acute situatie is het belangrijk om stap voor stap te blijven handelen en hulp in te schakelen zodra er gevaar, rook, letsel of dreiging is.",
+          steps: [
+            "Zorg eerst dat jij en anderen op een veilige plek zijn en blijf uit de gevarenzone.",
+            "Bel meteen de hulpdiensten via de belknop in de chat of via 'Hulplijnen' rechtsboven.",
+            "Geef korte, duidelijke info over locatie, wat er gebeurt en of er gewonden of ingeslotenen zijn."
+          ]
+        };
+      }
+
+      if (/\b(waarom is dit precies riskant|waarom valt dit op)\b/i.test(lower)) {
+        return {
+          type: situationType,
+          dangerPercent,
+          dangerLabel: getDangerLabel(dangerPercent, lang),
+          verdict: "Het opvallende zit in de combinatie van druk, gevoelige info of ongewone stappen.",
+          explanation:
+            "Bij dit soort situaties wordt er vaak gewerkt met haast, geheimhouding, onbekende links of verzoeken om geld, codes of account-/bankgegevens.",
+          steps: [
+            "Controleer altijd of het verzoek klopt via een eigen, officieel kanaal dat je zelf opzoekt.",
+            "Deel geen codes, wachtwoorden, pincodes of bankgegevens op basis van een onverwacht verzoek."
+          ]
+        };
+      }
+
+      return {
+        type: situationType,
+        dangerPercent,
+        dangerLabel: getDangerLabel(dangerPercent, lang),
+        verdict: "Stop verdere actie en bescherm eerst je accounts, geld en gegevens.",
+        explanation:
+          "Als je al hebt geklikt, gereageerd of iets hebt gedeeld, telt snelle schadebeperking via officiële kanalen.",
+        steps: [
+          "Heb je inlog- of accountgegevens gedeeld? Wijzig meteen je wachtwoord en zet tweestapsverificatie aan.",
+          "Heb je betaal- of kaartinfo gedeeld? Neem meteen contact op met je bank of gebruik 'Hulplijnen' rechtsboven."
+        ]
+      };
+    }
+
     function buildSmartReply(userMessage, lang = "nl") {
-      const lower = userMessage.toLowerCase();
       const detectedType = detectSituationType(userMessage);
+      const hasActiveContext = Boolean(lastTopicContext?.type && lastTopicContext.type !== "general_question");
       const situationType =
-        detectedType === "general_question" &&
-        lastTopicContext?.type &&
-        /\b(wat als|waarom|hoe zeg ik|hoe reageer ik|en als|dan)\b/i.test(lower)
+        detectedType === "general_question" && hasActiveContext && isFollowupQuery(userMessage)
           ? lastTopicContext.type
           : detectedType;
 
-      const dangerPercent = calculateSmartDanger(situationType, userMessage, trustChatHistory);
+      const inheritedDanger = situationType === lastTopicContext?.type ? lastTopicContext?.dangerPercent : null;
+      const dangerPercent = calculateSmartDanger(situationType, userMessage, trustChatHistory, inheritedDanger);
+
+      if (detectedType === "general_question" && hasActiveContext && isFollowupQuery(userMessage)) {
+        return buildContextualFollowupReply(situationType, userMessage, dangerPercent, lang);
+      }
 
       if (situationType === "emergency_fire") {
         return {
