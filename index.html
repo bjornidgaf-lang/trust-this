@@ -171,21 +171,9 @@
       z-index: 3;
     }
 
-    .gate-card {
-      padding: 24px 20px;
-    }
-
-    .gate-title {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-    }
-
-    .gate-copy {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
+    .gate-card { padding: 24px 20px; }
+    .gate-title { margin: 0 0 8px; font-size: 1.25rem; }
+    .gate-copy { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 
     .selectors-grid {
       display: grid;
@@ -232,10 +220,7 @@
       color: var(--muted);
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-    }
+    .tabs { display: flex; gap: 8px; }
 
     .tab-btn {
       flex: 1;
@@ -1032,89 +1017,26 @@
       nl: { speechLang: "nl-BE" },
       fr: { speechLang: "fr-FR" },
       de: { speechLang: "de-DE" },
-      es: {
-        speechLang: "es-ES",
-        mainSubtitle: "Revisa con calma mensajes, enlaces, solicitudes y posible IA.",
-        topHelpBtn: "Ayuda ▾",
-        gateTitle: "Elige tu país y tu idioma",
-        gateCopy: "Selecciona primero tu país y tu idioma para abrir la app en tu idioma.",
-        countryLabel: "País",
-        langLabel: "Idioma",
-        enterAppBtn: "Entrar en la app →",
-        changeLocaleBtn: "Cambiar país / idioma",
-        tabCheck: "Revisar mensaje",
-        tabHelp: "Pasos de ayuda",
-        shareLabel: "¿Cómo quieres compartirlo?",
-        modeText: "Texto",
-        modePhoto: "Foto",
-        modeDoc: "Documento",
-        modeVoice: "Voz",
-        checkBtn: "Revisar ahora",
-        checkingBtn: "Revisando con calma...",
-        speakBtn: "Escuchar con voz amable",
-        stopSpeakBtn: "Detener voz"
-      },
-      it: {
-        speechLang: "it-IT",
-        mainSubtitle: "Controlla con calma messaggi, link, richieste e possibile IA.",
-        topHelpBtn: "Aiuto ▾",
-        gateTitle: "Scegli prima Paese e lingua",
-        gateCopy: "Seleziona prima Paese e lingua per aprire l'app nella tua lingua.",
-        countryLabel: "Paese",
-        langLabel: "Lingua",
-        enterAppBtn: "Apri l'app →",
-        changeLocaleBtn: "Cambia Paese / lingua",
-        tabCheck: "Controlla messaggio",
-        tabHelp: "Passi di aiuto",
-        shareLabel: "Come vuoi condividerlo?",
-        modeText: "Testo",
-        modePhoto: "Foto",
-        modeDoc: "Documento",
-        modeVoice: "Voce",
-        checkBtn: "Controlla ora",
-        checkingBtn: "Controllo in corso...",
-        speakBtn: "Ascolta con voce amichevole",
-        stopSpeakBtn: "Ferma voce"
-      },
-      pt: {
-        speechLang: "pt-PT",
-        mainSubtitle: "Verifique com calma mensagens, links, pedidos e possível IA.",
-        topHelpBtn: "Ajuda ▾",
-        gateTitle: "Escolha primeiro o país e o idioma",
-        gateCopy: "Selecione primeiro o país e o idioma para abrir a app no seu idioma.",
-        countryLabel: "País",
-        langLabel: "Idioma",
-        enterAppBtn: "Entrar na app →",
-        changeLocaleBtn: "Mudar país / idioma",
-        tabCheck: "Verificar mensagem",
-        tabHelp: "Passos de ajuda",
-        shareLabel: "Como quer partilhar?",
-        modeText: "Texto",
-        modePhoto: "Foto",
-        modeDoc: "Documento",
-        modeVoice: "Voz",
-        checkBtn: "Verificar agora",
-        checkingBtn: "A verificar com calma...",
-        speakBtn: "Ouvir com voz amigável",
-        stopSpeakBtn: "Parar voz"
-      },
-      sv: { speechLang: "sv-SE", tabCheck: "Kontrollera meddelande", modeText: "Text", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Röst", checkBtn: "Kontrollera nu" },
-      nb: { speechLang: "nb-NO", tabCheck: "Sjekk melding", modeText: "Tekst", modePhoto: "Bilde", modeDoc: "Dokument", modeVoice: "Stemme", checkBtn: "Sjekk nå" },
-      da: { speechLang: "da-DK", tabCheck: "Tjek besked", modeText: "Tekst", modePhoto: "Foto", modeDoc: "Dokument", modeVoice: "Stemme", checkBtn: "Tjek nu" },
-      fi: { speechLang: "fi-FI", tabCheck: "Tarkista viesti", modeText: "Teksti", modePhoto: "Kuva", modeDoc: "Asiakirja", modeVoice: "Ääni", checkBtn: "Tarkista nyt" },
-      pl: { speechLang: "pl-PL", tabCheck: "Sprawdź wiadomość", modeText: "Tekst", modePhoto: "Zdjęcie", modeDoc: "Dokument", modeVoice: "Głos", checkBtn: "Sprawdź teraz" },
-      uk: { speechLang: "uk-UA", tabCheck: "Перевірити повідомлення", modeText: "Текст", modePhoto: "Фото", modeDoc: "Документ", modeVoice: "Голос", checkBtn: "Перевірити зараз" },
-      tr: { speechLang: "tr-TR", tabCheck: "Mesajı kontrol et", modeText: "Metin", modePhoto: "Fotoğraf", modeDoc: "Belge", modeVoice: "Ses", checkBtn: "Şimdi kontrol et" },
-      ar: { speechLang: "ar-SA", tabCheck: "فحص الرسالة", modeText: "نص", modePhoto: "صورة", modeDoc: "مستند", modeVoice: "صوت", checkBtn: "افحص الآن" },
-      he: { speechLang: "he-IL", tabCheck: "בדיקת הודעה", modeText: "טקסט", modePhoto: "תמונה", modeDoc: "מסמך", modeVoice: "קול", checkBtn: "בדוק עכשיו" },
-      hi: { speechLang: "hi-IN", tabCheck: "संदेश जांचें", modeText: "टेक्स्ट", modePhoto: "फ़ोटो", modeDoc: "दस्तावेज़", modeVoice: "आवाज़", checkBtn: "अभी जांचें" },
-      zh: { speechLang: "zh-CN", tabCheck: "检查消息", modeText: "文本", modePhoto: "图片", modeDoc: "文档", modeVoice: "语音", checkBtn: "立即检查" },
-      ja: { speechLang: "ja-JP", tabCheck: "メッセージを確認", modeText: "テキスト", modePhoto: "写真", modeDoc: "書類", modeVoice: "音声", checkBtn: "今すぐ確認" },
-      ko: { speechLang: "ko-KR", tabCheck: "메시지 확인", modeText: "텍스트", modePhoto: "사진", modeDoc: "문서", modeVoice: "음성", checkBtn: "지금 확인" },
-      id: { speechLang: "id-ID", tabCheck: "Periksa pesan", modeText: "Teks", modePhoto: "Foto", modeDoc: "Dokumen", modeVoice: "Suara", checkBtn: "Periksa sekarang" },
-      th: { speechLang: "th-TH", tabCheck: "ตรวจสอบข้อความ", modeText: "ข้อความ", modePhoto: "รูปภาพ", modeDoc: "เอกสาร", modeVoice: "เสียง", checkBtn: "ตรวจสอบเลย" },
-      vi: { speechLang: "vi-VN", tabCheck: "Kiểm tra tin nhắn", modeText: "Văn bản", modePhoto: "Ảnh", modeDoc: "Tài liệu", modeVoice: "Giọng nói", checkBtn: "Kiểm tra ngay" },
-      tl: { speechLang: "fil-PH", tabCheck: "Suriin ang mensahe", modeText: "Teksto", modePhoto: "Larawan", modeDoc: "Dokumento", modeVoice: "Boses", checkBtn: "Suriin ngayon" }
+      es: { speechLang: "es-ES" },
+      it: { speechLang: "it-IT" },
+      pt: { speechLang: "pt-PT" },
+      sv: { speechLang: "sv-SE" },
+      nb: { speechLang: "nb-NO" },
+      da: { speechLang: "da-DK" },
+      fi: { speechLang: "fi-FI" },
+      pl: { speechLang: "pl-PL" },
+      uk: { speechLang: "uk-UA" },
+      tr: { speechLang: "tr-TR" },
+      ar: { speechLang: "ar-SA" },
+      he: { speechLang: "he-IL" },
+      hi: { speechLang: "hi-IN" },
+      zh: { speechLang: "zh-CN" },
+      ja: { speechLang: "ja-JP" },
+      ko: { speechLang: "ko-KR" },
+      id: { speechLang: "id-ID" },
+      th: { speechLang: "th-TH" },
+      vi: { speechLang: "vi-VN" },
+      tl: { speechLang: "fil-PH" }
     };
 
     const LANG_LABELS = {
@@ -1132,10 +1054,9 @@
       const label = LANG_LABELS[lang] || lang.toUpperCase();
       return {
         ...base,
-        ...profile,
         htmlLang: lang,
         speechLang: profile.speechLang || lang,
-        mainSubtitle: profile.mainSubtitle || `${base.mainSubtitle} (${label})`,
+        mainSubtitle: `${base.mainSubtitle} (${label})`,
         activeSelection: (c, l) => `Country: ${c} · Language: ${LANG_LABELS[l] || l}`
       };
     }
